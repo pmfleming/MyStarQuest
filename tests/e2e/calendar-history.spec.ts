@@ -1,51 +1,55 @@
 import { test, expect } from '@playwright/test'
 
-test('Teenieping history loads seven distinct layered study scenes on a small phone', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 320, height: 850 })
-  await page.goto('/tests/fixtures/calendar-history.html?theme=teenie&study=1')
-  const scenes = page.locator('.test-work-mat-artwork')
-  await expect(scenes).toHaveCount(7)
-  const subjects = await scenes.evaluateAll((nodes) =>
-    nodes.map((node) => node.getAttribute('data-test-type'))
-  )
-  expect(new Set(subjects).size).toBe(7)
-  // SVG <image> layers do not appear in document.images. Decode the actual
-  // referenced assets, including inlined SVGs, to catch missing layers.
-  const loaded = await scenes.locator('image').evaluateAll(async (nodes) => {
-    const urls = [...new Set(nodes.map((node) => node.getAttribute('href')!))]
-    return Promise.all(
-      urls.map(
-        (url) =>
-          new Promise<boolean>((resolve) => {
-            const image = new Image()
-            image.onload = () => resolve(image.naturalWidth > 0)
-            image.onerror = () => resolve(false)
-            image.src = url
-          })
+for (const theme of ['teenie', 'princess']) {
+  test(`${theme} history loads seven distinct layered study scenes on a small phone`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 850 })
+    await page.goto(
+      `/tests/fixtures/calendar-history.html?theme=${theme}&study=1`
+    )
+    const scenes = page.locator('.test-work-mat-artwork')
+    await expect(scenes).toHaveCount(7)
+    const subjects = await scenes.evaluateAll((nodes) =>
+      nodes.map((node) => node.getAttribute('data-test-type'))
+    )
+    expect(new Set(subjects).size).toBe(7)
+    // SVG <image> layers do not appear in document.images. Decode the actual
+    // referenced assets, including inlined SVGs, to catch missing layers.
+    const loaded = await scenes.locator('image').evaluateAll(async (nodes) => {
+      const urls = [...new Set(nodes.map((node) => node.getAttribute('href')!))]
+      return Promise.all(
+        urls.map(
+          (url) =>
+            new Promise<boolean>((resolve) => {
+              const image = new Image()
+              image.onload = () => resolve(image.naturalWidth > 0)
+              image.onerror = () => resolve(false)
+              image.src = url
+            })
+        )
       )
-    )
+    })
+    expect(loaded).toHaveLength(8)
+    expect(loaded.every(Boolean)).toBe(true)
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth
+      )
+    ).toBe(true)
+    const spelling = page.getByRole('button', { name: /^Spelling, completed/ })
+    await spelling.dblclick()
+    await expect(spelling).toHaveAttribute('aria-expanded', 'true')
+    await expect(scenes).toHaveCount(7)
+    await spelling.press('Escape')
+    await expect(spelling).toHaveAttribute('aria-expanded', 'false')
+    await page.screenshot({
+      path: `test-results/${theme}-study-history.png`,
+      fullPage: true,
+      animations: 'disabled',
+    })
   })
-  expect(loaded).toHaveLength(8)
-  expect(loaded.every(Boolean)).toBe(true)
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth
-    )
-  ).toBe(true)
-  const spelling = page.getByRole('button', { name: /^Spelling, completed/ })
-  await spelling.dblclick()
-  await expect(spelling).toHaveAttribute('aria-expanded', 'true')
-  await expect(scenes).toHaveCount(7)
-  await spelling.press('Escape')
-  await expect(spelling).toHaveAttribute('aria-expanded', 'false')
-  await page.screenshot({
-    path: 'test-results/teenie-study-history.png',
-    fullPage: true,
-    animations: 'disabled',
-  })
-})
+}
 
 test('visible dates stay expanded when switching history views or returning to a tab', async ({
   page,

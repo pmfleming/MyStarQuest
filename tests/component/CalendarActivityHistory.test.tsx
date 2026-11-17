@@ -248,35 +248,26 @@ it.each(['teenie', 'princess'] as const)(
           name: new RegExp(`^${type} ${source},`),
         })
         const scene = row.querySelector('.test-work-mat-artwork')
-        if (themeId === 'teenie') {
-          expect(scene).toHaveAttribute('data-test-type', type)
-          const layers = scene!.querySelectorAll('image')
-          expect(layers).toHaveLength(3)
-          expect(layers[0]).toHaveAttribute(
-            'href',
-            expect.stringContaining('dadaping-study-desk.webp')
+        expect(scene).toHaveAttribute('data-test-type', type)
+        const layers = scene!.querySelectorAll('image')
+        expect(layers).toHaveLength(3)
+        expect(layers[0]).toHaveAttribute(
+          'href',
+          expect.stringContaining(
+            themeId === 'teenie'
+              ? 'dadaping-study-desk.webp'
+              : 'princess-study-desk.webp'
           )
-          expect(layers[1]).toHaveAttribute(
-            'href',
-            subjectAssets[`../../src/assets/themes/teenie/tests/${type}.svg`]
-          )
-          expect(layers[2]).toHaveAttribute(
-            'href',
-            layers[0]!.getAttribute('href')
-          )
-          subjectImages.add(layers[1]!.getAttribute('href')!)
-        } else {
-          expect(scene).toBeNull()
-          expect(
-            row.querySelector('.calendar-history__artwork > img')
-          ).toHaveAttribute(
-            'src',
-            getThemeAsset(
-              themeId,
-              source === 'snapshot' ? 'gettingDressed' : 'mathsIcon'
-            )
-          )
-        }
+        )
+        expect(layers[1]).toHaveAttribute(
+          'href',
+          subjectAssets[`../../src/assets/themes/teenie/tests/${type}.svg`]
+        )
+        expect(layers[2]).toHaveAttribute(
+          'href',
+          layers[0]!.getAttribute('href')
+        )
+        subjectImages.add(layers[1]!.getAttribute('href')!)
       }
     }
     expect(
@@ -287,14 +278,12 @@ it.each(['teenie', 'princess'] as const)(
         .getByRole('button', { name: /^Gift,/ })
         .querySelector('.test-work-mat-artwork')
     ).toBeNull()
-    if (themeId === 'teenie') {
-      expect(subjectImages.size).toBe(7)
-      const clips = [...container.querySelectorAll('clipPath')].map(
-        (clip) => clip.id
-      )
-      expect(clips).toHaveLength(21)
-      expect(new Set(clips).size).toBe(21)
-    }
+    expect(subjectImages.size).toBe(7)
+    const clips = [...container.querySelectorAll('clipPath')].map(
+      (clip) => clip.id
+    )
+    expect(clips).toHaveLength(21)
+    expect(new Set(clips).size).toBe(21)
   }
 )
 

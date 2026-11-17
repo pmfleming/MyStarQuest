@@ -103,10 +103,8 @@ function HistoryEntry({
         </span>
       )}
       <div className="calendar-history__artwork">
-        {theme.id === 'teenie' &&
-        item.kind !== 'rewards' &&
-        isWorkMatTestType(item.taskType) ? (
-          <TestWorkMatArtwork taskType={item.taskType} />
+        {item.kind !== 'rewards' && isWorkMatTestType(item.taskType) ? (
+          <TestWorkMatArtwork taskType={item.taskType} themeId={theme.id} />
         ) : (
           <img
             src={artwork || historyIcon(theme, item.kind)}

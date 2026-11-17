@@ -1,0 +1,22 @@
+{
+  "tool": "Built-in image_gen",
+  "references": [
+    "src/assets/themes/princess/maths-modern.png",
+    "src/assets/themes/teenie/tests/dadaping-study-desk.webp"
+  ],
+  "output": "src/assets/themes/princess/tests/princess-study-desk.webp",
+  "prompt": "Create a transparent square app illustration. Reference 1 defines the princess identity: preserve her long wavy chestnut hair, big brown eyes, gold crown with pink heart jewels, pink puff-sleeved princess dress and gold trim. Reference 2 defines EXACT desk, blank work mat, camera perspective, composition and layer alignment, NOT the character. Replace the blue character in reference 2 with the princess from reference 1, seated studying happily. Match the reference 2 broad honey wooden desk and empty mint work mat geometrically: on normalized 1000x1000 canvas tabletop begins at y640, mat rear corners at (280,675),(735,675), front corners (210,855),(810,855), desk front ends y950. Princess head and crown fill upper area with comfortable margin; her torso behind desk; left hand holding yellow pencil touching mat near (330,675), right hand resting near (655,665). Leave ENTIRE center and front mat blank for adding separate subject layers. Book and a small gold wand on far left of desk outside mat. No text, numbers, chalkboard, counters, or learning objects on mat. Cohesive polished soft 3D cartoon illustration with rounded forms and warm shadows, recognizable princess matching reference1. Complete desk and crown in frame. Transparent background, no surrounding scenery, no watermark.",
+  "layers": [
+    "Princess, desk and blank mint mat",
+    "Shared vector subject pieces with shading and contact shadows",
+    "Foreground hands and pencil clipped from the princess base"
+  ],
+  "scope": "Princess calendar completion history for seven Letters and Numbers tests",
+  "optimization": {
+    "width": 768,
+    "height": 768,
+    "format": "WebP",
+    "quality": 90,
+    "method": 6
+  }
+}
