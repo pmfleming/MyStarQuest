@@ -160,25 +160,21 @@ describe('Punirunes in Who am I?', () => {
       expect(screen.queryByLabelText(/^LOOKS:/)).not.toBeInTheDocument()
       const choices = within(screen.getByLabelText('Punirune choices'))
       expect(choices.getAllByRole('button')).toHaveLength(3)
-      act(() => vi.advanceTimersByTime(3000))
+      fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))
       expect(screen.getByLabelText('LIKES: I love eating')).toBeInTheDocument()
       expect(screen.queryByLabelText(/^LOOKS:/)).not.toBeInTheDocument()
-      act(() => vi.advanceTimersByTime(3000))
+      fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))
       expect(
         screen.getByLabelText('SPECIAL: I started a school in Puni Land')
       ).toBeInTheDocument()
       expect(screen.queryByLabelText(/^LOOKS:/)).not.toBeInTheDocument()
       act(() => vi.advanceTimersByTime(2999))
       expect(screen.queryByLabelText(/^LOOKS:/)).not.toBeInTheDocument()
-      act(() => vi.advanceTimersByTime(1))
+      fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))
       const looks = screen.getByLabelText(/^LOOKS:/)
       expect(looks.querySelector('img')).toHaveAttribute(
         'src',
-        expect.stringContaining(
-          difficulty === 'Easy'
-            ? '/punirunes/Airun.png'
-            : '/generic/mystery-appearance.png'
-        )
+        expect.stringContaining('/generic/mystery-appearance.png')
       )
       fireEvent.click(choices.getByRole('button', { name: 'Akarun' }))
       act(() => vi.advanceTimersByTime(650))
@@ -188,65 +184,66 @@ describe('Punirunes in Who am I?', () => {
       fireEvent.click(choices.getByRole('button', { name: 'Airun' }))
       act(() => vi.advanceTimersByTime(650))
       expect(p.onComplete).not.toHaveBeenCalled()
-      // A short biography still gets the same four categories and timing.
+      // A short biography still gets the same four categories and manual navigation.
       expect(
         screen.getByLabelText('ABOUT ME: I am a child Punirune')
       ).toBeInTheDocument()
       expect(screen.queryByLabelText(/^LOOKS:/)).not.toBeInTheDocument()
-      act(() => vi.advanceTimersByTime(3000))
+      fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))
       expect(
         screen.getByLabelText('LIKES: I love gentle squishes')
       ).toBeInTheDocument()
       expect(screen.queryByLabelText(/^LOOKS:/)).not.toBeInTheDocument()
-      act(() => vi.advanceTimersByTime(3000))
+      fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))
       expect(
         screen.getByLabelText(
           'SPECIAL: I grow through baby, child and adult stages'
         )
       ).toBeInTheDocument()
       expect(screen.queryByLabelText(/^LOOKS:/)).not.toBeInTheDocument()
-      act(() => vi.advanceTimersByTime(3000))
+      fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))
       expect(
         screen.getByLabelText(/^LOOKS:/).querySelector('img')
       ).toHaveAttribute(
         'src',
-        expect.stringContaining(
-          difficulty === 'Easy'
-            ? '/punirunes/Akarun.png'
-            : '/generic/mystery-appearance.png'
-        )
+        expect.stringContaining('/generic/mystery-appearance.png')
       )
       expect(
         screen.getAllByRole('button', {
           name: /^(ABOUT ME|LIKES|SPECIAL|LOOKS):/,
         })
-      ).toHaveLength(4)
-      fireEvent.click(choices.getByRole('button', { name: 'Akarun' }))
+      ).toHaveLength(1)
+      fireEvent.click(
+        within(screen.getByLabelText('Punirune choices')).getByRole('button', {
+          name: 'Akarun',
+        })
+      )
       act(() => vi.advanceTimersByTime(650))
       expect(p.onComplete).toHaveBeenCalledOnce()
     }
   )
 
-  it('hides the answer in two-player mode, including its final clue, and finishes', async () => {
+  it('shows the answer before and after the two-player clues, and finishes', async () => {
     const p = props()
     const { rerender } = render(<AnimalTester {...p} />)
     await selectPunirunes()
     fireEvent.click(screen.getByRole('radio', { name: '2 Players' }))
     rerender(<AnimalTester {...p} isRunning />)
-    fireEvent.click(screen.getByRole('button', { name: 'Hide punirune' }), {
-      detail: 0,
-    })
+    expect(screen.getByAltText('Airun')).toBeInTheDocument()
+    expect(screen.queryByLabelText(/^ABOUT ME:/)).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))
     expect(screen.queryByAltText('Airun')).not.toBeInTheDocument()
+    for (let i = 0; i < 3; i++)
+      fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))
     expect(
       screen.getByLabelText(/^LOOKS:/).querySelector('img')
     ).toHaveAttribute(
       'src',
       expect.stringContaining('/generic/mystery-appearance.png')
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Show punirune' }), {
-      detail: 0,
-    })
+    fireEvent.click(screen.getByRole('button', { name: 'Show answer' }))
     expect(screen.getByAltText('Airun')).toBeInTheDocument()
+    expect(screen.queryByLabelText(/^LOOKS:/)).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Finish game' }))
     expect(p.onExit).toHaveBeenCalledOnce()
   })

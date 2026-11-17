@@ -19,7 +19,6 @@ import { useCreatureCollection } from './useCreatureCollection'
 export type AnimalMode = 'learn' | 'solo' | 'together'
 export type AnimalDifficulty = 'easy' | 'hard'
 const CHOICE_ANIMATION_MS = 650
-const CLUE_REVEAL_INTERVAL_MS = 3000
 const MIN_PROBLEMS = 1
 const MAX_PROBLEMS = 9
 const getActiveAnimalOrder = (
@@ -34,8 +33,6 @@ type RoundState = {
   leavingChoice: string | null
   dismissedChoices: string[]
   answeredCorrectly: boolean
-  visibleSoloClues: number
-  isTogetherAnimalHidden: boolean
   isGenericLearnAbilityShown: boolean
 }
 const EMPTY_ROUND: RoundState = {
@@ -43,8 +40,6 @@ const EMPTY_ROUND: RoundState = {
   leavingChoice: null,
   dismissedChoices: [],
   answeredCorrectly: false,
-  visibleSoloClues: 1,
-  isTogetherAnimalHidden: false,
   isGenericLearnAbilityShown: false,
 }
 
@@ -232,20 +227,6 @@ export function useAnimalSession({
     moveAnimal(1)
   }
 
-  useEffect(() => {
-    if (!isRunning || isFinished || mode !== 'solo' || !animal) return
-
-    let revealedClues = 1
-    const clueCount = getTeachingFacts(animal, theme.id).length
-    const timer = setInterval(() => {
-      revealedClues += 1
-      setRound((previous) => ({ ...previous, visibleSoloClues: revealedClues }))
-      if (revealedClues >= clueCount) clearInterval(timer)
-    }, CLUE_REVEAL_INTERVAL_MS)
-
-    return () => clearInterval(timer)
-  }, [animal, getTeachingFacts, isFinished, isRunning, mode, theme.id])
-
   useEffect(() => cancel, [cancel, isRunning, isCompleted, mode])
 
   const handleSoloChoice = (choice: CatalogAnimal) => {
@@ -311,11 +292,6 @@ export function useAnimalSession({
       availableLetters: [...letterIndexes.keys()],
       onSelectLetter: selectLetter,
       onSoloChoice: handleSoloChoice,
-      onToggleAnimal: () =>
-        setRound((previous) => ({
-          ...previous,
-          isTogetherAnimalHidden: !previous.isTogetherAnimalHidden,
-        })),
       onToggleLearnAbility: () =>
         setRound((previous) => ({
           ...previous,

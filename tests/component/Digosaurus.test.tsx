@@ -103,12 +103,16 @@ it('reveals both Digosaurus abilities in hard solo play', async () => {
     screen.getByRole('button', { name: 'Digosaurus' }).querySelector('img')
   ).toHaveAttribute('src', expect.stringContaining('/realistic/digosaurus.png'))
   expect(screen.queryByText('Strong digging')).toBeNull()
-  act(() => vi.advanceTimersByTime(9000))
+  fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))
   expect(screen.getByText('Strong digging')).toBeInTheDocument()
-  expect(screen.getByText('Powerful flying')).toBeInTheDocument()
+  expect(screen.queryByText('Powerful flying')).not.toBeInTheDocument()
   expect(
     screen.getByRole('button', { name: /^ABILITY:/ }).querySelector('img')
   ).toHaveAttribute('src', expect.stringContaining('/princess/dig.webp'))
+  fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))
+  expect(screen.getByText('Powerful flying')).toBeInTheDocument()
+  expect(screen.queryByText('Strong digging')).not.toBeInTheDocument()
   expect(
     screen.getByRole('button', { name: /^FLIGHT:/ }).querySelector('img')
   ).toHaveAttribute('src', expect.stringContaining('/princess/fly.webp'))

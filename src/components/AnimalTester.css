@@ -282,3 +282,37 @@
     transition: none;
   }
 }
+
+.animal-guessing-round {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.animal-guessing-round .animal-fact-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.animal-guessing-round .animal-fact-card strong,
+.animal-guessing-round .animal-fact-card strong[data-wrap='true'] {
+  font-size: 1rem;
+  padding: 8px 12px;
+}
+.animal-guessing-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  height: 60px;
+}
+.animal-guessing-answer .animal-portrait {
+  aspect-ratio: 1;
+  min-height: 0;
+}
+.animal-guessing-answer .animal-portrait img {
+  height: auto;
+  min-height: 0;
+  flex: 1;
+}
+.animal-guessing-answer .animal-portrait strong {
+  padding: 8px 0;
+  flex-shrink: 0;
+}

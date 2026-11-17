@@ -14,6 +14,7 @@ import {
   formatAnimalName,
 } from './animalTester/modeArtwork'
 import LearningNavigation from './animalTester/LearningNavigation'
+import AnimalNavigationButton from './animalTester/AnimalNavigationButton'
 import TrainingPhotoPortrait from './animalTester/TrainingPhotoPortrait'
 import { getAnimalCardLabel } from '../data/animalCardLabels'
 import { TEENIEPING_COLLECTION_AVAILABLE } from '../data/creatureCollections/availability'
@@ -163,126 +164,46 @@ const FactGrid = ({
 const AnimalPortrait = ({
   animal,
   photo,
-  hiddenImage,
 }: {
   animal: CatalogAnimal
   photo?: { src: string; alt: string; onError: () => void }
-  hiddenImage?: string
 }) => (
   <div className="animal-portrait">
     <img
-      src={hiddenImage ?? photo?.src ?? animal.image}
+      src={photo?.src ?? animal.image}
       decoding="async"
-      alt={hiddenImage ? '' : (photo?.alt ?? creatureDisplayName(animal))}
+      alt={photo?.alt ?? creatureDisplayName(animal)}
       onError={photo?.onError}
     />
-    {!hiddenImage && <strong>{creatureDisplayName(animal)}</strong>}
+    <strong>{creatureDisplayName(animal)}</strong>
   </div>
-)
-
-const HideableAnimalPortrait = ({
-  animal,
-  hiddenImage,
-  hidden,
-  onToggle,
-}: {
-  animal: CatalogAnimal
-  hiddenImage: string
-  hidden: boolean
-  onToggle: () => void
-}) => (
-  <PicturePortrait
-    label={`${hidden ? 'Show' : 'Hide'} ${creatureLabel(animal)}`}
-    pressed={hidden}
-    onActivate={onToggle}
-    creatureKey={animal.name}
-  >
-    <AnimalPortrait
-      animal={animal}
-      hiddenImage={hidden ? hiddenImage : undefined}
-    />
-  </PicturePortrait>
-)
-
-const TwoPlayerProgressButton = ({
-  creatureName,
-  image,
-  theme,
-  isLastAnimal,
-  onClick,
-}: {
-  creatureName: string
-  image: string
-  theme: ActivityChoreProps['theme']
-  isLastAnimal: boolean
-  onClick: () => void
-}) => (
-  <ActionButton
-    label={isLastAnimal ? 'Finish game' : `Next ${creatureName}`}
-    icon={null}
-    theme={theme}
-    color={theme.colors.primary}
-    onClick={onClick}
-    hideArrow
-    className="activity-inline-action"
-    content={
-      <img
-        src={image}
-        alt=""
-        aria-hidden="true"
-        style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-      />
-    }
-    styleOverride={{
-      minHeight: uiTokens.listActionHeight,
-      height: uiTokens.listActionHeight,
-      margin: 0,
-      padding: 0,
-      overflow: 'hidden',
-      justifyContent: 'center',
-    }}
-  />
 )
 
 type AnimalPlayContentProps = ReturnType<
   typeof useAnimalSession
 >['playProps'] & {
-  twoPlayersImage: string
   animal: CatalogAnimal
   theme: ActivityChoreProps['theme']
 }
 
-const AnimalPlayContent = ({
-  twoPlayersImage,
-  getTeachingFacts,
-  mode,
-  difficulty,
-  isGenericLearnAbilityShown,
-  animal,
-  animalIndex,
-  isLastAnimal,
-  visibleSoloClues,
-  answerChoices,
-  dismissedChoices,
-  leavingChoice,
-  answeredCorrectly,
-  isTogetherAnimalHidden,
-  theme,
-  onPrevious,
-  onNext,
-  availableLetters,
-  onSelectLetter,
-  onSoloChoice,
-  onToggleAnimal,
-  onToggleLearnAbility,
-}: AnimalPlayContentProps) => {
-  const teachingFacts = getTeachingFacts(
+const AnimalPlayContent = (props: AnimalPlayContentProps) => {
+  const {
+    getTeachingFacts,
+    mode,
+    isGenericLearnAbilityShown,
     animal,
-    theme.id,
-    difficulty === 'hard' || (mode === 'solo' && theme.id === 'teenie')
-  )
+    animalIndex,
+    isLastAnimal,
+    theme,
+    onPrevious,
+    onNext,
+    availableLetters,
+    onSelectLetter,
+    onToggleLearnAbility,
+  } = props
+  const teachingFacts = getTeachingFacts(animal, theme.id, mode !== 'learn')
   // Keep the appearance detail until last, so it does not reveal the answer first.
-  const soloFacts =
+  const playFacts =
     animal.kind === 'teenieping'
       ? ['THEME', 'PROP', 'MAGIC', 'LOOKS'].flatMap((label) =>
           teachingFacts.filter((fact) => fact.label === label)
@@ -322,99 +243,162 @@ const AnimalPlayContent = ({
     )
   }
 
-  if (mode === 'together') {
-    return (
-      <>
-        <HideableAnimalPortrait
-          animal={animal}
-          hiddenImage={twoPlayersImage}
-          hidden={isTogetherAnimalHidden}
-          onToggle={onToggleAnimal}
-        />
-        <FactGrid
-          key={`${animal.kind}-${animal.name}-${mode}`}
-          facts={getTeachingFacts(animal, theme.id, isTogetherAnimalHidden)}
-        />
-        <TwoPlayerProgressButton
-          creatureName={creatureLabel(animal)}
-          image={twoPlayersImage}
-          theme={theme}
-          isLastAnimal={isLastAnimal}
-          onClick={onNext}
-        />
-      </>
-    )
-  }
+  return (
+    <AnimalGuessingRound
+      key={`${animal.kind}-${animal.name}-${animalIndex}-${mode}`}
+      {...props}
+      facts={playFacts}
+    />
+  )
+}
+
+function SoloAnswerChoices({
+  animal,
+  theme,
+  answerChoices,
+  dismissedChoices,
+  leavingChoice,
+  answeredCorrectly,
+  difficulty,
+  onSoloChoice,
+}: AnimalPlayContentProps) {
+  return (
+    <div
+      aria-label={`${formatAnimalName(creatureLabel(animal))} choices`}
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+        gap: 8,
+        width: '100%',
+      }}
+    >
+      {answerChoices
+        .filter((choice) => !dismissedChoices.includes(choice.name))
+        .map((choice) => {
+          const isWrong = leavingChoice === choice.name
+          const isCorrect = answeredCorrectly && choice.name === animal.name
+          const borderColor = isCorrect
+            ? theme.colors.primary
+            : isWrong
+              ? theme.colors.secondary
+              : theme.colors.accent
+          const animation = isWrong
+            ? 'animal-choice-fly-away 0.65s ease-in forwards'
+            : isCorrect
+              ? 'animal-choice-pop 0.32s ease both'
+              : undefined
+
+          return (
+            <button
+              key={choice.name}
+              type="button"
+              onClick={() => onSoloChoice(choice)}
+              disabled={Boolean(leavingChoice) || answeredCorrectly}
+              aria-label={creatureDisplayName(choice)}
+              style={{
+                minHeight: 126,
+                padding: 5,
+                borderRadius: 20,
+                border: `4px solid ${borderColor}`,
+                background: theme.colors.surface,
+                color: theme.colors.text,
+                fontFamily: theme.fonts.heading,
+                fontSize: '0.76rem',
+                fontWeight: 800,
+                overflowWrap: 'anywhere',
+                animation,
+              }}
+            >
+              <img
+                src={
+                  choice.kind === 'prehistoric' && difficulty === 'hard'
+                    ? choice.realisticImage
+                    : choice.image
+                }
+                decoding="async"
+                alt=""
+                style={{ width: '100%', height: 84, objectFit: 'contain' }}
+              />
+              {creatureDisplayName(choice)}
+              {isCorrect ? ' \u2713' : isWrong ? ' \u2715' : ''}
+            </button>
+          )
+        })}
+    </div>
+  )
+}
+
+function AnimalGuessingRound(
+  props: AnimalPlayContentProps & { facts: VisualFact[] }
+) {
+  const {
+    facts,
+    mode,
+    animal,
+    theme,
+    isLastAnimal,
+    onNext,
+    answeredCorrectly,
+  } = props
+  const firstStep = mode === 'together' ? -1 : 0
+  const [step, setStep] = useState(firstStep)
+  const atEnd = mode === 'together' && step === facts.length
+  const showAnswer = mode === 'together' && (step === -1 || atEnd)
+  const lastClue = step === facts.length - 1
+  const fact = facts[step]
+  const nextLabel = atEnd
+    ? isLastAnimal
+      ? 'Finish game'
+      : 'Next round'
+    : mode === 'together' && lastClue
+      ? 'Show answer'
+      : 'Next clue'
 
   return (
-    <>
-      <FactGrid
-        key={`${animal.kind}-${animal.name}-${mode}`}
-        facts={soloFacts.slice(0, visibleSoloClues)}
-      />
-      <div
-        aria-label={`${formatAnimalName(creatureLabel(animal))} choices`}
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-          gap: 8,
-          width: '100%',
-        }}
-      >
-        {answerChoices
-          .filter((choice) => !dismissedChoices.includes(choice.name))
-          .map((choice) => {
-            const isWrong = leavingChoice === choice.name
-            const isCorrect = answeredCorrectly && choice.name === animal.name
-            const borderColor = isCorrect
-              ? theme.colors.primary
-              : isWrong
-                ? theme.colors.secondary
-                : theme.colors.accent
-            const animation = isWrong
-              ? 'animal-choice-fly-away 0.65s ease-in forwards'
-              : isCorrect
-                ? 'animal-choice-pop 0.32s ease both'
-                : undefined
-
-            return (
-              <button
-                key={choice.name}
-                type="button"
-                onClick={() => onSoloChoice(choice)}
-                disabled={Boolean(leavingChoice) || answeredCorrectly}
-                aria-label={creatureDisplayName(choice)}
-                style={{
-                  minHeight: 126,
-                  padding: 5,
-                  borderRadius: 20,
-                  border: `4px solid ${borderColor}`,
-                  background: theme.colors.surface,
-                  color: theme.colors.text,
-                  fontFamily: theme.fonts.heading,
-                  fontSize: '0.76rem',
-                  fontWeight: 800,
-                  overflowWrap: 'anywhere',
-                  animation,
-                }}
-              >
-                <img
-                  src={
-                    choice.kind === 'prehistoric' && difficulty === 'hard'
-                      ? choice.realisticImage
-                      : choice.image
-                  }
-                  decoding="async"
-                  alt=""
-                  style={{ width: '100%', height: 84, objectFit: 'contain' }}
-                />
-                {creatureDisplayName(choice)}
-                {isCorrect ? ' âœ“' : isWrong ? ' âœ•' : ''}
-              </button>
-            )
-          })}
+    <section className="animal-guessing-round" aria-label="Guessing round">
+      {showAnswer ? (
+        <div className="animal-guessing-answer">
+          <PicturePortrait
+            label={`Enlarge ${creatureDisplayName(animal)} picture`}
+            creatureKey={animal.name}
+          >
+            <AnimalPortrait animal={animal} />
+          </PicturePortrait>
+        </div>
+      ) : (
+        fact && <FactGrid key={step} facts={[fact]} />
+      )}
+      {mode === 'solo' && <SoloAnswerChoices {...props} />}
+      <div className="activity-inline-action-row animal-guessing-navigation">
+        {(['previous', 'next'] as const).map((direction) => (
+          <AnimalNavigationButton
+            key={direction}
+            direction={direction}
+            label={
+              direction === 'previous'
+                ? atEnd
+                  ? 'Last clue'
+                  : 'Previous clue'
+                : nextLabel
+            }
+            theme={theme}
+            onClick={
+              direction === 'previous'
+                ? () => setStep((value) => Math.max(firstStep, value - 1))
+                : atEnd
+                  ? onNext
+                  : () => setStep((value) => Math.min(facts.length, value + 1))
+            }
+            disabled={
+              answeredCorrectly ||
+              (direction === 'previous'
+                ? step === firstStep
+                : mode === 'solo' && lastClue)
+            }
+          />
+        ))}
       </div>
-    </>
+    </section>
   )
 }
 
@@ -575,12 +559,7 @@ const AnimalTester = (props: ActivityChoreProps) => {
           hideAlt
           showResultBar={mode === 'solo'}
         >
-          <AnimalPlayContent
-            {...playProps}
-            animal={animal}
-            theme={theme}
-            twoPlayersImage={modeImages.together}
-          />
+          <AnimalPlayContent {...playProps} animal={animal} theme={theme} />
         </ActivityPlayArea>
       )}
       <style>{getChoiceFeedbackAnimationStyles('animal-choice')}</style>

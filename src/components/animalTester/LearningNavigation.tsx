@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
 } from 'react'
 import { uiTokens } from '../../tokens'
-import ActionButton from '../ui/ActionButton'
+import AnimalNavigationButton from './AnimalNavigationButton'
 import type { ActivityChoreProps } from '../ui/ActivityControls'
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -21,19 +21,6 @@ const keyboardTargets = new Map<string, (index: number) => number>([
 ])
 const clampStart = (index: number) =>
   Math.max(0, Math.min(ALPHABET.length - VISIBLE_LETTERS, index))
-
-const NavigationArrow = ({ direction }: { direction: 'previous' | 'next' }) => (
-  <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
-    <path
-      d={direction === 'previous' ? 'M30 10 16 24l14 14' : 'm18 10 14 14-14 14'}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-)
 
 type LearningNavigationProps = {
   creatureName: string
@@ -185,7 +172,8 @@ export default function LearningNavigation({
           className={`animal-learning-arrow animal-learning-arrow-${direction}`}
           inert={isOpen}
         >
-          <ActionButton
+          <AnimalNavigationButton
+            direction={direction}
             label={
               direction === 'previous'
                 ? `Previous ${creatureName}`
@@ -193,20 +181,9 @@ export default function LearningNavigation({
                   ? 'Finish learning'
                   : `Next ${creatureName}`
             }
-            icon={null}
             theme={theme}
-            color={theme.colors.primary}
             onClick={direction === 'previous' ? onPrevious : onNext}
             disabled={direction === 'previous' && !canGoPrevious}
-            hideArrow
-            content={<NavigationArrow direction={direction} />}
-            styleOverride={{
-              minHeight: uiTokens.listActionHeight,
-              height: uiTokens.listActionHeight,
-              margin: 0,
-              padding: 0,
-              justifyContent: 'center',
-            }}
           />
         </div>
       ))}
