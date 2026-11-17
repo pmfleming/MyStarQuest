@@ -6,6 +6,13 @@ import { themes } from '../../src/contexts/ThemeContext'
 import type { HistoryPeriod, HistoryView } from '../../src/lib/calendarHistory'
 import { buildCalendarHistory } from '../../src/lib/calendarHistory'
 import { getThemeAsset } from '../../src/ui/themeAssets'
+import { TEST_TYPES } from '../../src/data/types'
+import { testCategory } from '../../src/data/testCategories'
+
+const subjectAssets = import.meta.glob<string>(
+  '../../src/assets/themes/teenie/tests/*.svg',
+  { eager: true, query: '?url', import: 'default' }
+)
 
 const selection = vi.hoisted(() => ({
   selectedDateKey: '2026-10-22',
@@ -106,6 +113,17 @@ it.each(['teenie', 'princess'] as const)(
           },
         },
         {
+          id: 'dressed',
+          data: {
+            taskTitle: 'Get Dressed',
+            taskCollection: 'chores',
+            taskType: 'standard',
+            imageKey: 'gettingDressedQuickly',
+            dateKey: '2026-10-22',
+            delta: 2,
+          },
+        },
+        {
           id: 'water',
           data: {
             taskTitle: 'Water check',
@@ -150,12 +168,132 @@ it.each(['teenie', 'princess'] as const)(
     }
     for (const [title, role] of [
       ['Tidy room', 'tidyingUp'],
+      ['Get Dressed', 'gettingDressed'],
       ['Water check', 'waterToiletOverview'],
     ] as const) {
       const row = screen.getByRole('button', { name: new RegExp(`^${title},`) })
       expect(
         row.querySelector('.calendar-history__artwork > img')
       ).toHaveAttribute('src', getThemeAsset(themeId, role))
+    }
+  }
+)
+
+it.each(['teenie', 'princess'] as const)(
+  'renders all seven study subjects from saved and legacy records in %s history',
+  (themeId) => {
+    const types = TEST_TYPES.filter((type) =>
+      ['letters', 'numbers'].includes(testCategory[type])
+    )
+    const history = buildCalendarHistory(
+      types.flatMap((type) =>
+        ['snapshot', 'legacy', 'empty'].map((source) => ({
+          id: `${type}-${source}`,
+          data: {
+            taskId: `${type}-${source}`,
+            taskTitle: `${type} ${source}`,
+            taskCollection: 'tests',
+            taskType:
+              source === 'snapshot'
+                ? type
+                : source === 'empty'
+                  ? ''
+                  : undefined,
+            // A saved chore image must not disguise a known test subject.
+            imageKey: source === 'snapshot' ? 'gettingDressedQuickly' : '',
+            dateKey: '2026-10-22',
+            delta: 3,
+            pending: source === 'empty',
+          },
+        }))
+      ),
+      [
+        {
+          id: 'reward',
+          data: {
+            rewardTitle: 'Gift',
+            taskType: 'math',
+            dateKey: '2026-10-22',
+            costStars: 2,
+          },
+        },
+      ],
+      [],
+      types.flatMap((type) =>
+        ['legacy', 'empty'].map((source) => ({
+          id: `${type}-${source}`,
+          data: { taskType: type },
+        }))
+      ),
+      [],
+      'Europe/Amsterdam'
+    )
+    const { container } = render(
+      <CalendarActivityHistory
+        theme={themes[themeId]}
+        entries={history}
+        view="all"
+        onViewChange={vi.fn()}
+        period="day"
+        onPeriodChange={vi.fn()}
+        childId="child"
+        loading={false}
+        error={false}
+      />
+    )
+    const subjectImages = new Set<string>()
+    for (const type of types) {
+      for (const source of ['snapshot', 'legacy', 'empty']) {
+        const row = screen.getByRole('button', {
+          name: new RegExp(`^${type} ${source},`),
+        })
+        const scene = row.querySelector('.test-work-mat-artwork')
+        if (themeId === 'teenie') {
+          expect(scene).toHaveAttribute('data-test-type', type)
+          const layers = scene!.querySelectorAll('image')
+          expect(layers).toHaveLength(3)
+          expect(layers[0]).toHaveAttribute(
+            'href',
+            expect.stringContaining('dadaping-study-desk.webp')
+          )
+          expect(layers[1]).toHaveAttribute(
+            'href',
+            subjectAssets[`../../src/assets/themes/teenie/tests/${type}.svg`]
+          )
+          expect(layers[2]).toHaveAttribute(
+            'href',
+            layers[0]!.getAttribute('href')
+          )
+          subjectImages.add(layers[1]!.getAttribute('href')!)
+        } else {
+          expect(scene).toBeNull()
+          expect(
+            row.querySelector('.calendar-history__artwork > img')
+          ).toHaveAttribute(
+            'src',
+            getThemeAsset(
+              themeId,
+              source === 'snapshot' ? 'gettingDressed' : 'mathsIcon'
+            )
+          )
+        }
+      }
+    }
+    expect(
+      screen.getAllByRole('status', { name: 'Waiting to sync' })
+    ).toHaveLength(7)
+    expect(
+      screen
+        .getByRole('button', { name: /^Gift,/ })
+        .querySelector('.test-work-mat-artwork')
+    ).toBeNull()
+    if (themeId === 'teenie') {
+      expect(subjectImages.size).toBe(7)
+      const clips = [...container.querySelectorAll('clipPath')].map(
+        (clip) => clip.id
+      )
+      expect(clips).toHaveLength(21)
+      expect(new Set(clips).size).toBe(21)
     }
   }
 )

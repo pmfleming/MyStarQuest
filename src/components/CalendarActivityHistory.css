@@ -120,7 +120,8 @@
   align-self: stretch;
   min-height: 80px;
 }
-.calendar-history__artwork > img {
+.calendar-history__artwork > img,
+.calendar-history__artwork > .test-work-mat-artwork {
   position: absolute;
   inset: 0;
   width: 100%;

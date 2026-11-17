@@ -94,7 +94,7 @@ export function buildCalendarHistory(
           timestamp: date?.getTime() ?? 0,
           stars: finite(reward ? data.costStars : data.delta),
           imageKey: text(data.imageKey ?? definition?.imageKey),
-          taskType: text(data.taskType ?? definition?.taskType),
+          taskType: text(data.taskType) || text(definition?.taskType),
           pending: data.pending === true,
           outcome: text(data.outcome) || 'success',
         },

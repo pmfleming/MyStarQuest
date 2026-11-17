@@ -18,6 +18,8 @@ import CalendarDateControl from './CalendarDateControl'
 import ResourceLoadingIcon from './ui/ResourceLoadingIcon'
 import ExpandableAgendaItem from './ExpandableAgendaItem'
 import AgendaTime from './AgendaTime'
+import TestWorkMatArtwork from './TestWorkMatArtwork'
+import { isWorkMatTestType } from '../ui/testWorkMatAssets'
 import { uiTokens } from '../tokens'
 import './DayAgenda.css'
 import './CalendarActivityHistory.css'
@@ -101,12 +103,18 @@ function HistoryEntry({
         </span>
       )}
       <div className="calendar-history__artwork">
-        <img
-          src={artwork || historyIcon(theme, item.kind)}
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
+        {theme.id === 'teenie' &&
+        item.kind !== 'rewards' &&
+        isWorkMatTestType(item.taskType) ? (
+          <TestWorkMatArtwork taskType={item.taskType} />
+        ) : (
+          <img
+            src={artwork || historyIcon(theme, item.kind)}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+        )}
         {item.pending && (
           <span className="calendar-history__pending">
             <ResourceLoadingIcon

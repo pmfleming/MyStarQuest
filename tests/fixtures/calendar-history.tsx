@@ -11,6 +11,9 @@ import {
 } from '../../src/lib/calendarHistory'
 import { buildDateKey, parseDateKey } from '../../src/lib/today'
 import '../../src/index.css'
+import { TEST_TYPES } from '../../src/data/types'
+import { testCategory } from '../../src/data/testCategories'
+import { TEST_TEMPLATES } from '../../functions/src/sharing/defaultTests'
 
 const entries = buildCalendarHistory(
   [
@@ -30,6 +33,7 @@ const entries = buildCalendarHistory(
       data: {
         taskTitle: 'Maths',
         taskCollection: 'tests',
+        taskType: 'math',
         dateKey: '2026-10-22',
         createdAt: new Date('2026-10-22T10:30:00Z'),
         delta: 3,
@@ -72,12 +76,33 @@ const entries = buildCalendarHistory(
   [],
   'Europe/London'
 )
+const studyEntries = buildCalendarHistory(
+  TEST_TYPES.filter((type) =>
+    ['letters', 'numbers'].includes(testCategory[type])
+  ).map((type, index) => ({
+    id: type,
+    data: {
+      taskTitle: TEST_TEMPLATES[type].title,
+      taskCollection: 'tests',
+      taskType: type,
+      dateKey: '2026-10-22',
+      occurredAt: Date.parse('2026-10-22T08:00:00Z') + index * 3600000,
+      delta: 3,
+    },
+  })),
+  [],
+  [],
+  [],
+  [],
+  'Europe/London'
+)
 export default function Fixture() {
+  const parameters = new URLSearchParams(location.search)
   const theme =
-    new URLSearchParams(location.search).get('theme') === 'teenie'
-      ? themes.teenie
-      : themes.princess
-  const [view, setView] = useState<HistoryView>('all')
+    parameters.get('theme') === 'teenie' ? themes.teenie : themes.princess
+  const [view, setView] = useState<HistoryView>(
+    parameters.has('study') ? 'completed' : 'all'
+  )
   const [period, setPeriod] = useState<HistoryPeriod>('day')
   const [selectedDateKey, setSelectedDateKey] = useState('2026-10-22')
   return (
@@ -104,7 +129,7 @@ export default function Fixture() {
       >
         <CalendarActivityHistory
           theme={theme}
-          entries={entries}
+          entries={parameters.has('study') ? studyEntries : entries}
           view={view}
           onViewChange={setView}
           period={period}
