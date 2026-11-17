@@ -1,0 +1,119 @@
+{
+  "tool": "Built-in image_gen",
+  "purpose": "Princess weekday portraits with coloured dresses, readable day plaques and meaning symbols",
+  "size": [512, 512],
+  "assets": [
+    {
+      "id": "mon",
+      "label": "Mon",
+      "colour": "lavender",
+      "symbol": "a large pale golden crescent moon",
+      "meaning": "Moon",
+      "prompt": "Use case: illustration-story. Create ONE finished square transparent calendar weekday icon for the MyStarQuest children's app. Reference image 1 is the exact princess identity and illustration style: preserve her chestnut wavy hair, large brown eyes, young friendly face, gold crown with pink heart jewel, warm smooth shaded hand-drawn storybook style and crisp contours. Reference image 2 is ONLY layout inspiration: a compact character bust holding a wide cream rounded plaque across the bottom, with very large dark-purple rounded bold day lettering and a meaningful ornament. Do NOT depict the Teenieping character. Princess wears a gold-trimmed puff-sleeve dress in the specified colour. Keep enough shoulders visible to distinguish the dress colour. Face occupies upper-middle, crown fits safely inside frame, plaque spans nearly full width at bottom and about 30% image height, held naturally by her two hands. Exact day text must fill most plaque width, readable at 44px. Integrate the specified prominent meaningful object next to the princess above the plaque or on its corner, never covering letters or face. Object must be recognizable at small size, not just tiny decoration. One princess, one plaque, one meaningful object. Tight square composition fills 94% canvas with safe margin. Genuine transparent background, clean alpha, no scenery, no ground plane, no watermark, no extra text.\nDress colour: lavender. Meaningful object: a large pale golden crescent moon. Exact text on plaque: \"Mon\".",
+      "source": "C:/Users/Paul_/.codex/generated_images/01a1e8be-1c64-7870-b745-6605464466e5/exec-3d658ffc-a174-45fb-a6bf-1c3c9b186521.png",
+      "output": "src/assets/calendar/weekdays/mon-princess.webp",
+      "references": [
+        "src/assets/themes/princess/brave-princess.png",
+        "src/assets/calendar/weekdays/mon-teenie.webp"
+      ],
+      "bytes": 54622,
+      "exportedSize": [512, 512]
+    },
+    {
+      "id": "tue",
+      "label": "Tue",
+      "colour": "ruby red",
+      "symbol": "a golden courage shield bearing a simple star",
+      "meaning": "Tyr / courage",
+      "prompt": "Use case: illustration-story. Create ONE finished square transparent calendar weekday icon for the MyStarQuest children's app. Reference image 1 is the exact princess identity and illustration style: preserve her chestnut wavy hair, large brown eyes, young friendly face, gold crown with pink heart jewel, warm smooth shaded hand-drawn storybook style and crisp contours. Reference image 2 is the approved Monday princess icon: match its precise character proportions, crown, cream plaque shape, purple type, warm illustration finish and layout as a coordinated seven-day set. Replace the Monday word, lavender dress colour and moon with the day-specific details below. Layout: a compact character bust holding a wide cream rounded plaque across the bottom, with very large dark-purple rounded bold day lettering and a meaningful ornament.  Princess wears a gold-trimmed puff-sleeve dress in the specified colour. Keep enough shoulders visible to distinguish the dress colour. Face occupies upper-middle, crown fits safely inside frame, plaque spans nearly full width at bottom and about 30% image height, held naturally by her two hands. Exact day text must fill most plaque width, readable at 44px. Integrate the specified prominent meaningful object next to the princess above the plaque or on its corner, never covering letters or face. Object must be recognizable at small size, not just tiny decoration. One princess, one plaque, one meaningful object. Tight square composition fills 94% canvas with safe margin. Genuine transparent background, clean alpha, no scenery, no ground plane, no watermark, no extra text.\nDress colour: ruby red. Meaningful object: a golden courage shield bearing a simple star. Exact text on plaque: \"Tue\".",
+      "source": "C:/Users/Paul_/.codex/generated_images/01a1e8be-1c64-7870-b745-6605464466e5/exec-0554077c-1cf9-43bb-a318-dfc192e6b3d5.png",
+      "output": "src/assets/calendar/weekdays/tue-princess.webp",
+      "references": [
+        "src/assets/themes/princess/brave-princess.png",
+        "output/calendar-weekdays/raw/mon-princess.png"
+      ],
+      "bytes": 58920,
+      "exportedSize": [512, 512]
+    },
+    {
+      "id": "wed",
+      "label": "Wed",
+      "colour": "emerald green",
+      "symbol": "an open book with ivory pages and gold-edged green cover representing wisdom",
+      "meaning": "Odin / knowledge",
+      "prompt": "Use case: illustration-story. Create ONE finished square transparent calendar weekday icon for the MyStarQuest children's app. Reference image 1 is the exact princess identity and illustration style: preserve her chestnut wavy hair, large brown eyes, young friendly face, gold crown with pink heart jewel, warm smooth shaded hand-drawn storybook style and crisp contours. Reference image 2 is the approved Monday princess icon: match its precise character proportions, crown, cream plaque shape, purple type, warm illustration finish and layout as a coordinated seven-day set. Replace the Monday word, lavender dress colour and moon with the day-specific details below. Layout: a compact character bust holding a wide cream rounded plaque across the bottom, with very large dark-purple rounded bold day lettering and a meaningful ornament.  Princess wears a gold-trimmed puff-sleeve dress in the specified colour. Keep enough shoulders visible to distinguish the dress colour. Face occupies upper-middle, crown fits safely inside frame, plaque spans nearly full width at bottom and about 30% image height, held naturally by her two hands. Exact day text must fill most plaque width, readable at 44px. Integrate the specified prominent meaningful object next to the princess above the plaque or on its corner, never covering letters or face. Object must be recognizable at small size, not just tiny decoration. One princess, one plaque, one meaningful object. Tight square composition fills 94% canvas with safe margin. Genuine transparent background, clean alpha, no scenery, no ground plane, no watermark, no extra text.\nDress colour: emerald green. Meaningful object: an open book with ivory pages and gold-edged green cover representing wisdom. Exact text on plaque: \"Wed\".",
+      "source": "C:/Users/Paul_/.codex/generated_images/01a1e8be-1c64-7870-b745-6605464466e5/exec-23db5b35-3f35-479a-a77b-f8f46749f946.png",
+      "output": "src/assets/calendar/weekdays/wed-princess.webp",
+      "references": [
+        "src/assets/themes/princess/brave-princess.png",
+        "output/calendar-weekdays/raw/mon-princess.png"
+      ],
+      "bytes": 60510,
+      "exportedSize": [512, 512]
+    },
+    {
+      "id": "thu",
+      "label": "Thu",
+      "colour": "sky blue",
+      "symbol": "a friendly silver-and-gold toy hammer with one bold golden lightning bolt beside its head",
+      "meaning": "Thor / lightning hammer",
+      "prompt": "Use case: illustration-story. Create ONE finished square transparent calendar weekday icon for the MyStarQuest children's app. Reference image 1 is the exact princess identity and illustration style: preserve her chestnut wavy hair, large brown eyes, young friendly face, gold crown with pink heart jewel, warm smooth shaded hand-drawn storybook style and crisp contours. Reference image 2 is the approved Monday princess icon: match its precise character proportions, crown, cream plaque shape, purple type, warm illustration finish and layout as a coordinated seven-day set. Replace the Monday word, lavender dress colour and moon with the day-specific details below. Layout: a compact character bust holding a wide cream rounded plaque across the bottom, with very large dark-purple rounded bold day lettering and a meaningful ornament.  Princess wears a gold-trimmed puff-sleeve dress in the specified colour. Keep enough shoulders visible to distinguish the dress colour. Face occupies upper-middle, crown fits safely inside frame, plaque spans nearly full width at bottom and about 30% image height, held naturally by her two hands. Exact day text must fill most plaque width, readable at 44px. Integrate the specified prominent meaningful object next to the princess above the plaque or on its corner, never covering letters or face. Object must be recognizable at small size, not just tiny decoration. One princess, one plaque, one meaningful object. Tight square composition fills 94% canvas with safe margin. Genuine transparent background, clean alpha, no scenery, no ground plane, no watermark, no extra text.\nDress colour: sky blue. Meaningful object: a friendly silver-and-gold toy hammer with one bold golden lightning bolt beside its head. Exact text on plaque: \"Thu\".",
+      "source": "C:/Users/Paul_/.codex/generated_images/01a1e8be-1c64-7870-b745-6605464466e5/exec-c17d1eb5-7713-4e05-ae24-224067723dbf.png",
+      "output": "src/assets/calendar/weekdays/thu-princess.webp",
+      "references": [
+        "src/assets/themes/princess/brave-princess.png",
+        "output/calendar-weekdays/raw/mon-princess.png"
+      ],
+      "bytes": 63192,
+      "exportedSize": [512, 512]
+    },
+    {
+      "id": "fri",
+      "label": "Fri",
+      "colour": "rose pink",
+      "symbol": "a large glossy pink heart edged in gold representing love",
+      "meaning": "Frigg / love",
+      "prompt": "Use case: illustration-story. Create ONE finished square transparent calendar weekday icon for the MyStarQuest children's app. Reference image 1 is the exact princess identity and illustration style: preserve her chestnut wavy hair, large brown eyes, young friendly face, gold crown with pink heart jewel, warm smooth shaded hand-drawn storybook style and crisp contours. Reference image 2 is the approved Monday princess icon: match its precise character proportions, crown, cream plaque shape, purple type, warm illustration finish and layout as a coordinated seven-day set. Replace the Monday word, lavender dress colour and moon with the day-specific details below. Layout: a compact character bust holding a wide cream rounded plaque across the bottom, with very large dark-purple rounded bold day lettering and a meaningful ornament.  Princess wears a gold-trimmed puff-sleeve dress in the specified colour. Keep enough shoulders visible to distinguish the dress colour. Face occupies upper-middle, crown fits safely inside frame, plaque spans nearly full width at bottom and about 30% image height, held naturally by her two hands. Exact day text must fill most plaque width, readable at 44px. Integrate the specified prominent meaningful object next to the princess above the plaque or on its corner, never covering letters or face. Object must be recognizable at small size, not just tiny decoration. One princess, one plaque, one meaningful object. Tight square composition fills 94% canvas with safe margin. Genuine transparent background, clean alpha, no scenery, no ground plane, no watermark, no extra text.\nDress colour: rose pink. Meaningful object: a large glossy pink heart edged in gold representing love. Exact text on plaque: \"Fri\".",
+      "source": "C:/Users/Paul_/.codex/generated_images/01a1e8be-1c64-7870-b745-6605464466e5/exec-3216f1bb-107c-4f4b-9cae-9a7ee62c09f7.png",
+      "output": "src/assets/calendar/weekdays/fri-princess.webp",
+      "references": [
+        "src/assets/themes/princess/brave-princess.png",
+        "output/calendar-weekdays/raw/mon-princess.png"
+      ],
+      "bytes": 56644,
+      "exportedSize": [512, 512]
+    },
+    {
+      "id": "sat",
+      "label": "Sat",
+      "colour": "violet purple",
+      "symbol": "a large golden planet Saturn with a clearly visible tilted lavender ring",
+      "meaning": "Saturn / rings",
+      "prompt": "Use case: illustration-story. Create ONE finished square transparent calendar weekday icon for the MyStarQuest children's app. Reference image 1 is the exact princess identity and illustration style: preserve her chestnut wavy hair, large brown eyes, young friendly face, gold crown with pink heart jewel, warm smooth shaded hand-drawn storybook style and crisp contours. Reference image 2 is the approved Monday princess icon: match its precise character proportions, crown, cream plaque shape, purple type, warm illustration finish and layout as a coordinated seven-day set. Replace the Monday word, lavender dress colour and moon with the day-specific details below. Layout: a compact character bust holding a wide cream rounded plaque across the bottom, with very large dark-purple rounded bold day lettering and a meaningful ornament.  Princess wears a gold-trimmed puff-sleeve dress in the specified colour. Keep enough shoulders visible to distinguish the dress colour. Face occupies upper-middle, crown fits safely inside frame, plaque spans nearly full width at bottom and about 30% image height, held naturally by her two hands. Exact day text must fill most plaque width, readable at 44px. Integrate the specified prominent meaningful object next to the princess above the plaque or on its corner, never covering letters or face. Object must be recognizable at small size, not just tiny decoration. One princess, one plaque, one meaningful object. Tight square composition fills 94% canvas with safe margin. Genuine transparent background, clean alpha, no scenery, no ground plane, no watermark, no extra text.\nDress colour: violet purple. Meaningful object: a large golden planet Saturn with a clearly visible tilted lavender ring. Exact text on plaque: \"Sat\".",
+      "source": "C:/Users/Paul_/.codex/generated_images/01a1e8be-1c64-7870-b745-6605464466e5/exec-b272e95b-5b7d-408e-9f65-20883db45cec.png",
+      "output": "src/assets/calendar/weekdays/sat-princess.webp",
+      "references": [
+        "src/assets/themes/princess/brave-princess.png",
+        "output/calendar-weekdays/raw/mon-princess.png"
+      ],
+      "bytes": 59420,
+      "exportedSize": [512, 512]
+    },
+    {
+      "id": "sun",
+      "label": "Sun",
+      "colour": "sunshine yellow",
+      "symbol": "a large warm golden sun with a round center and simple clearly defined rays",
+      "meaning": "Sun / sunshine",
+      "prompt": "Use case: illustration-story. Create ONE finished square transparent calendar weekday icon for the MyStarQuest children's app. Reference image 1 is the exact princess identity and illustration style: preserve her chestnut wavy hair, large brown eyes, young friendly face, gold crown with pink heart jewel, warm smooth shaded hand-drawn storybook style and crisp contours. Reference image 2 is the approved Monday princess icon: match its precise character proportions, crown, cream plaque shape, purple type, warm illustration finish and layout as a coordinated seven-day set. Replace the Monday word, lavender dress colour and moon with the day-specific details below. Layout: a compact character bust holding a wide cream rounded plaque across the bottom, with very large dark-purple rounded bold day lettering and a meaningful ornament.  Princess wears a gold-trimmed puff-sleeve dress in the specified colour. Keep enough shoulders visible to distinguish the dress colour. Face occupies upper-middle, crown fits safely inside frame, plaque spans nearly full width at bottom and about 30% image height, held naturally by her two hands. Exact day text must fill most plaque width, readable at 44px. Integrate the specified prominent meaningful object next to the princess above the plaque or on its corner, never covering letters or face. Object must be recognizable at small size, not just tiny decoration. One princess, one plaque, one meaningful object. Tight square composition fills 94% canvas with safe margin. Genuine transparent background, clean alpha, no scenery, no ground plane, no watermark, no extra text.\nDress colour: sunshine yellow. Meaningful object: a large warm golden sun with a round center and simple clearly defined rays. Exact text on plaque: \"Sun\".",
+      "source": "C:/Users/Paul_/.codex/generated_images/01a1e8be-1c64-7870-b745-6605464466e5/exec-4925987d-c920-4229-836b-ea8bdce1e297.png",
+      "output": "src/assets/calendar/weekdays/sun-princess.webp",
+      "references": [
+        "src/assets/themes/princess/brave-princess.png",
+        "output/calendar-weekdays/raw/mon-princess.png"
+      ],
+      "bytes": 57468,
+      "exportedSize": [512, 512]
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import { themes, type Theme } from '../../src/contexts/ThemeContext'
 import { parseDateKey } from '../../src/lib/today'
 import type { HistoryPeriod } from '../../src/lib/calendarHistory'
 import twinkle from '../../src/assets/teenie/twinkle.webp'
-import mondaySymbol from '../../src/assets/calendar/weekdays/mon-princess.svg'
+import mondaySymbol from '../../src/assets/calendar/weekdays/mon-princess.webp'
 
 beforeEach(() => {
   vi.useFakeTimers()
