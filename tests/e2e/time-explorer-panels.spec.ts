@@ -19,6 +19,7 @@ test('reveals a newly opened calendar below the clock on a short screen', async 
       )
     })
     .toBe(true)
+  await expect(page.locator('.scroll-header')).toHaveCSS('opacity', '1')
   await period.click()
   await expect(page.getByRole('region', { name: /^Agenda for / })).toHaveCount(
     1
@@ -36,6 +37,31 @@ test.beforeEach(async ({ page }) => {
   })
   await page.route('https://api.open-meteo.com/**', (route) => route.abort())
   await page.goto('/tests/fixtures/time-explorer.html')
+})
+
+test('the explorer controls hide on scroll down and return on scroll up', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 500 })
+  await page.getByRole('button', { name: 'Show calendar', exact: true }).click()
+  await page.getByRole('radio', { name: 'Month', exact: true }).click()
+
+  const header = page.locator('.scroll-header')
+  const region = page.locator('.app-scroll-region')
+  const headerHeight = await header.evaluate((element) => element.clientHeight)
+  await region.evaluate((element) => {
+    element.scrollTop = element.scrollHeight
+  })
+  await expect(header).toHaveAttribute('data-hidden', 'true')
+
+  await region.evaluate((element, height) => {
+    element.scrollTop -= height
+  }, headerHeight)
+  await expect(header).toHaveAttribute('data-hidden', 'false')
+  await expect(header).toHaveCSS('opacity', '1')
+  expect(await region.evaluate((element) => element.scrollTop)).toBeGreaterThan(
+    0
+  )
 })
 
 test('every explorer panel animates in and poofs out before unmounting', async ({

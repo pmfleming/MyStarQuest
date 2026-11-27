@@ -1,5 +1,16 @@
 import { useRef, useState, type UIEvent } from 'react'
 
+const headerRevealPositions = new WeakMap<HTMLElement, number>()
+
+export function scrollWithHeaderVisible(element: HTMLElement, top: number) {
+  const previousTop = element.scrollTop
+  element.scrollTo({ top, behavior: 'instant' })
+  // Match the next scroll event against the actual, potentially clamped position.
+  if (element.scrollTop !== previousTop) {
+    headerRevealPositions.set(element, element.scrollTop)
+  }
+}
+
 export function useScrollHeader(height: number, active = true) {
   const headerRef = useRef<HTMLDivElement>(null)
   const previousTop = useRef(0)
@@ -18,9 +29,12 @@ export function useScrollHeader(height: number, active = true) {
     const top = Math.max(0, Math.min(element.scrollTop, max))
     const delta = top - previousTop.current
     previousTop.current = top
-    // Keep keyboard-focused controls available while the page scrolls.
+    const revealTop = headerRevealPositions.get(element)
+    headerRevealPositions.delete(element)
     const reveal =
-      top === 0 || !!headerRef.current?.querySelector(':focus-visible')
+      top === 0 ||
+      (revealTop !== undefined && top === Math.min(revealTop, max)) ||
+      !!headerRef.current?.querySelector(':focus-visible')
     // Accumulate only the distance travelled since the previous event, clamped
     // to the bar's height. Reversing scroll reveals it immediately, even far
     // down the page. No time-based transition: the bar stays under the finger.

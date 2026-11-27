@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from 'react'
 import { ActivityTabVisibleContext } from '../contexts/ActivityTabContext'
+import { scrollWithHeaderVisible } from '../hooks/useScrollHeader'
 import './WhimsicalViewTransition.css'
 
 export default function WhimsicalViewTransition({
@@ -35,14 +36,13 @@ export default function WhimsicalViewTransition({
         const scroller = panel?.closest<HTMLElement>('.app-scroll-region')
         if (!panel || !scroller) return
         const padding = parseFloat(getComputedStyle(scroller).paddingTop) || 24
-        scroller.scrollTo({
-          top:
-            scroller.scrollTop +
+        scrollWithHeaderVisible(
+          scroller,
+          scroller.scrollTop +
             panel.getBoundingClientRect().top -
             scroller.getBoundingClientRect().top -
-            padding,
-          behavior: 'instant',
-        })
+            padding
+        )
       },
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 450
     )

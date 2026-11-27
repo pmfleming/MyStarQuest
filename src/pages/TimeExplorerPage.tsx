@@ -76,7 +76,6 @@ const TimeExplorerPage = () => {
   return (
     <TabContent
       theme={theme}
-      collapseHeader={false}
       headerHeight={uiTokens.pageControlHeight}
       header={
         <header aria-label="Time Explorer controls">
