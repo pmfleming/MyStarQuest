@@ -1,8 +1,24 @@
+import type { WeatherGarment } from '../lib/weather/weatherVisuals'
 import type { ThemeId } from './themeOptions'
 import { createAssetResolver } from '../data/assetCatalog'
+import type { WeatherScene } from '../lib/weather/weatherConditions'
+import meadow from '../assets/weather/meadow-foreground.webp'
+
+import calm from '../assets/weather/controls/wind-calm.webp'
+import breeze from '../assets/weather/controls/wind-light.webp'
+import moderate from '../assets/weather/controls/wind-moderate.webp'
+import strong from '../assets/weather/controls/wind-strong.webp'
+
+import cloud from '../assets/weather/controls/cloud.webp'
+import raindrop from '../assets/weather/controls/raindrop.webp'
+import snowflake from '../assets/weather/controls/snowflake.webp'
+import hailstone from '../assets/weather/controls/hailstone.webp'
+
+export const precipitationArt = { cloud, raindrop, snowflake, hailstone }
+export const windsocks = [calm, breeze, moderate, strong] as const
 
 const artwork = import.meta.glob<string>(
-  '../assets/themes/*/weather/{environment.webp,wardrobe.png}',
+  '../assets/themes/*/weather/{environment.webp,layers/*.webp,landscapes/*.webp,options/{sun,moon,mist}.webp}',
   {
     eager: true,
     query: '?url',
@@ -16,58 +32,55 @@ const asset = createAssetResolver(
   'Missing weather artwork'
 )
 
-export const getWeatherEnvironment = (theme: ThemeId) =>
-  asset(`${theme}/weather/environment.webp`)
+const foreground = createAssetResolver(
+  import.meta.glob<string>('../assets/weather/foregrounds/*.webp', {
+    eager: true,
+    query: '?url',
+    import: 'default',
+  }),
+  '../assets/weather/foregrounds/',
+  'Missing weather foreground'
+)
 
-export const getWeatherWardrobe = (theme: ThemeId) =>
-  asset(`${theme}/weather/wardrobe.png`)
+// Several conditions share terrain; precipitation, lighting and foregrounds distinguish them.
+const scenery = {
+  sunny: ['meadow', 'meadow'],
+  'partly-cloudy': ['meadow', 'meadow'],
+  overcast: ['cloud', 'meadow'],
+  drizzle: ['cloud', 'rain'],
+  rain: ['rain', 'rain'],
+  'heavy-rain': ['storm', 'rain'],
+  thunderstorm: ['storm', 'wind'],
+  hail: ['storm', 'ice'],
+  fog: ['fog', 'rain'],
+  sleet: ['rain', 'snow'],
+  'freezing-rain': ['ice', 'ice'],
+  snow: ['snow', 'snow'],
+  'heavy-snow': ['snow', 'snow'],
+  windy: ['wind', 'wind'],
+  hot: ['heat', 'heat'],
+  cold: ['ice', 'ice'],
+  'clear-night': ['night', 'night'],
+  'partly-cloudy-night': ['night', 'night'],
+  unavailable: ['meadow', 'meadow'],
+} as const satisfies Record<WeatherScene, readonly [string, string]>
 
-// Foot centres/baselines in the atlas's 400 × 500 coordinate system.
-// The artwork is not centred on its grid: anchor the drawing, not the cell.
-// Recalibrate these points when either wardrobe image is replaced.
-export const weatherCharacterAnchors: Record<ThemeId, [number, number][]> = {
-  princess: [
-    [64.71, 99.5],
-    [154.01, 99.5],
-    [243.14, 99.5],
-    [332.09, 99.5],
-    [64.53, 199.71],
-    [154.55, 199.71],
-    [244.56, 199.71],
-    [333.69, 200.07],
-    [63.99, 298.15],
-    [154.9, 298.15],
-    [244.74, 298.15],
-    [334.4, 298.5],
-    [63.28, 395.51],
-    [154.19, 395.51],
-    [244.03, 395.51],
-    [334.58, 395.86],
-    [63.64, 496.79],
-    [154.01, 496.79],
-    [244.21, 496.79],
-    [334.22, 496.43],
-  ],
-  teenie: [
-    [53.3, 99.86],
-    [142.6, 99.86],
-    [240.11, 99.5],
-    [338.86, 99.5],
-    [53.48, 197.22],
-    [144.74, 197.22],
-    [242.42, 197.57],
-    [341.89, 197.22],
-    [52.94, 297.43],
-    [146.35, 297.08],
-    [243.85, 297.79],
-    [341.89, 297.79],
-    [52.05, 393.72],
-    [146.52, 392.65],
-    [244.74, 392.3],
-    [343.32, 392.3],
-    [53.65, 493.22],
-    [147.95, 493.22],
-    [245.1, 493.22],
-    [342.78, 493.22],
-  ],
+export function getWeatherScenery(theme: ThemeId, scene: WeatherScene) {
+  const [sky, ground] = scenery[scene]
+  return {
+    background: asset(
+      `${theme}/weather/${sky === 'meadow' ? 'environment' : 'landscapes/' + sky}.webp`
+    ),
+    foreground: ground === 'meadow' ? meadow : foreground(`${ground}.webp`),
+  }
 }
+
+export const getSkyControlImage = (
+  theme: ThemeId,
+  symbol: 'sun' | 'moon' | 'mist'
+) => asset(`${theme}/weather/options/${symbol}.webp`)
+
+export const getWeatherLayer = (
+  theme: ThemeId,
+  layer: WeatherGarment | 'base'
+) => asset(`${theme}/weather/layers/${layer}.webp`)

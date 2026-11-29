@@ -1,3 +1,4 @@
+import { decodeStoryImages } from './storyLayerScene'
 import './storyMorningRooms.css'
 import odette from '../assets/comic/opening/morning-rooms/odette-rainbow.png'
 import primarina from '../assets/comic/opening/morning-rooms/primarina-aquafox.png'
@@ -34,9 +35,7 @@ export function createMorningRooms(picture: HTMLElement) {
   }
   let disposed = false
   picture.append(grid)
-  void Promise.all(
-    [...grid.querySelectorAll('img')].map((image) => image.decode())
-  )
+  void decodeStoryImages(grid)
     .then(() => {
       if (!disposed) grid.classList.add('ready')
     })

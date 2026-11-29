@@ -113,10 +113,7 @@ export default function SharingTester(props: SharingTesterProps) {
   return (
     <MathActivityShell
       {...props}
-      persistence={challenge.persistence}
-      isFinished={isFinished}
-      isSuccessState={challenge.isSuccessState}
-      isSetup={challenge.isSetup}
+      challenge={challenge}
       animationStyles={getActivityFeedbackAnimationStyles('share')}
       difficultyControl={
         <CrownDifficultyControl

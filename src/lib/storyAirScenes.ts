@@ -1,8 +1,4 @@
-import {
-  syncStoryAnimationVisibility,
-  createStoryLayerScene,
-  storyImage,
-} from './storyLayerScene'
+import { createStoryLayerScene, storyImage } from './storyLayerScene'
 import sizes from '../assets/comic/layers/air/sizes.json'
 import './storyAirScenes.css'
 import { createStoryScenery } from './storySceneryDepth'
@@ -15,16 +11,6 @@ const assets = import.meta.glob<string>('../assets/comic/layers/air/*.webp', {
 const asset = (name: string) =>
   assets[`../assets/comic/layers/air/${name}.webp`]!
 const dimensions: Record<string, { width: number; height: number }> = sizes
-export const airSceneIds = [
-  '37-playground-surprise',
-  '38-rainbow-slide',
-  '39-shell-swings',
-  '40-rainbow-stepping-stones',
-  '41-cloud-roundabout',
-  '42-cloud-trampolines',
-  '43-climbing-bridge',
-]
-
 type Pose = {
   x: number
   y: number
@@ -44,15 +30,22 @@ type Motion = {
 
 /** Animate independent original cutouts over clean scenery, never the flattened picture. */
 export function createAirScenes(host: HTMLElement) {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let width = 1448,
     height = 1086
   let motions: Motion[] = []
-  let animations: Animation[] = []
 
+  const builders = new Map<string, () => void>([
+    ['37-playground-surprise', playground],
+    ['38-rainbow-slide', slide],
+    ['39-shell-swings', swings],
+    ['40-rainbow-stepping-stones', stones],
+    ['41-cloud-roundabout', roundabout],
+    ['42-cloud-trampolines', trampolines],
+    ['43-climbing-bridge', bridge],
+  ])
   const scene = createStoryLayerScene(host, {
     className: 'air-scene',
-    panelIds: airSceneIds,
+    panelIds: [...builders.keys()],
     build(stage, id) {
       const size = dimensions[id]!
       width = size.width
@@ -60,23 +53,11 @@ export function createAirScenes(host: HTMLElement) {
       stage.append(image(id, 'air-background'))
       const scenery = createStoryScenery('clouds')
       stage.append(scenery.midground)
-      const builders = [
-        playground,
-        slide,
-        swings,
-        stones,
-        roundabout,
-        trampolines,
-        bridge,
-      ]
-      builders[airSceneIds.indexOf(id)]!()
+      builders.get(id)?.()
       stage.append(scenery.foreground)
     },
-    onReady: startMotion,
-    onVisibilityChange: () => syncStoryAnimationVisibility(animations),
+    animate,
     onStop() {
-      animations.forEach((animation) => animation.cancel())
-      animations = []
       motions = []
     },
   })
@@ -214,14 +195,14 @@ export function createAirScenes(host: HTMLElement) {
         for (const [stroke, strokeWidth, dash] of [
           ['#8b4c18', '9', ''],
           ['#ffe49a', '5', '5 5'],
-        ]) {
+        ] as const) {
           const line = document.createElementNS(ns, 'line')
           line.setAttribute('x1', String(x + side * 34))
           line.setAttribute('y1', '320')
           line.setAttribute('x2', String(x + side * 100))
           line.setAttribute('y2', '682')
-          line.setAttribute('stroke', stroke!)
-          line.setAttribute('stroke-width', strokeWidth!)
+          line.setAttribute('stroke', stroke)
+          line.setAttribute('stroke-width', strokeWidth)
           if (dash) line.setAttribute('stroke-dasharray', dash)
           chains.append(line)
         }
@@ -260,7 +241,7 @@ export function createAirScenes(host: HTMLElement) {
       [1240, 587, 0.61],
       [1380, 547, 0.51],
       [1570, 493, 0.42],
-    ]
+    ] as const
     for (const [name, h, phase] of [
       ['green', 300, 0.16],
       ['turtle', 265, 0.47],
@@ -268,8 +249,8 @@ export function createAirScenes(host: HTMLElement) {
       const points: Pose[] = []
       landings.forEach(([x, y, scale], i) => {
         points.push({
-          x: x!,
-          y: y!,
+          x,
+          y,
           scale,
           opacity: i === 0 || i === landings.length - 1 ? 0 : 1,
           offset: i / (landings.length - 1),
@@ -277,9 +258,9 @@ export function createAirScenes(host: HTMLElement) {
         const next = landings[i + 1]
         if (next)
           points.push({
-            x: (x! + next[0]!) / 2,
-            y: (y! + next[1]!) / 2 - 95,
-            scale: (scale! + next[2]!) / 2,
+            x: (x + next[0]) / 2,
+            y: (y + next[1]) / 2 - 95,
+            scale: (scale + next[2]) / 2,
             angle: -5,
             offset: (i + 0.5) / (landings.length - 1),
           })
@@ -389,10 +370,7 @@ export function createAirScenes(host: HTMLElement) {
     }
     stage.append(image('bridge-foreground', 'air-foreground'))
   }
-  function startMotion() {
-    animations.forEach((animation) => animation.cancel())
-    animations = []
-    if (reduced.matches || !stage.classList.contains('ready')) return
+  function animate(animations: Animation[]) {
     for (const motion of motions) {
       const animation = motion.element.animate(motion.frames, {
         duration: motion.duration,
@@ -401,16 +379,8 @@ export function createAirScenes(host: HTMLElement) {
         fill: 'both',
       })
       animation.currentTime = motion.phase * motion.duration
-      if (document.hidden) animation.pause()
       animations.push(animation)
     }
   }
-  reduced.addEventListener('change', startMotion)
-  return {
-    ...scene,
-    dispose() {
-      scene.dispose()
-      reduced.removeEventListener('change', startMotion)
-    },
-  }
+  return scene
 }

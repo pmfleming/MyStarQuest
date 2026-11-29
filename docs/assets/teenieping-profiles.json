@@ -1,8 +1,8 @@
 {
   "status": "Research catalog integrated into the Teeniepings game collection",
-  "researchedOn": "2026-09-06",
-  "scope": "All 87 top-level WebP portraits in src/assets/teenie; excludes the six castle scenery assets and the global/reward icons.",
-  "method": "LOOKS is observed from local artwork. PROP and MAGIC are paraphrased from the linked character pages, consulted through search-indexed text because direct Fandom retrieval was blocked. THEME is an editorial, child-friendly emotion/activity/motif, not a verbatim or exhaustive canon Concept field. Character names follow the consulted English fan wiki, not a claim of official English localization in every season. Source dates and wording can change.",
+  "researchedOn": "2026-11-17",
+  "scope": "Seasons 1â€“6 and the two released prequel movies; named characters/groups, alternate identities, and existing bonus/custom cards. Seasonal costume changes share the character identity.",
+  "method": "The November completion audit uses the live Fandom MediaWiki API, season rosters and individual character articles. Short clues are editorial paraphrases for children; LOOKS also checked against downloaded original renders. Earlier entries retain their original research. Wiki facts are community-maintained, not independently checked against every episode.",
   "categories": [
     {
       "id": "looks",
@@ -1308,6 +1308,1265 @@
       },
       "sources": ["https://catchteenieping.fandom.com/wiki/Yumyumping"],
       "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "tweet",
+      "name": "Tweetping",
+      "asset": "src/assets/teenie/tweet.webp",
+      "clues": {
+        "looks": "Yellow glasses and blue curled hair",
+        "prop": "Red megaphone",
+        "theme": "Chattering",
+        "magic": "Make others reveal secrets"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Tweetping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 229296,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "allmine",
+      "name": "Allmineping",
+      "asset": "src/assets/teenie/allmine.webp",
+      "clues": {
+        "looks": "Orange curls and floppy ears",
+        "prop": "Picnic basket",
+        "theme": "Wanting everything",
+        "magic": "Take objects through a magic basket"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Allmineping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 230827,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "luv",
+      "name": "Luvping",
+      "asset": "src/assets/teenie/luv.webp",
+      "clues": {
+        "looks": "Yellow wing-shaped curls and red bow",
+        "prop": "Bow and heart arrows",
+        "theme": "Falling in love",
+        "magic": "Make others fall in love"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Luvping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 215824,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "cool",
+      "name": "Coolping",
+      "asset": "src/assets/teenie/cool.webp",
+      "clues": {
+        "looks": "Icy blue hair and diamond collar",
+        "prop": "Blue ice lolly",
+        "theme": "Cold things",
+        "magic": "Freeze objects"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Coolping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 218500,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "heavy",
+      "name": "Heavyping",
+      "asset": "src/assets/teenie/heavy.webp",
+      "clues": {
+        "looks": "Three pink hair buns and red armband",
+        "prop": "Dumbbell",
+        "theme": "Heaviness",
+        "magic": "Make objects heavy"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Heavyping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 221741,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "oppo",
+      "name": "Oppoping",
+      "asset": "src/assets/teenie/oppo.webp",
+      "clues": {
+        "looks": "Teal arrow-shaped hair and tail",
+        "prop": "Red and blue magnet",
+        "theme": "Opposites",
+        "magic": "Turn things upside down"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Oppoping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 219614,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "zip",
+      "name": "Zipping",
+      "asset": "src/assets/teenie/zip.webp",
+      "clues": {
+        "looks": "Yellow helmet and red scarf",
+        "prop": "Scooter",
+        "theme": "Speed",
+        "magic": "Zoom along super fast"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Zipping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 218404,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "bebe",
+      "name": "Bebeping",
+      "asset": "src/assets/teenie/bebe.webp",
+      "clues": {
+        "looks": "Yellow hood and pink hair tuft",
+        "prop": "Baby rattle",
+        "theme": "Being a baby",
+        "magic": "Turn others into babies"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Bebeping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 230694,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "stick",
+      "name": "Stickping",
+      "asset": "src/assets/teenie/stick.webp",
+      "clues": {
+        "looks": "Green bob with a yellow streak",
+        "prop": "Glue stick",
+        "theme": "Sticking together",
+        "magic": "Make things stick together"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Stickping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 222649,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "curie",
+      "name": "Curieping",
+      "asset": "src/assets/teenie/curie.webp",
+      "clues": {
+        "looks": "Red question-mark curl and blue side hair",
+        "prop": "Magnifying glass",
+        "theme": "Curiosity",
+        "magic": "Make things bigger"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Curieping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 221050,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "wannabe",
+      "name": "Wannabeping",
+      "asset": "src/assets/teenie/wannabe.webp",
+      "clues": {
+        "looks": "Huge pink bow and purple pigtails",
+        "prop": "Masquerade mask",
+        "theme": "Disguises",
+        "magic": "Transform into someone else"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Wannabeping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 230183,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "flora",
+      "name": "Floraping",
+      "asset": "src/assets/teenie/flora.webp",
+      "clues": {
+        "looks": "Green leaf hat and yellow flower",
+        "prop": "Red rose",
+        "theme": "Caring for nature",
+        "magic": "Turn things into flowers"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Floraping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 220553,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "nora",
+      "name": "Noraping",
+      "asset": "src/assets/teenie/nora.webp",
+      "clues": {
+        "looks": "Yellow hood with blue and green ear pieces",
+        "prop": "Game console",
+        "theme": "Playing games",
+        "magic": "Make others start playing"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Noraping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 214357,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "nori",
+      "name": "Noriping",
+      "asset": "src/assets/teenie/nori.webp",
+      "clues": {
+        "looks": "Yellow hood with red and orange ear pieces",
+        "prop": "Baby bottle",
+        "theme": "Playful innocence",
+        "magic": "Pull people and objects closer"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Noriping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 226126,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "sigh",
+      "name": "Sighping",
+      "asset": "src/assets/teenie/sigh.webp",
+      "clues": {
+        "looks": "Teal curls and a purple collar",
+        "prop": "Yellow bugle",
+        "theme": "Feeling gloomy",
+        "magic": "Make others feel gloomy and unlucky"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Sighping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 224165,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "shush",
+      "name": "Shushping",
+      "asset": "src/assets/teenie/shush.webp",
+      "clues": {
+        "looks": "Purple glasses and a graduation hat",
+        "prop": "Book and pencil",
+        "theme": "Studying",
+        "magic": "Make others recite their times tables"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Shushping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 224213,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "freeze",
+      "name": "Freezeping",
+      "asset": "src/assets/teenie/freeze.webp",
+      "clues": {
+        "looks": "Pointy ice-blue hair and checked scarf",
+        "prop": "Ice cream cone",
+        "theme": "Frozen treats",
+        "magic": "Make icy masks"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Freezeping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 227213,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "spark",
+      "name": "Sparkping",
+      "asset": "src/assets/teenie/spark.webp",
+      "clues": {
+        "looks": "Yellow lightning hat and blue curls",
+        "prop": "Lightning staff",
+        "theme": "Exciting adventures",
+        "magic": "Travel through electricity"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Sparkping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 228170,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "alone",
+      "name": "Aloneping",
+      "asset": "src/assets/teenie/alone.webp",
+      "clues": {
+        "looks": "Blue leaf-topped hat and long orange ears",
+        "prop": "Fishing rod",
+        "theme": "Being alone",
+        "magic": "Make others feel lonely"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Aloneping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_1"
+      ],
+      "sourceRevision": 228173,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "joah",
+      "name": "Joahping",
+      "asset": "src/assets/teenie/joah.webp",
+      "clues": {
+        "looks": "Long yellow ponytail and emerald tiara",
+        "prop": "Hairbrush",
+        "theme": "Kindness",
+        "magic": "Guide animals with magic"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Joahping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_2"
+      ],
+      "sourceRevision": 225357,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "teehee",
+      "name": "Teeheeping",
+      "asset": "src/assets/teenie/teehee.webp",
+      "clues": {
+        "looks": "Purple curls and ruby hair bows",
+        "prop": "Confetti popper",
+        "theme": "Laughter",
+        "magic": "Make useful objects appear"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Teeheeping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_2"
+      ],
+      "sourceRevision": 231204,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "mask",
+      "name": "Maskping",
+      "asset": "src/assets/teenie/mask.webp",
+      "clues": {
+        "looks": "Black cloak and a purple mask",
+        "prop": "Golden key",
+        "theme": "A secret disguise",
+        "magic": "Open magical portals"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Maskping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_2"
+      ],
+      "sourceRevision": 229314,
+      "notes": [
+        "Alternate identity of Onlyping; excluded from Onlyping distractors."
+      ],
+      "bonusCharacter": false
+    },
+    {
+      "id": "tickle",
+      "name": "Tickleping",
+      "asset": "src/assets/teenie/tickle.webp",
+      "clues": {
+        "looks": "Green pigtails and yellow jewel",
+        "prop": "Feather fan",
+        "theme": "Tickling games",
+        "magic": "Send tiny feathers to tickle others"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Tickleping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_2"
+      ],
+      "sourceRevision": 227243,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "pat",
+      "name": "Patping",
+      "asset": "src/assets/teenie/pat.webp",
+      "clues": {
+        "looks": "Green pigtails and clover jewels",
+        "prop": "Clover blanket",
+        "theme": "Comforting friends",
+        "magic": "Soothe others with a magic blanket"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Patping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_2"
+      ],
+      "sourceRevision": 228505,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "yummy",
+      "name": "Yummyping",
+      "asset": "src/assets/teenie/yummy.webp",
+      "clues": {
+        "looks": "Red and green pigtails and a chef hat",
+        "prop": "Ladle",
+        "theme": "Tasty cooking",
+        "magic": "Make kitchen tools move"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Yummyping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_2"
+      ],
+      "sourceRevision": 230169,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "cozy",
+      "name": "Cozyping",
+      "asset": "src/assets/teenie/cozy.webp",
+      "clues": {
+        "looks": "Blonde looped pigtails and blue jewels",
+        "prop": "Knitting needles",
+        "theme": "Cosy warmth",
+        "magic": "Turn objects into wool"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Cozyping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_2"
+      ],
+      "sourceRevision": 230167,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "buddy",
+      "name": "Buddyping",
+      "asset": "src/assets/teenie/buddy.webp",
+      "clues": {
+        "looks": "Blue curls and round blue jewels",
+        "prop": "Castanets",
+        "theme": "Friendship",
+        "magic": "Make copies of other people and things"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Buddyping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_2"
+      ],
+      "sourceRevision": 221756,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "sculpt",
+      "name": "Sculptping",
+      "asset": "src/assets/teenie/sculpt.webp",
+      "clues": {
+        "looks": "Teal hair and a brown jewelled cap",
+        "prop": "Sculpting hammer",
+        "theme": "Creating sculptures",
+        "magic": "Bring sculptures to life"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Sculptping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_2"
+      ],
+      "sourceRevision": 223882,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "wonder",
+      "name": "Wonderping",
+      "asset": "src/assets/teenie/wonder.webp",
+      "clues": {
+        "looks": "Red ponytail and a yellow eye mask",
+        "prop": "Boomerang",
+        "theme": "Being a hero",
+        "magic": "Use magical super strength"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Wonderping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_2"
+      ],
+      "sourceRevision": 225523,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "nana",
+      "name": "Nanaping",
+      "asset": "src/assets/teenie/nana.webp",
+      "clues": {
+        "looks": "Red ponytail and a golden sun badge",
+        "prop": "Sun-shaped mirror",
+        "theme": "Passion",
+        "magic": "Reflect another fairy's magic"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Nanaping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 229836,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "nursepings",
+      "name": "Nursepings",
+      "asset": "src/assets/teenie/nursepings.webp",
+      "clues": {
+        "looks": "Blue hair buns and coloured nurse hats",
+        "prop": "Nurse hats",
+        "theme": "Helping patients",
+        "magic": "Summoned to help Cureping"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Nursepings",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 226711,
+      "notes": [
+        "Group card. Magic describes being summoned or transformed, not an unsupported innate power."
+      ],
+      "bonusCharacter": false
+    },
+    {
+      "id": "cheerup",
+      "name": "Cheerupping",
+      "asset": "src/assets/teenie/cheerup.webp",
+      "clues": {
+        "looks": "Amber ponytail and a red cheek star",
+        "prop": "Blue pom-poms",
+        "theme": "Encouragement",
+        "magic": "Make others cheer someone on"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Cheerupping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 228551,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "handy",
+      "name": "Handyping",
+      "asset": "src/assets/teenie/handy.webp",
+      "clues": {
+        "looks": "Yellow hair and orange overalls",
+        "prop": "Wrench and toolbox",
+        "theme": "Fixing things",
+        "magic": "Repair broken objects"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Handyping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 230418,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "wiz",
+      "name": "Wizping",
+      "asset": "src/assets/teenie/wiz.webp",
+      "clues": {
+        "looks": "Blue curls, glasses and a witch hat",
+        "prop": "Cane and potion flask",
+        "theme": "Discovering spells",
+        "magic": "Make two people swap bodies"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Wizping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 226716,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "fashion",
+      "name": "Fashionping",
+      "asset": "src/assets/teenie/fashion.webp",
+      "clues": {
+        "looks": "Long red hair and sunglasses",
+        "prop": "Mannequin and measuring tape",
+        "theme": "Designing clothes",
+        "magic": "Change clothes into new designs"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Fashionping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 229493,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "justice",
+      "name": "Justiceping",
+      "asset": "src/assets/teenie/justice.webp",
+      "clues": {
+        "looks": "Blue hair and a police hat",
+        "prop": "Whistle",
+        "theme": "Justice",
+        "magic": "Make others freeze in place"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Justiceping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 228553,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "splash",
+      "name": "Splashping",
+      "asset": "src/assets/teenie/splash.webp",
+      "clues": {
+        "looks": "Pink and yellow hair with starfish clips",
+        "prop": "Conch shell",
+        "theme": "Freedom in the sea",
+        "magic": "Ask sea animals to help"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Splashping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 228552,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "party",
+      "name": "Partyping",
+      "asset": "src/assets/teenie/party.webp",
+      "clues": {
+        "looks": "Purple pigtails and star-shaped glasses",
+        "prop": "Party horn and balloons",
+        "theme": "Celebrations",
+        "magic": "Give others party glasses"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Partyping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 226720,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "style",
+      "name": "Styleping",
+      "asset": "src/assets/teenie/style.webp",
+      "clues": {
+        "looks": "Yellow pigtails with blue and pink streaks",
+        "prop": "Scissors and comb",
+        "theme": "Hairstyling",
+        "magic": "Give others new hairstyles"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Styleping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 227335,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "huffy",
+      "name": "Huffyping",
+      "asset": "src/assets/teenie/huffy.webp",
+      "clues": {
+        "looks": "Red pigtails and heart-shaped cheeks",
+        "prop": "Lollipop",
+        "theme": "Wanting attention",
+        "magic": "Make others sulk"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Huffyping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 231569,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "aria",
+      "name": "Ariaping",
+      "asset": "src/assets/teenie/aria.webp",
+      "clues": {
+        "looks": "Purple braided hair and a pink flower",
+        "prop": "Violin",
+        "theme": "Music and rhythm",
+        "magic": "Make voices sound robotic"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Ariaping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 231181,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "twirl",
+      "name": "Twirlping",
+      "asset": "src/assets/teenie/twirl.webp",
+      "clues": {
+        "looks": "Teal ponytail and white ice skates",
+        "prop": "Spinning top",
+        "theme": "Trying your best",
+        "magic": "Create an ice rink"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Twirlping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_3"
+      ],
+      "sourceRevision": 227580,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "shasha",
+      "name": "Shashaping",
+      "asset": "src/assets/teenie/shasha.webp",
+      "clues": {
+        "looks": "Blue ice-cream curls and a cone hat",
+        "prop": "Ice cream cone hat",
+        "theme": "Looking on the bright side",
+        "magic": "Call little ice cream fairies to help"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Shashaping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 231798,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "puff",
+      "name": "Puffping",
+      "asset": "src/assets/teenie/puff.webp",
+      "clues": {
+        "looks": "Pink hair buns and a rainbow cap",
+        "prop": "Gumball dispenser",
+        "theme": "Bubble-gum mischief",
+        "magic": "Blow magical gum bubbles"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Puffping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 227868,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "candy",
+      "name": "Candyping",
+      "asset": "src/assets/teenie/candy.webp",
+      "clues": {
+        "looks": "Pink candy pigtails and a yellow bow",
+        "prop": "Pumpkin candy basket",
+        "theme": "Sweet treats",
+        "magic": "Make others act sweet"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Candyping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 231835,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "meringue",
+      "name": "Meringueping",
+      "asset": "src/assets/teenie/meringue.webp",
+      "clues": {
+        "looks": "White curls with pastel-coloured tips",
+        "prop": "Whisk",
+        "theme": "Decorating things",
+        "magic": "Add sweet toppings to objects"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Meringueping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 231519,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "sand",
+      "name": "Sandping",
+      "asset": "src/assets/teenie/sand.webp",
+      "clues": {
+        "looks": "Brown hair with sandwich-cookie clips",
+        "prop": "Spatula",
+        "theme": "Being close together",
+        "magic": "Fill gaps with cream"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Sandping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 229627,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "donut",
+      "name": "Donutping",
+      "asset": "src/assets/teenie/donut.webp",
+      "clues": {
+        "looks": "Pink hair and winged doughnut clips",
+        "prop": "Doughnuts",
+        "theme": "Finding a way through",
+        "magic": "Open doughnut-shaped escape holes"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Donutping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 226323,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "waffle",
+      "name": "Waffleping",
+      "asset": "src/assets/teenie/waffle.webp",
+      "clues": {
+        "looks": "Red and white hair with a waffle clip",
+        "prop": "Waffle cymbals",
+        "theme": "Pressing flat",
+        "magic": "Make objects flat"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Waffleping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 231787,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "maca",
+      "name": "Macaping",
+      "asset": "src/assets/teenie/maca.webp",
+      "clues": {
+        "looks": "White pigtails and heart-macaron clips",
+        "prop": "Piping bag",
+        "theme": "Colours",
+        "magic": "Change the colour of things"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Macaping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 218713,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "pancake",
+      "name": "Pancakeping",
+      "asset": "src/assets/teenie/pancake.webp",
+      "clues": {
+        "looks": "Pancake hat and round red glasses",
+        "prop": "Frying pan",
+        "theme": "Finishing a task",
+        "magic": "Stack things into a tower"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Pancakeping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 228932,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "muff",
+      "name": "Muffping",
+      "asset": "src/assets/teenie/muff.webp",
+      "clues": {
+        "looks": "Pink cream-shaped hair with little stars",
+        "prop": "Dummy / pacifier",
+        "theme": "Being little",
+        "magic": "Grow bigger when crying"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Muffping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 226326,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "yogurt",
+      "name": "Yogurtping",
+      "asset": "src/assets/teenie/yogurt.webp",
+      "clues": {
+        "looks": "White curls and a yellow berry bonnet",
+        "prop": "Spoon",
+        "theme": "Yogurt and nutrition",
+        "magic": "Send counting sheep to help others sleep"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Yogurtping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 231788,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "iceflake",
+      "name": "Iceflakeping",
+      "asset": "src/assets/teenie/iceflake.webp",
+      "clues": {
+        "looks": "Pink-yellow hair and a snowflake clip",
+        "prop": "Sleigh",
+        "theme": "Snowy weather",
+        "magic": "Make snow and ice"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Iceflakeping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 231789,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "pudding",
+      "name": "Puddingping",
+      "asset": "src/assets/teenie/pudding.webp",
+      "clues": {
+        "looks": "Brown heart-shaped bun and a cherry",
+        "prop": "Pudding jar",
+        "theme": "Finding dance confidence",
+        "magic": "Make others dance"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Puddingping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 231806,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "mallow",
+      "name": "Mallowping",
+      "asset": "src/assets/teenie/mallow.webp",
+      "clues": {
+        "looks": "White pigtails with pastel-coloured tips",
+        "prop": "Marshmallow plush",
+        "theme": "Softness",
+        "magic": "Make objects soft"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Mallowping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_4"
+      ],
+      "sourceRevision": 231791,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "petit",
+      "name": "Petitping",
+      "asset": "src/assets/teenie/petit.webp",
+      "clues": {
+        "looks": "Yellow hair and a green suit",
+        "prop": "Paper boat",
+        "theme": "Letting worries go",
+        "magic": "Make others forget sad memories"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Petitping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_5"
+      ],
+      "sourceRevision": 230601,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "lucy",
+      "name": "Lucyping",
+      "asset": "src/assets/teenie/lucy.webp",
+      "clues": {
+        "looks": "Blue-to-pink bob and a purple dress",
+        "prop": "Glass jewellery box",
+        "theme": "Invisibility",
+        "magic": "Make things invisible"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Lucyping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_5"
+      ],
+      "sourceRevision": 230653,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "together",
+      "name": "Togetherping",
+      "asset": "src/assets/teenie/together.webp",
+      "clues": {
+        "looks": "Pink, yellow and blue pigtails",
+        "prop": "Rainbow paint roller",
+        "theme": "Teamwork",
+        "magic": "Make others work together"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Togetherping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_5"
+      ],
+      "sourceRevision": 221630,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "allure",
+      "name": "Allureping",
+      "asset": "src/assets/teenie/allure.webp",
+      "clues": {
+        "looks": "Pointy white ears and a fluffy pink tail",
+        "prop": "Hourglass",
+        "theme": "Playful tricks",
+        "magic": "Make copies of herself"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Allureping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_5"
+      ],
+      "sourceRevision": 230342,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "rella",
+      "name": "Rellaping",
+      "asset": "src/assets/teenie/rella.webp",
+      "clues": {
+        "looks": "Blue bun, silver tiara and blue dress",
+        "prop": "Glass slippers",
+        "theme": "Doing the right thing",
+        "magic": "Make time repeat in a loop"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Rellaping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_6"
+      ],
+      "sourceRevision": 221665,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "cupid",
+      "name": "Cupidping",
+      "asset": "src/assets/teenie/cupid.webp",
+      "clues": {
+        "looks": "Pink baby hat, little crown and wings",
+        "prop": "Bow and heart arrows",
+        "theme": "Sharing true feelings",
+        "magic": "Reveal others' inner thoughts"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Cupidping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_6"
+      ],
+      "sourceRevision": 228647,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "trot",
+      "name": "Trotping",
+      "asset": "src/assets/teenie/trot.webp",
+      "clues": {
+        "looks": "Blue hair, dark glasses and a red jacket",
+        "prop": "Golden microphone",
+        "theme": "Singing with joy",
+        "magic": "Call two backing dancers to appear"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Trotping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_6"
+      ],
+      "sourceRevision": 229659,
+      "notes": [],
+      "bonusCharacter": false
+    },
+    {
+      "id": "choruspings",
+      "name": "Choruspings",
+      "asset": "src/assets/teenie/choruspings.webp",
+      "clues": {
+        "looks": "Rainbow hair and white sunglasses",
+        "prop": "Roses",
+        "theme": "Backing dancers",
+        "magic": "Summoned by Trotping"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Choruspings",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings/Season_6"
+      ],
+      "sourceRevision": 216424,
+      "notes": [
+        "Group card. Magic describes being summoned or transformed, not an unsupported innate power."
+      ],
+      "bonusCharacter": false
+    },
+    {
+      "id": "truth",
+      "name": "Truthping",
+      "asset": "src/assets/teenie/truth.webp",
+      "clues": {
+        "looks": "Blue loop-shaped ears and a white heart",
+        "prop": "Heart-shaped forehead mark",
+        "theme": "Learning to trust again",
+        "magic": "Create lightning"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Truthping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings"
+      ],
+      "sourceRevision": 229297,
+      "notes": [
+        "No magical prop is listed; PROP uses the visible forehead mark, not a claimed magical tool.",
+        "Magic depicts the documented lightning ability in the corrupted purple form; both normal and corrupted original wiki renders are downloaded."
+      ],
+      "bonusCharacter": false
+    },
+    {
+      "id": "soldierpings",
+      "name": "Soldierpings",
+      "asset": "src/assets/teenie/soldierpings.webp",
+      "clues": {
+        "looks": "Black armour and golden claws",
+        "prop": "Dark spears",
+        "theme": "Guarding their leader",
+        "magic": "Changed into guards by Truthping"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Soldierpings",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings"
+      ],
+      "sourceRevision": 226337,
+      "notes": [
+        "Group card. Magic describes being summoned or transformed, not an unsupported innate power."
+      ],
+      "bonusCharacter": false
+    },
+    {
+      "id": "shelly",
+      "name": "Shellyping",
+      "asset": "src/assets/teenie/shelly.webp",
+      "clues": {
+        "looks": "Pink ponytail and a rainbow shell clip",
+        "prop": "Conch shell",
+        "theme": "Sea adventures",
+        "magic": "Transform into a mermaid"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Shellyping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings"
+      ],
+      "sourceRevision": 226407,
+      "notes": [
+        "Sea character theme describes the setting, not an unconfirmed emotion/concept."
+      ],
+      "bonusCharacter": false
+    },
+    {
+      "id": "wavy",
+      "name": "Wavyping",
+      "asset": "src/assets/teenie/wavy.webp",
+      "clues": {
+        "looks": "Long red hair and a green head chain",
+        "prop": "Clam wand",
+        "theme": "Ocean waves",
+        "magic": "Create waves"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Wavyping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings"
+      ],
+      "sourceRevision": 230847,
+      "notes": [
+        "Sea character theme describes the setting, not an unconfirmed emotion/concept."
+      ],
+      "bonusCharacter": false
+    },
+    {
+      "id": "bubble",
+      "name": "Bubbleping",
+      "asset": "src/assets/teenie/bubble.webp",
+      "clues": {
+        "looks": "Blue bubble braids with pink tips",
+        "prop": "Clam shell with a pearl",
+        "theme": "Undersea wonders",
+        "magic": "Transform into a mermaid"
+      },
+      "sources": [
+        "https://catchteenieping.fandom.com/wiki/Bubbleping",
+        "https://catchteenieping.fandom.com/wiki/List_of_Teeniepings"
+      ],
+      "sourceRevision": 230846,
+      "notes": [
+        "Sea character theme describes the setting, not an unconfirmed emotion/concept."
+      ],
       "bonusCharacter": false
     }
   ],

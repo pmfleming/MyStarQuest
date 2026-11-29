@@ -1,5 +1,7 @@
 # Teenieping guessing-game research
 
+**17 November 2026 update:** The [season and movie audit](teenieping-coverage.md) adds 69 wiki-sourced characters and complete four-clue cards. See the [current research data](teenieping-profiles.json) and [new-card preview](teenieping-completion.html). The table below is the earlier 87-portrait research batch.
+
 Research draft — 6 September 2026; extended 9 September 2026. Covers **all 87 portrait assets** in `src/assets/teenie`, including alternate forms and Romi's temporary Teenieping form. The six castle images are scenery; the global/reward Teenieping icons are not additional characters. The catalog now powers the third collection in the Animals activity. See [clue artwork](teenieping-artwork.html).
 
 ## Proposed four clue categories

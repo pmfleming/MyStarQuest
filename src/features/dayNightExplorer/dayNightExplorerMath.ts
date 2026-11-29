@@ -1,5 +1,4 @@
-import { clockGeometry } from './dayNightExplorer.constants.ts'
-import { explorerUi } from './dayNightExplorer.constants.ts'
+import { clockGeometry, explorerUi } from './dayNightExplorer.constants.ts'
 
 export const normalizeMinutes = (totalMinutes: number) => {
   return (
@@ -62,50 +61,29 @@ export const roundedRectPerimeterPoint = (
   const straightHalfHeight = halfHeight - roundedRadius
   const absDx = Math.abs(dx)
   const absDy = Math.abs(dy)
-  const signX = Math.sign(dx) || 1
-  const signY = Math.sign(dy) || 1
+  const point = (x: number, y: number) => ({
+    x: clockGeometry.cx + Math.sign(dx) * x,
+    y: clockGeometry.cy + Math.sign(dy) * y,
+  })
   const epsilon = 1e-6
+  if (absDx < epsilon) return point(0, halfHeight)
+  if (absDy < epsilon) return point(halfWidth, 0)
 
-  if (absDx < epsilon) {
-    return { x: clockGeometry.cx, y: clockGeometry.cy + signY * halfHeight }
-  }
+  const verticalY = absDy * (halfWidth / absDx)
+  if (verticalY <= straightHalfHeight + epsilon)
+    return point(halfWidth, verticalY)
+  const horizontalX = absDx * (halfHeight / absDy)
+  if (horizontalX <= straightHalfWidth + epsilon)
+    return point(horizontalX, halfHeight)
 
-  if (absDy < epsilon) {
-    return { x: clockGeometry.cx + signX * halfWidth, y: clockGeometry.cy }
-  }
-
-  const verticalScale = halfWidth / absDx
-  const verticalY = absDy * verticalScale
-  if (verticalY <= straightHalfHeight + epsilon) {
-    return {
-      x: clockGeometry.cx + signX * halfWidth,
-      y: clockGeometry.cy + signY * verticalY,
-    }
-  }
-
-  const horizontalScale = halfHeight / absDy
-  const horizontalX = absDx * horizontalScale
-  if (horizontalX <= straightHalfWidth + epsilon) {
-    return {
-      x: clockGeometry.cx + signX * horizontalX,
-      y: clockGeometry.cy + signY * halfHeight,
-    }
-  }
-
-  const arcCenterX = straightHalfWidth
-  const arcCenterY = straightHalfHeight
-  const quadraticB = -2 * (absDx * arcCenterX + absDy * arcCenterY)
-  const quadraticC =
-    arcCenterX * arcCenterX +
-    arcCenterY * arcCenterY -
-    roundedRadius * roundedRadius
-  const discriminant = Math.max(quadraticB * quadraticB - 4 * quadraticC, 0)
-  const scale = (-quadraticB + Math.sqrt(discriminant)) / 2
-
-  return {
-    x: clockGeometry.cx + signX * absDx * scale,
-    y: clockGeometry.cy + signY * absDy * scale,
-  }
+  // Intersect the unit ray with the circle centered at the rounded corner.
+  const projection = absDx * straightHalfWidth + absDy * straightHalfHeight
+  const centerSquared = straightHalfWidth ** 2 + straightHalfHeight ** 2
+  const offset = Math.sqrt(
+    Math.max(0, projection ** 2 - (centerSquared - roundedRadius ** 2))
+  )
+  const distance = projection + offset
+  return point(absDx * distance, absDy * distance)
 }
 
 export const lerpPoint = (

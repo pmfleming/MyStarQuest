@@ -1,4 +1,5 @@
 import {
+  decodeStoryImages,
   finishStoryAnimations,
   syncStoryAnimationVisibility,
   storyImage,
@@ -226,9 +227,7 @@ export function createStoryTransitions(
       }
     }
     try {
-      await Promise.all(
-        [...artwork.querySelectorAll('img')].map((image) => image.decode())
-      )
+      await decodeStoryImages(artwork)
     } catch {
       if (run === generation) stop()
       return

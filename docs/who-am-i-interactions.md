@@ -1,6 +1,8 @@
 # Who am I interactions
 
-Animals, insects, dinosaurs, Teeniepings and Punirunes use the same picture gestures in both themes.
+Animals, insects, dinosaurs, Teeniepings, Punirunes and countries use the same picture gestures in both themes.
+
+Countries use four clues in order: outline, relative size, capital city and flag. The size tile starts with the Netherlands. Tapping it cycles through Ireland, Taiwan and back to the Netherlands. The selected reference carries over to the next country. Solo answer buttons show country names. Learn mode highlights the country on an illustrated map of its continent above the four clue cards.
 
 In one-player and two-player games, one clue fills the card. The existing bottom-row arrows move to the previous or next clue; there is no timed reveal. Clue captions and answer names remain, without round counters, clue counters or helper text.
 
@@ -13,6 +15,7 @@ In one-player and two-player games, one clue fills the card. The existing bottom
 | Learning portrait with a real picture          | Switch cartoon / real picture           | Enlarge / restore the current picture |
 | Learning portrait without an alternate picture | No change                               | Enlarge / restore                     |
 | Learning ability clue                          | Switch creature / generic mascot        | Enlarge / restore the current clue    |
+| Country size clue                              | Switch reference country                | Enlarge / restore the same comparison |
 | Other clue cards                               | No change                               | Enlarge / restore                     |
 | Two-player opening/closing portrait            | No change                               | Enlarge / restore the answer picture  |
 | Answer choices and navigation controls         | Select the answer or perform the action | No separate double-click action       |

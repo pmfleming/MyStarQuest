@@ -48,6 +48,7 @@ export default memo(function WeatherPanel({
     >
       <WeatherScene
         themeId={theme.id}
+        scene={exploration.scene}
         visuals={exploration.visuals}
         label={`${theme.id === 'princess' ? 'Princess' : 'Heartsping'} outdoors: ${description}`}
       />

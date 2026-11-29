@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { getExploredConditions } from '../../src/lib/weather/exploredWeather'
 import { parseWeatherResponse } from '../../src/lib/weather/weatherData'
 
 const now = Date.parse('2026-09-13T12:00:00Z')
@@ -56,3 +57,21 @@ describe('weather data', () => {
     ).toThrow('out of date')
   })
 })
+
+it.each([
+  ['light', -3, 0, 71],
+  ['light', -2.9, 0, 56],
+  ['light', 0.1, 0, 51],
+  ['heavy', 0, 40, 75],
+  ['heavy', 2, 40, 65],
+  ['heavy', 2.1, 40, 99],
+  ['heavy', 15, 40, 95],
+  ['heavy', 15, 39.9, 65],
+] as const)(
+  'maps %s skies at %s°C and %s km/h to code %s',
+  (sky, temperature, windSpeed, code) => {
+    expect(
+      getExploredConditions({ sky, temperature, windSpeed }).weatherCode
+    ).toBe(code)
+  }
+)

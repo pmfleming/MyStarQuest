@@ -14,10 +14,12 @@ type MathActivityShellProps = Pick<
   | 'completionImage'
   | 'failureImage'
 > & {
-  persistence?: ActionFeedbackState
-  isSetup: boolean
-  isFinished: boolean
-  isSuccessState: boolean
+  challenge: {
+    persistence?: ActionFeedbackState
+    isSetup: boolean
+    isFinished: boolean
+    isSuccessState: boolean
+  }
   animationStyles: string
   difficultyControl?: ReactNode
   children: ReactNode
@@ -25,13 +27,18 @@ type MathActivityShellProps = Pick<
 
 const MathActivityShell = ({
   isEditable = true,
-  isSetup,
+  challenge: { isSetup, isFinished, isSuccessState, persistence },
   animationStyles,
   difficultyControl,
   children,
   ...props
 }: MathActivityShellProps) => (
-  <ActivityOutcomeShell {...props}>
+  <ActivityOutcomeShell
+    {...props}
+    isFinished={isFinished}
+    isSuccessState={isSuccessState}
+    persistence={persistence}
+  >
     <style>{animationStyles}</style>
     <ActivitySetupControls
       {...props}

@@ -94,7 +94,7 @@ const AlphabetTester = (props: ActivityChoreProps) => {
     { letter: currentTarget, image: currentImage, choices: currentChoices },
     setProblem,
   ] = useState(EMPTY_PROBLEM)
-  const { isSeen, markSeen, clearHistory } = useProblemHistory([letterCase])
+  const { isSeen, drawProblem, clearHistory } = useProblemHistory([letterCase])
   const [wrongChoice, setWrongChoice] = useState<string | null>(null)
   const queuedProblem = useRef<ReturnType<
     typeof generateAlphabetProblem
@@ -106,10 +106,7 @@ const AlphabetTester = (props: ActivityChoreProps) => {
       queuedProblem.current = null
       return problem
     }
-    const p = pickUnseenProblem(generateCurrent, (problem) =>
-      isSeen(problem.letter)
-    )
-    markSeen(p.letter)
+    const p = drawProblem(generateCurrent, (problem) => problem.letter)
     setProblem(p)
     setWrongChoice(null)
 
@@ -119,7 +116,7 @@ const AlphabetTester = (props: ActivityChoreProps) => {
     )
     queuedProblem.current = next
     preloadImage(next.image)
-  }, [isSeen, markSeen])
+  }, [isSeen, drawProblem])
 
   const resetProblem = useCallback(() => {
     clearHistory()

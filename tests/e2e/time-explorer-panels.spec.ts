@@ -39,6 +39,29 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/tests/fixtures/time-explorer.html')
 })
 
+test('holding the thermometer repeats until release without an extra step', async ({
+  page,
+}) => {
+  await page.getByRole('button', { name: /^Show weather:/ }).click()
+  await page.getByRole('button', { name: 'Cycle wind' }).click()
+  const value = page.getByLabel('Temperature value')
+  await expect(value).toHaveText('18°C')
+  await page.getByRole('button', { name: 'Increase temperature' }).hover()
+  const now = new Date()
+  await page.clock.install({ time: now })
+  await page.clock.pauseAt(new Date(now.getTime() + 1000))
+  await page.mouse.down()
+  await page.clock.runFor(820)
+  await expect(value).toHaveText('21°C')
+  await page.mouse.up()
+  await page.clock.runFor(500)
+  await expect(value).toHaveText('21°C')
+  await page
+    .getByRole('button', { name: 'Decrease temperature' })
+    .press('Enter')
+  await expect(value).toHaveText('20°C')
+})
+
 test('the explorer controls hide on scroll down and return on scroll up', async ({
   page,
 }) => {

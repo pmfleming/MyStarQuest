@@ -1,10 +1,4 @@
-import {
-  Fragment,
-  useCallback,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from 'react'
+import { Fragment, useCallback, useState, type CSSProperties } from 'react'
 import { useCheckedActivityChallenge } from '../hooks/useActivityChallenge'
 import {
   generateLargeNumbersProblem,
@@ -14,9 +8,9 @@ import {
 } from '../lib/largeNumbersProblems'
 import {
   getPlaceValueTotal,
-  type PlaceValues,
+  EMPTY_PLACE_VALUES,
 } from '../lib/positionalNotationProblems'
-import { pickUnseenProblem, useProblemHistory } from '../lib/useProblemHistory'
+import { useProblemHistory } from '../lib/useProblemHistory'
 import { uiTokens } from '../tokens'
 import { getThemeAsset } from '../ui/themeAssets'
 import { getActivityFeedbackAnimationStyles } from './ui/activityAnimationStyles'
@@ -34,8 +28,7 @@ import SegmentedChoiceControl, {
 } from './ui/SegmentedChoiceControl'
 
 const MAX_SUM = 99
-const MAX_ONES_TENS = 1
-const MAX_TENS_RODS = 10
+const MAX_LOOSE_ONES = 19
 const PLACE_GRID_COLUMNS = '44px 40px minmax(82px, 1fr) 42px minmax(82px, 1fr)'
 const placeGridStyle: CSSProperties = {
   display: 'grid',
@@ -67,19 +60,6 @@ const DIFFICULTY_OPTIONS: CrownDifficultyOption<LargeNumbersDifficulty>[] = [
 ]
 
 const EMPTY_PROBLEM: LargeNumbersProblem = { a: 0, b: 0, operation: '+' }
-const EMPTY_VALUES: PlaceValues = {
-  hundredThousands: 0,
-  tenThousands: 0,
-  thousands: 0,
-  hundreds: 0,
-  tens: 0,
-  ones: 0,
-}
-
-type OnesAnswerState = {
-  ones: number
-  onesTens: number
-}
 
 function getProblemKey(problem: LargeNumbersProblem): string {
   return `${problem.a}${problem.operation}${problem.b}`
@@ -91,121 +71,19 @@ const getDigits = (value: number) => ({
   ones: value % 10,
 })
 
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, value))
-
-const getAdjustedOnesState = (
-  { ones, onesTens }: OnesAnswerState,
-  delta: number,
-  currentAnswer: number
-): OnesAnswerState | null => {
-  const step = delta > 0 ? 1 : -1
-  const regroupedOnes = onesTens * 10 + ones + step
-  if (
-    regroupedOnes < 0 ||
-    regroupedOnes > MAX_ONES_TENS * 10 + 9 ||
-    (step > 0 && currentAnswer >= MAX_SUM)
-  )
-    return null
-
-  return { ones: regroupedOnes % 10, onesTens: Math.floor(regroupedOnes / 10) }
-}
-
-const LargeNumbersTester = (props: ActivityChoreProps) => {
-  const { theme, isRunning, totalProblems } = props
-  const [operationMode, setOperationMode] = useState<OperationMode>('addition')
-  const [difficulty, setDifficulty] = useState<LargeNumbersDifficulty>('hard')
-  const [values, setValues] = useState<PlaceValues>(EMPTY_VALUES)
-  const expandedDifficulty =
-    difficulty === 'three-crowns' || difficulty === 'four-crowns'
-      ? difficulty
-      : null
-  const [{ a: operandA, b: operandB, operation }, setProblem] =
-    useState(EMPTY_PROBLEM)
-  const [userTensRods, setUserTensRods] = useState(0)
-  const [onesState, setOnesState] = useState({ ones: 0, onesTens: 0 })
-  const { ones: userOnes, onesTens: userOnesTens } = onesState
-  const { isSeen, markSeen, clearHistory } = useProblemHistory([
-    difficulty,
-    operationMode,
-  ])
-
-  const expectedAnswer =
-    operation === '+' ? operandA + operandB : operandA - operandB
-  const firstDigits = getDigits(operandA)
-  const secondDigits = getDigits(operandB)
-  const currentAnswer = expandedDifficulty
-    ? getPlaceValueTotal(values)
-    : (userTensRods + userOnesTens) * 10 + userOnes
-  const answerDigits = getDigits(currentAnswer)
-
-  const nextProblem = useCallback(
-    (nextIndex: number) => {
-      const problem = pickUnseenProblem(
-        () =>
-          generateLargeNumbersProblem(
-            operationMode,
-            difficulty,
-            nextIndex,
-            totalProblems
-          ),
-        (candidate) => isSeen(getProblemKey(candidate))
-      )
-      markSeen(getProblemKey(problem))
-
-      setProblem(problem)
-      setUserTensRods(0)
-      setOnesState({ ones: 0, onesTens: 0 })
-      setValues(EMPTY_VALUES)
-    },
-    [isSeen, markSeen, operationMode, difficulty, totalProblems]
-  )
-
-  const resetProblem = useCallback(() => {
-    clearHistory()
-    setProblem(EMPTY_PROBLEM)
-    setUserTensRods(0)
-    setOnesState({ ones: 0, onesTens: 0 })
-    setValues(EMPTY_VALUES)
-  }, [clearHistory])
-
-  const {
-    retryCount,
-    resultHistory,
-    isSetup,
-    isFinished,
-    isSuccessState,
-    persistence,
-    isCorrect,
-    isWrong,
-  } = useCheckedActivityChallenge({
-    ...props,
-    canStart: operandA === 0,
-    onStart: () => nextProblem(0),
-    onReset: resetProblem,
-    isAnswerCorrect: currentAnswer === expectedAnswer,
-    onNextProblem: nextProblem,
-  })
-
-  const adjustOnes = (delta: number) => {
-    const nextState = getAdjustedOnesState(onesState, delta, currentAnswer)
-
-    if (!nextState) return
-
-    setOnesState(nextState)
-  }
-
-  const canAddOne = getAdjustedOnesState(onesState, 1, currentAnswer) !== null
-  const canRemoveOne =
-    getAdjustedOnesState(onesState, -1, currentAnswer) !== null
-
-  const canAddTen = currentAnswer + 10 <= MAX_SUM
-
-  const adjustTens = (delta: number) => {
-    if (delta > 0 && !canAddTen) return
-    setUserTensRods((value) => clamp(value + delta, 0, MAX_TENS_RODS))
-  }
-
+function SmallNumberEquation({
+  theme,
+  problem,
+  answer,
+  carriedTen,
+}: {
+  theme: ActivityChoreProps['theme']
+  problem: LargeNumbersProblem
+  answer: number
+  carriedTen: number
+}) {
+  const { a: operandA, b: operandB, operation } = problem
+  const answerDigits = getDigits(answer)
   const digitCellStyle = (
     background: string,
     isAnswer = false
@@ -224,17 +102,107 @@ const LargeNumbersTester = (props: ActivityChoreProps) => {
     boxSizing: 'border-box',
   })
 
-  const stepperStyle: CSSProperties = {
-    width: DIGIT_STEPPER_WIDTH,
-    minWidth: DIGIT_STEPPER_WIDTH,
-    height: DIGIT_STEPPER_HEIGHT,
-    fontSize: '1rem',
-    borderRadius: 14,
-  }
+  return (
+    <div
+      role="group"
+      aria-label={`${operandA} ${operation === '+' ? 'plus' : 'minus'} ${operandB}`}
+      style={{
+        width: '100%',
+        borderRadius: 18,
+        border: `3px dashed ${theme.colors.primary}55`,
+        background: theme.colors.surface,
+        padding: 12,
+        boxSizing: 'border-box',
+        boxShadow: `0 8px 18px ${theme.colors.primary}12`,
+      }}
+    >
+      <div style={placeGridStyle}>
+        {[
+          { digits: getDigits(operandA), symbol: '' },
+          {
+            digits: getDigits(operandB),
+            symbol: operation === '+' ? '+' : '−',
+          },
+        ].map(({ digits, symbol }, index) => (
+          <Fragment key={index}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontFamily: theme.fonts.heading,
+                fontSize: 52,
+                fontWeight: 900,
+                lineHeight: 1,
+                color: theme.colors.primary,
+              }}
+            >
+              {symbol}
+            </div>
 
-  const renderTenRod = (key: string, index: number) => (
+            <div />
+            <div style={digitCellStyle(`${theme.colors.secondary}24`)}>
+              {digits.tens}
+            </div>
+            <div />
+            <div style={digitCellStyle(`${theme.colors.primary}24`)}>
+              {digits.ones}
+            </div>
+          </Fragment>
+        ))}
+        <div />
+        <div />
+        <div style={digitCellStyle(`${theme.colors.secondary}14`)}>
+          {carriedTen > 0 ? carriedTen : ''}
+        </div>
+        <div />
+        <div />
+      </div>
+
+      <div
+        style={{
+          height: 5,
+          borderRadius: 999,
+          background: theme.colors.text,
+          opacity: 0.9,
+          margin: '8px 0',
+        }}
+      />
+
+      <div style={placeGridStyle}>
+        <div />
+        <div style={digitCellStyle(`${theme.colors.accent}18`, true)}>
+          {answerDigits.hundreds === 0 ? '' : answerDigits.hundreds}
+        </div>
+        <div style={digitCellStyle(`${theme.colors.accent}22`, true)}>
+          {answerDigits.tens}
+        </div>
+        <div />
+        <div style={digitCellStyle(`${theme.colors.accent}22`, true)}>
+          {answerDigits.ones}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const stepperStyle: CSSProperties = {
+  width: DIGIT_STEPPER_WIDTH,
+  minWidth: DIGIT_STEPPER_WIDTH,
+  height: DIGIT_STEPPER_HEIGHT,
+  fontSize: '1rem',
+  borderRadius: 14,
+}
+
+function NumberRod({
+  theme,
+  index,
+}: {
+  theme: ActivityChoreProps['theme']
+  index: number
+}) {
+  return (
     <TenRod
-      key={key}
       src={getThemeAsset(theme.id, 'mathsCounter')}
       counterSize={TEN_COUNTER_SIZE}
       delay={index * 0.04}
@@ -242,79 +210,28 @@ const LargeNumbersTester = (props: ActivityChoreProps) => {
       borderColor={theme.colors.secondary}
     />
   )
+}
 
-  const renderSingleCounters = (count: number, color: string) => (
-    <CounterGroup
-      count={count}
-      color={color}
-      fontFamily={theme.fonts.body}
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        justifyContent: 'center',
-        alignContent: 'center',
-        alignItems: 'center',
-        gap: DOT_GAP,
-        minHeight: 58,
-        width: '100%',
-      }}
-    >
-      {(index) => (
-        <MathCounter
-          key={`single-${index}`}
-          src={getThemeAsset(theme.id, 'mathsCounter')}
-          size={ONE_COUNTER_SIZE}
-          delay={index * 0.04}
-          animationName="large-numbers-pop-in"
-        />
-      )}
-    </CounterGroup>
-  )
-
-  const renderTenRods = (count: number, color: string) => (
-    <CounterGroup
-      count={count}
-      color={color}
-      fontFamily={theme.fonts.body}
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(5, max-content)',
-        justifyContent: 'center',
-        alignItems: 'flex-end',
-        gap: DOT_GAP,
-        minHeight: 92,
-        width: '100%',
-      }}
-    >
-      {(index) => renderTenRod(`ten-rod-${index}`, index)}
-    </CounterGroup>
-  )
-
-  const renderRegroupedTen = () => (
-    <div
-      style={{
-        minHeight: 142,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        boxSizing: 'border-box',
-      }}
-      aria-hidden="true"
-    >
-      {userOnesTens > 0 && renderTenRod('ones-regrouped-ten', 0)}
-    </div>
-  )
-
-  const counterControl = (
-    label: string,
-    value: number,
-    color: string,
-    onPrev: () => void,
-    onNext: () => void,
-    disablePrev: boolean,
-    disableNext: boolean,
-    counters: ReactNode
-  ) => (
+function NumberCounterControl({
+  label,
+  theme,
+  value,
+  canAdd,
+  canRemove,
+  isCorrect,
+  adjust,
+}: {
+  label: 'Tens' | 'Ones'
+  theme: ActivityChoreProps['theme']
+  value: number
+  canAdd: boolean
+  canRemove: boolean
+  isCorrect: boolean
+  adjust: (delta: number) => void
+}) {
+  const tens = label === 'Tens'
+  const color = tens ? theme.colors.secondary : theme.colors.primary
+  return (
     <div
       style={{
         display: 'flex',
@@ -346,13 +263,13 @@ const LargeNumbersTester = (props: ActivityChoreProps) => {
         value={value}
         disabled={isCorrect}
         decrease={{
-          onClick: onPrev,
-          disabled: disablePrev,
+          onClick: () => adjust(-1),
+          disabled: !canRemove,
           ariaLabel: `Remove one ${label.toLowerCase()}`,
         }}
         increase={{
-          onClick: onNext,
-          disabled: disableNext,
+          onClick: () => adjust(1),
+          disabled: !canAdd,
           ariaLabel: `Add one ${label.toLowerCase()}`,
         }}
         style={{ justifyContent: 'center', gap: 4 }}
@@ -365,17 +282,193 @@ const LargeNumbersTester = (props: ActivityChoreProps) => {
           lineHeight: 1,
         }}
       />
-      {counters}
+      <CounterGroup
+        count={value}
+        color={color}
+        fontFamily={theme.fonts.body}
+        style={{
+          justifyContent: 'center',
+          gap: DOT_GAP,
+          width: '100%',
+          ...(tens
+            ? {
+                display: 'grid',
+                gridTemplateColumns: 'repeat(5, max-content)',
+                alignItems: 'flex-end',
+                minHeight: 92,
+              }
+            : {
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignContent: 'center',
+                alignItems: 'center',
+                minHeight: 58,
+              }),
+        }}
+      >
+        {(index) =>
+          tens ? (
+            <NumberRod key={index} theme={theme} index={index} />
+          ) : (
+            <MathCounter
+              key={index}
+              src={getThemeAsset(theme.id, 'mathsCounter')}
+              size={ONE_COUNTER_SIZE}
+              delay={index * 0.04}
+              animationName="large-numbers-pop-in"
+            />
+          )
+        }
+      </CounterGroup>
     </div>
   )
+}
+
+const EMPTY_ROUND = {
+  problem: EMPTY_PROBLEM,
+  values: EMPTY_PLACE_VALUES,
+  counters: { tens: 0, looseOnes: 0 },
+}
+
+type Counters = typeof EMPTY_ROUND.counters
+
+function counterLimit(kind: keyof Counters, { tens, looseOnes }: Counters) {
+  return kind === 'tens'
+    ? Math.floor((MAX_SUM - looseOnes) / 10)
+    : Math.min(MAX_LOOSE_ONES, MAX_SUM - tens * 10)
+}
+
+function SmallNumberAnswer({
+  theme,
+  problem,
+  counters,
+  currentAnswer,
+  isCorrect,
+  onChange,
+}: {
+  theme: ActivityChoreProps['theme']
+  problem: LargeNumbersProblem
+  counters: Counters
+  currentAnswer: number
+  isCorrect: boolean
+  onChange: (kind: keyof Counters, step: number) => void
+}) {
+  const { tens, looseOnes } = counters
+  const carriedTen = Math.floor(looseOnes / 10)
+  return (
+    <>
+      <SmallNumberEquation
+        theme={theme}
+        problem={problem}
+        answer={currentAnswer}
+        carriedTen={carriedTen}
+      />
+
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: PLACE_GRID_COLUMNS,
+          gap: 8,
+          width: '100%',
+          alignItems: 'start',
+        }}
+      >
+        <div />
+        <div style={{ gridColumn: TENS_COUNTER_COLUMNS }}>
+          <NumberCounterControl
+            label="Tens"
+            theme={theme}
+            value={tens}
+            adjust={(step) => onChange('tens', step)}
+            canRemove={tens > 0}
+            canAdd={tens < counterLimit('tens', counters)}
+            isCorrect={isCorrect}
+          />
+        </div>
+        <div
+          style={{
+            minHeight: 142,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxSizing: 'border-box',
+          }}
+          aria-hidden="true"
+        >
+          {carriedTen > 0 && <NumberRod theme={theme} index={0} />}
+        </div>
+        <NumberCounterControl
+          label="Ones"
+          theme={theme}
+          value={looseOnes % 10}
+          adjust={(step) => onChange('looseOnes', step)}
+          canRemove={looseOnes > 0}
+          canAdd={looseOnes < counterLimit('looseOnes', counters)}
+          isCorrect={isCorrect}
+        />
+      </div>
+    </>
+  )
+}
+
+const LargeNumbersTester = (props: ActivityChoreProps) => {
+  const { theme, isRunning, totalProblems } = props
+  const [operationMode, setOperationMode] = useState<OperationMode>('addition')
+  const [difficulty, setDifficulty] = useState<LargeNumbersDifficulty>('hard')
+  const [{ problem, values, counters }, setRound] = useState(EMPTY_ROUND)
+  const expandedDifficulty =
+    difficulty === 'three-crowns' || difficulty === 'four-crowns'
+      ? difficulty
+      : null
+  const { a: operandA, b: operandB, operation } = problem
+  const { drawProblem, clearHistory } = useProblemHistory([
+    difficulty,
+    operationMode,
+  ])
+
+  const expectedAnswer =
+    operation === '+' ? operandA + operandB : operandA - operandB
+  const currentAnswer = expandedDifficulty
+    ? getPlaceValueTotal(values)
+    : counters.tens * 10 + counters.looseOnes
+
+  const nextProblem = useCallback(
+    (nextIndex: number) => {
+      const problem = drawProblem(
+        () =>
+          generateLargeNumbersProblem(
+            operationMode,
+            difficulty,
+            nextIndex,
+            totalProblems
+          ),
+        getProblemKey
+      )
+
+      setRound({ ...EMPTY_ROUND, problem })
+    },
+    [drawProblem, operationMode, difficulty, totalProblems]
+  )
+
+  const resetProblem = useCallback(() => {
+    clearHistory()
+    setRound(EMPTY_ROUND)
+  }, [clearHistory])
+
+  const challenge = useCheckedActivityChallenge({
+    ...props,
+    canStart: operandA === 0,
+    onStart: () => nextProblem(0),
+    onReset: resetProblem,
+    isAnswerCorrect: currentAnswer === expectedAnswer,
+    onNextProblem: nextProblem,
+  })
+  const { retryCount, resultHistory, isCorrect, isWrong } = challenge
 
   return (
     <MathActivityShell
-      persistence={persistence}
       {...props}
-      isFinished={isFinished}
-      isSuccessState={isSuccessState}
-      isSetup={isSetup}
+      challenge={challenge}
       animationStyles={
         getActivityFeedbackAnimationStyles('large-numbers') +
         getActivityFeedbackAnimationStyles('pv')
@@ -418,134 +511,35 @@ const LargeNumbersTester = (props: ActivityChoreProps) => {
           {expandedDifficulty ? (
             <LargeNumbersExpandedAnswer
               theme={theme}
-              problem={{ a: operandA, b: operandB, operation }}
+              problem={problem}
               difficulty={expandedDifficulty}
               values={values}
               isCorrect={isCorrect}
               onChange={(kind, value) =>
-                setValues((current) => ({ ...current, [kind]: value }))
+                setRound((current) => ({
+                  ...current,
+                  values: { ...current.values, [kind]: value },
+                }))
               }
             />
           ) : (
-            <>
-              <div
-                role="group"
-                aria-label={`${operandA} ${operation === '+' ? 'plus' : 'minus'} ${operandB}`}
-                style={{
-                  width: '100%',
-                  borderRadius: 18,
-                  border: `3px dashed ${theme.colors.primary}55`,
-                  background: theme.colors.surface,
-                  padding: 12,
-                  boxSizing: 'border-box',
-                  boxShadow: `0 8px 18px ${theme.colors.primary}12`,
-                }}
-              >
-                <div style={placeGridStyle}>
-                  {[
-                    { digits: firstDigits, symbol: '' },
-                    {
-                      digits: secondDigits,
-                      symbol: operation === '+' ? '+' : '−',
-                    },
-                  ].map(({ digits, symbol }, index) => (
-                    <Fragment key={index}>
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontFamily: theme.fonts.heading,
-                          fontSize: 52,
-                          fontWeight: 900,
-                          lineHeight: 1,
-                          color: theme.colors.primary,
-                        }}
-                      >
-                        {symbol}
-                      </div>
-
-                      <div />
-                      <div
-                        style={digitCellStyle(`${theme.colors.secondary}24`)}
-                      >
-                        {digits.tens}
-                      </div>
-                      <div />
-                      <div style={digitCellStyle(`${theme.colors.primary}24`)}>
-                        {digits.ones}
-                      </div>
-                    </Fragment>
-                  ))}
-                  <div />
-                  <div />
-                  <div style={digitCellStyle(`${theme.colors.secondary}14`)}>
-                    {userOnesTens > 0 ? userOnesTens : ''}
-                  </div>
-                  <div />
-                  <div />
-                </div>
-
-                <div
-                  style={{
-                    height: 5,
-                    borderRadius: 999,
-                    background: theme.colors.text,
-                    opacity: 0.9,
-                    margin: '8px 0',
-                  }}
-                />
-
-                <div style={placeGridStyle}>
-                  <div />
-                  <div style={digitCellStyle(`${theme.colors.accent}18`, true)}>
-                    {answerDigits.hundreds === 0 ? '' : answerDigits.hundreds}
-                  </div>
-                  <div style={digitCellStyle(`${theme.colors.accent}22`, true)}>
-                    {answerDigits.tens}
-                  </div>
-                  <div />
-                  <div style={digitCellStyle(`${theme.colors.accent}22`, true)}>
-                    {answerDigits.ones}
-                  </div>
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: PLACE_GRID_COLUMNS,
-                  gap: 8,
-                  width: '100%',
-                  alignItems: 'start',
-                }}
-              >
-                <div />
-                <div style={{ gridColumn: TENS_COUNTER_COLUMNS }}>
-                  {counterControl(
-                    'Tens',
-                    userTensRods,
-                    theme.colors.secondary,
-                    () => adjustTens(-1),
-                    () => adjustTens(1),
-                    userTensRods === 0,
-                    !canAddTen,
-                    renderTenRods(userTensRods, theme.colors.secondary)
-                  )}
-                </div>
-                {renderRegroupedTen()}
-                {counterControl(
-                  'Ones',
-                  userOnes,
-                  theme.colors.primary,
-                  () => adjustOnes(-1),
-                  () => adjustOnes(1),
-                  !canRemoveOne,
-                  !canAddOne,
-                  renderSingleCounters(userOnes, theme.colors.primary)
-                )}
-              </div>
-            </>
+            <SmallNumberAnswer
+              theme={theme}
+              problem={problem}
+              counters={counters}
+              currentAnswer={currentAnswer}
+              isCorrect={isCorrect}
+              onChange={(kind, step) =>
+                setRound((current) => {
+                  const counts = current.counters
+                  const next = Math.max(
+                    0,
+                    Math.min(counts[kind] + step, counterLimit(kind, counts))
+                  )
+                  return { ...current, counters: { ...counts, [kind]: next } }
+                })
+              }
+            />
           )}
         </MathActivityPlayArea>
       )}

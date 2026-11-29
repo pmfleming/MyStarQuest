@@ -2,7 +2,11 @@ import backdropUrl from '../assets/comic/references/birthday/58-odette-polaroid-
 import photoUrl from '../assets/comic/opening/57-birthday-group-photo-v2.webp'
 import layout from '../assets/comic/references/birthday/polaroid-layout.json'
 import './storyPhotoMoment.css'
-import { finishStoryAnimations, storyImage } from './storyLayerScene'
+import {
+  decodeStoryImages,
+  finishStoryAnimations,
+  storyImage,
+} from './storyLayerScene'
 
 /** A single camera exposure, then the unchanged photo settles into Odette's hands. */
 export function createPhotoMoment(picture: HTMLElement) {
@@ -85,9 +89,7 @@ export function createPhotoMoment(picture: HTMLElement) {
       /* Silent playback is supported. */
     }
     try {
-      await Promise.all(
-        Array.from(stage.querySelectorAll('img'), (image) => image.decode())
-      )
+      await decodeStoryImages(stage)
     } catch {
       if (run === generation) stop()
       return

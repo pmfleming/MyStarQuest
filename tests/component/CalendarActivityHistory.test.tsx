@@ -76,7 +76,7 @@ const entries = buildCalendarHistory(
 )
 
 it.each(['teenie', 'princess'] as const)(
-  'uses Dinner artwork for recorded and legacy completions in the %s theme',
+  'uses the recorded meal time for food artwork in the %s theme',
   (themeId) => {
     const history = buildCalendarHistory(
       [
@@ -91,6 +91,25 @@ it.each(['teenie', 'princess'] as const)(
             dateKey: '2026-10-22',
             occurredAt: Date.parse('2026-10-22T06:15:00Z'),
             delta: 2,
+          },
+        },
+        {
+          id: 'lunch',
+          data: {
+            taskId: 'dinner',
+            dateKey: '2026-10-22',
+            createdAt: new Date('2026-10-22T10:00:00Z'),
+            delta: 2,
+          },
+        },
+        {
+          id: 'evening',
+          data: {
+            taskId: 'dinner',
+            dateKey: '2026-10-22',
+            occurredAt: Date.parse('2026-10-22T16:00:00Z'),
+            delta: 2,
+            pending: true,
           },
         },
         {
@@ -144,6 +163,7 @@ it.each(['teenie', 'princess'] as const)(
       title: 'Dinner',
       taskType: 'eating',
       time: '08:15',
+      mealPeriod: 'breakfast',
       stars: 2,
     })
     render(
@@ -167,6 +187,8 @@ it.each(['teenie', 'princess'] as const)(
       ).toHaveAttribute('src', getThemeAsset(themeId, 'dinnerOverview'))
     }
     for (const [title, role] of [
+      ['Breakfast', 'eatingBreakfastIcon'],
+      ['Lunch', 'eatingLunchIcon'],
       ['Tidy room', 'tidyingUp'],
       ['Get Dressed', 'gettingDressed'],
       ['Water check', 'waterToiletOverview'],

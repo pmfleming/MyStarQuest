@@ -6,7 +6,22 @@ import type { PuniruneKnowledge } from '../puniruneKnowledge'
 import type { ThemeId } from '../themeIds'
 
 export type CreatureCollection =
-  'animals' | 'insects' | 'teeniepings' | 'dinosaurs' | 'punirunes'
+  | 'animals'
+  | 'insects'
+  | 'teeniepings'
+  | 'dinosaurs'
+  | 'punirunes'
+  | 'countries'
+
+export type CountryKnowledge = {
+  kind: 'country'
+  name: string
+  image: string
+  locationImage: string
+  mapContinent: string
+  continentImage: string
+  facts: VisualFact[]
+}
 
 export type CatalogAnimal =
   | (AnimalKnowledge & { kind: 'animal'; image: string })
@@ -14,6 +29,7 @@ export type CatalogAnimal =
   | TeeniepingKnowledge
   | DinosaurKnowledge
   | PuniruneKnowledge
+  | CountryKnowledge
 
 export type VisualFact = AnimalFact & {
   illustration?: string
@@ -23,6 +39,8 @@ export type VisualFact = AnimalFact & {
   detailPosition?: string
   detailScale?: number
   wrapCaption?: boolean
+  countryClue?: boolean
+  comparisons?: { word: string; text: string; illustration: string }[]
 }
 
 export type CreatureCollectionData = {

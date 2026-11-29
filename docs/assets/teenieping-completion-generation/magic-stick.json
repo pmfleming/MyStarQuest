@@ -1,0 +1,12 @@
+{
+  "id": "magic/stick",
+  "source": "C:\\Users\\Paul_\\.codex\\generated_images\\01a1e8a9-9eb5-7190-af64-23f686ef75d0\\exec-3e9df784-575c-4a74-909d-076413d1fd0e.png",
+  "prompt": "Use case: stylized-concept. Asset: one MAGIC clue illustration for a young child's Who am I card. Show Stickping demonstrating this researched magical effect: Make things stick together. Make the effect immediately understandable using one clear action and at most one simple supporting object or faceless toy human figure. Use the first image as the exact character reference: preserve identity, body colour, eyes, hairstyle, clothing and accessories. Character appearance:  Stickping's Appearance  Stickping has pale yellow fur with a white underbelly, yellow eyes and eyebrows, and a lime green tail. She has short lime green hair with a yellow streak, straight bangs, and a yellow quadrilateral accessory on her right. She wears a yellow quadrilateral-shaped collar with a golden button.    Her prop is a glue stick that contains white clear glue, a yellow container, and a green label.  The second reference is STYLE ONLY: do not copy its yellow character or action. Match the existing soft glossy 3D toy-like artwork, clean rounded forms, cheerful pastel colours, legible at small size. Transparent background with actual alpha, no scene background or ground, no opaque rectangle, no checkerboard, no border, no words, no names, no watermark. Centre the composition, leave clear margins, do not crop extremities. One finished square illustration, not a sheet.",
+  "referenced_image_paths": [
+    "C:\\Code\\MyStarQuest\\src\\assets\\teenie\\stick.webp",
+    "C:\\Code\\MyStarQuest\\src\\assets\\teenie\\magic\\blank.webp"
+  ],
+  "transparent_background": true,
+  "originalSource": "C:\\Users\\Paul_\\.codex\\generated_images\\01a1e8a9-9eb5-7190-af64-23f686ef75d0\\exec-5f830b22-3a39-44f4-ba75-6dfcc175b1d7.png",
+  "repairPrompt": "Use case: background-extraction. Edit the FIRST image only to remove unwanted translucent background and excessive edge glow. Deliver the SAME character and magical action as a clean cutout with completely transparent background (alpha exactly zero outside the scene, including every corner). Preserve the character, colours, accessories and action. Scale the whole scene down slightly if needed to keep a generous clear transparent margin on every side. No white haze across the canvas, no backdrop, no checkerboard. Image 2 is the existing original character portrait identity reference; preserve that identity."
+}

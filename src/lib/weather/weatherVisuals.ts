@@ -38,55 +38,117 @@ const EMPTY_WEATHER_VISUALS: WeatherVisuals = {
 export const getWeatherWindLevel = (speed: number): WeatherLevel =>
   speed >= 40 ? 3 : speed >= 20 ? 2 : speed >= 5 ? 1 : 0
 
-// Ordered pairs correspond to the dry/waterproof cells in each wardrobe atlas.
+// Draw garments in order, with outerwear over the base tunic.
 const outfits = [
-  [
-    'an expedition parka, mittens and snow boots',
-    'a waterproof expedition parka, mittens and snow boots',
-  ],
-  [
-    'a down coat, hat, scarf and gloves',
-    'a hooded waterproof down coat and insulated boots',
-  ],
-  [
-    'a padded jacket, beanie and gloves',
-    'a hooded insulated rain jacket and boots',
-  ],
-  ['a wool coat and scarf', 'a lined waterproof coat with its hood up'],
-  ['a fleece jacket and trousers', 'a warm hooded raincoat and rain boots'],
-  [
-    'a light cardigan and leggings',
-    'a light hooded rain jacket and waterproof shoes',
-  ],
-  [
-    'a long-sleeve cotton dress',
-    'a breathable hooded rain cape over a cotton dress',
-  ],
-  [
-    'a short-sleeve summer dress and sun hat',
-    'a light hooded rain cape over a summer dress',
-  ],
-  [
-    'an airy summer dress, sun hat and sandals',
-    'a thin hooded poncho over a summer dress',
-  ],
-  [
-    'a loose cotton top, shorts, sun hat and sandals',
-    'a thin hooded poncho over a cotton top and shorts',
-  ],
+  {
+    description: 'an expedition parka, scarf, tights and snow boots',
+    layers: ['boots', 'parka', 'scarf'],
+  },
+  {
+    description: 'a quilted parka, tights and snow boots',
+    layers: ['boots', 'parka'],
+  },
+  {
+    description: 'a lined coat, scarf, tights and snow boots',
+    layers: ['boots', 'coat', 'scarf'],
+  },
+  { description: 'a lined coat and scarf', layers: ['coat', 'scarf'] },
+  { description: 'a fleece-trimmed coat', layers: ['coat'] },
+  { description: 'a knitted cardigan', layers: ['cardigan'] },
+  { description: 'a summer dress and cardigan', layers: ['dress', 'cardigan'] },
+  { description: 'a floral summer dress', layers: ['dress'] },
+  { description: 'a floral dress and straw visor', layers: ['dress', 'visor'] },
+  {
+    description: 'a lightweight sundress and sun visor, with a water bottle',
+    layers: ['sundress', 'visor', 'water-bottle'],
+  },
 ] as const
+
+export type WeatherGarment =
+  | (typeof outfits)[number]['layers'][number]
+  | 'rain-jacket-very-cold'
+  | 'rain-jacket-cold'
+  | 'rain-jacket'
+  | 'rain-jacket-hot'
+  | 'snowsuit'
+
+function selectOutfit(
+  band: number,
+  effectiveTemperature: number,
+  precipitation: PrecipitationKind
+): { description: string; layers: readonly WeatherGarment[] } {
+  const wet = precipitation !== 'none'
+  const liquidRain =
+    precipitation === 'rain' || precipitation === 'freezing-rain'
+  if (
+    !liquidRain &&
+    (effectiveTemperature <= -10 || (wet && effectiveTemperature <= 0))
+  ) {
+    return {
+      description: 'an insulated snowsuit, earmuffs, mittens and snow boots',
+      layers: ['snowsuit'],
+    }
+  }
+  if (!wet) return outfits[band]!
+  if (band === outfits.length - 1) {
+    return {
+      description:
+        'a vented waterproof rain jacket over a sundress, with a water bottle',
+      layers: ['sundress', 'rain-jacket-hot', 'water-bottle'],
+    }
+  }
+  if (effectiveTemperature <= 5) {
+    return {
+      description: 'a padded waterproof rain parka, tights and boots',
+      layers: ['boots', 'rain-jacket-very-cold'],
+    }
+  }
+  if (effectiveTemperature < 15) {
+    return effectiveTemperature < 10
+      ? {
+          description: 'a lined waterproof rain jacket, tights and boots',
+          layers: ['boots', 'rain-jacket-cold'],
+        }
+      : {
+          description: 'a lined waterproof rain jacket',
+          layers: ['rain-jacket-cold'],
+        }
+  }
+  if (effectiveTemperature < 25) {
+    return {
+      description: 'a jade waterproof rain jacket',
+      layers: ['rain-jacket'],
+    }
+  }
+  return {
+    description: 'a vented short-sleeved waterproof rain jacket',
+    layers: ['rain-jacket-hot'],
+  }
+}
 
 export function getWeatherOutfit(visuals: WeatherVisuals) {
   // An educational layering rule, not a meteorological wind-chill calculation.
   const windLayers = Math.max(0, visuals.windLevel - 1)
-  const temperature = (visuals.temperature ?? 18) - windLayers * 5
+  const temperature = visuals.temperature ?? 18
+  const effectiveTemperature = temperature - windLayers * 5
+  // Keep sun protection and water available in extreme heat even on windy days.
   const band = Math.max(
     0,
-    Math.min(outfits.length - 1, Math.floor((temperature + 10) / 5))
+    temperature >= 35
+      ? outfits.length - 1
+      : Math.floor((effectiveTemperature + 10) / 5)
   )
   const waterproof =
     visuals.precipitationLevel > 0 && visuals.precipitation !== 'none'
-  return { band, waterproof, description: outfits[band]![waterproof ? 1 : 0] }
+  return {
+    band,
+    waterproof,
+    ...selectOutfit(
+      band,
+      effectiveTemperature,
+      waterproof ? visuals.precipitation : 'none'
+    ),
+  }
 }
 
 const severeThunderScenes = new Set(['thunderstorm', 'hail'])

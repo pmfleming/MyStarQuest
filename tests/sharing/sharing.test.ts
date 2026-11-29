@@ -33,6 +33,7 @@ import {
 import { SharingService, accessKey } from '../../functions/src/sharing/service'
 import {
   sharedDateKey,
+  progressKey,
   type SharedOperation,
 } from '../../functions/src/sharing/protocol'
 
@@ -544,6 +545,46 @@ describe('security rules', () => {
   })
 })
 describe('migration', () => {
+  it('keeps completed legacy tasks and merges terminal device progress only once', async () => {
+    await childRef.set({ displayName: 'Legacy' })
+    const dateKey = sharedDateKey(now)
+    await db.doc('users/owner/chores/chore').update({ manageCompletedAt: now })
+    const devices = db.collection('users/owner/deviceActivities')
+    const fields = { collection: 'chores', childId: 'child', dateKey }
+    await devices
+      .doc('a')
+      .set({ ...fields, taskId: 'chore', patch: { manageCompletedAt: null } })
+    await devices.doc('b').set({
+      ...fields,
+      taskId: 'other',
+      consumed: true,
+      patch: { manageWaterLevel: 2 },
+    })
+    await devices.doc('c').set({
+      ...fields,
+      taskId: 'other',
+      patch: { lastAttemptOutcome: 'failure' },
+    })
+    await service.prepare(admin, 'owner', 'child')
+    const progress = (id: string) =>
+      childRef
+        .collection('activityProgress')
+        .doc(progressKey('chores', id, dateKey))
+        .get()
+    expect((await progress('chore')).data()).toMatchObject({
+      complete: true,
+      patch: { manageCompletedAt: now },
+    })
+    expect((await progress('other')).data()).toMatchObject({
+      complete: true,
+      consumed: true,
+      patch: { manageWaterLevel: 2, lastAttemptOutcome: 'failure' },
+    })
+    expect((await childRef.collection('activityConsumptions').get()).size).toBe(
+      1
+    )
+  })
+
   it('dry runs then preserves balance, copies rewards, imports completion and is idempotent', async () => {
     await childRef.set({ displayName: 'Legacy', totalStars: 25 })
     await db

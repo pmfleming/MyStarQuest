@@ -1,52 +1,46 @@
-import { getThemeAsset, hasIllustratedTheme } from '../ui/themeAssets'
+import {
+  getThemeAsset,
+  hasIllustratedTheme,
+  type ThemeAssetRole,
+} from './themeAssets'
 import type { Theme } from '../contexts/ThemeContext'
 import type { ToiletStatus, WaterLevel } from '../data/types'
 import type { WaterToiletOutcome } from '../lib/choreLogic'
 
-export const waterLabels: Record<WaterLevel, string> = {
-  full: 'Full flask',
-  twothirds: 'Two-thirds full flask',
-  onethird: 'One-third full flask',
-  empty: 'Empty flask',
-}
+const monitorTiles = {
+  full: { label: 'Full flask', fallback: '💧💧💧', role: 'flaskFullImage' },
+  twothirds: {
+    label: 'Two-thirds full flask',
+    fallback: '💧💧',
+    role: 'flaskTwoThirdsImage',
+  },
+  onethird: {
+    label: 'One-third full flask',
+    fallback: '💧',
+    role: 'flaskOneThirdImage',
+  },
+  empty: { label: 'Empty flask', fallback: '🫙', role: 'drinkSuccessImage' },
+  notpeepee: {
+    label: 'Has not gone to the toilet',
+    fallback: '🚫',
+    role: 'notPeePeeImage',
+  },
+  didpeepee: {
+    label: 'Has gone to the toilet',
+    fallback: '✅',
+    role: 'didPeePeeImage',
+  },
+} satisfies Record<
+  WaterLevel | ToiletStatus,
+  { label: string; fallback: string; role: ThemeAssetRole }
+>
 
-export const toiletLabels: Record<ToiletStatus, string> = {
-  notpeepee: 'Has not gone to the toilet',
-  didpeepee: 'Has gone to the toilet',
-}
-
-export const fallbackWaterVisuals: Record<WaterLevel, string> = {
-  full: '💧💧💧',
-  twothirds: '💧💧',
-  onethird: '💧',
-  empty: '🫙',
-}
-
-export const fallbackToiletVisuals: Record<ToiletStatus, string> = {
-  notpeepee: '🚫',
-  didpeepee: '✅',
-}
-
-export const getWaterImage = (theme: Theme, waterLevel: WaterLevel) => {
-  if (!hasIllustratedTheme(theme.id)) return null
-
-  switch (waterLevel) {
-    case 'full':
-      return getThemeAsset(theme.id, 'flaskFullImage')
-    case 'twothirds':
-      return getThemeAsset(theme.id, 'flaskTwoThirdsImage')
-    case 'onethird':
-      return getThemeAsset(theme.id, 'flaskOneThirdImage')
-    case 'empty':
-      return getThemeAsset(theme.id, 'drinkSuccessImage')
+export function getMonitorTile(theme: Theme, state: WaterLevel | ToiletStatus) {
+  const { role, ...tile } = monitorTiles[state]
+  return {
+    ...tile,
+    image: hasIllustratedTheme(theme.id) ? getThemeAsset(theme.id, role) : null,
   }
-}
-
-export const getToiletImage = (theme: Theme, toiletStatus: ToiletStatus) => {
-  if (!hasIllustratedTheme(theme.id)) return null
-  return toiletStatus === 'didpeepee'
-    ? getThemeAsset(theme.id, 'didPeePeeImage')
-    : getThemeAsset(theme.id, 'notPeePeeImage')
 }
 
 export const getWaterToiletOutcomeImage = (

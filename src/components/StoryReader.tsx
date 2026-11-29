@@ -142,34 +142,33 @@ export default function StoryReader({
           active={!isClosing}
           onPageDisplayed={setDisplayedPage}
         />
-        <button
-          className="story-turn story-turn-previous"
-          type="button"
-          aria-label="Previous page"
-          disabled={page === 0}
-          onClick={() => turn(-1)}
-        >
-          <img
-            src={getThemeAsset(theme.id, 'storyPageIcon')}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-          />
-        </button>
-        <button
-          className="story-turn story-turn-next"
-          type="button"
-          aria-label="Next page"
-          disabled={page === lastPage}
-          onClick={() => turn(1)}
-        >
-          <img
-            src={getThemeAsset(theme.id, 'storyPageIcon')}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-          />
-        </button>
+        {(
+          [
+            {
+              direction: 'previous',
+              label: 'Previous page',
+              step: -1,
+              limit: 0,
+            },
+            { direction: 'next', label: 'Next page', step: 1, limit: lastPage },
+          ] as const
+        ).map(({ direction, label, step, limit }) => (
+          <button
+            key={direction}
+            className={`story-turn story-turn-${direction}`}
+            type="button"
+            aria-label={label}
+            disabled={page === limit}
+            onClick={() => turn(step)}
+          >
+            <img
+              src={getThemeAsset(theme.id, 'storyPageIcon')}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+            />
+          </button>
+        ))}
         <button
           className="story-controls-handle"
           aria-label={

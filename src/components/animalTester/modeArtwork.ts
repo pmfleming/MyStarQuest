@@ -1,3 +1,4 @@
+import countryGlobe from '../../assets/animal-locations/europe.webp'
 import animalLearn from '../../assets/animal-mode-icons/learn.webp'
 import animalSolo from '../../assets/animal-mode-icons/one-player.webp'
 import animalTogether from '../../assets/animal-mode-icons/two-players.webp'
@@ -24,6 +25,11 @@ export const CREATURE_MODE_IMAGES: Record<
   CreatureCollection,
   Record<AnimalMode, string>
 > = {
+  countries: {
+    learn: countryGlobe,
+    solo: animalSolo,
+    together: animalTogether,
+  },
   animals: { learn: animalLearn, solo: animalSolo, together: animalTogether },
   dinosaurs: { learn: animalLearn, solo: animalSolo, together: animalTogether },
   insects: { learn: insectLearn, solo: insectSolo, together: insectTogether },
@@ -86,6 +92,13 @@ export const CREATURE_COLLECTIONS: Record<
     icon: puniruneImage,
     actionImage: puniruneImage,
   },
+  countries: {
+    value: 'countries',
+    label: 'Countries',
+    singular: 'Country',
+    icon: countryGlobe,
+    actionImage: countryGlobe,
+  },
 }
 
 export const formatAnimalName = (name: string) =>
@@ -98,4 +111,6 @@ export const creatureLabel = (animal: CatalogAnimal) =>
 export const creatureDisplayName = (animal: CatalogAnimal) =>
   animal.kind === 'prehistoric'
     ? animal.displayName
-    : formatAnimalName(animal.name)
+    : animal.kind === 'country'
+      ? animal.name
+      : formatAnimalName(animal.name)

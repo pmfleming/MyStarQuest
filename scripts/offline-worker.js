@@ -62,15 +62,15 @@ self.addEventListener('install', (event) => {
         await caches.delete(shellName)
         throw error
       }
-      // Let an update wait until existing pages close; do not mix build versions.
+      // Online pages activate the fully cached update and reload automatically.
     })()
   )
 })
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
-      // An explicitly accepted update can activate while another tab still runs
-      // the previous build. Keep its hashed chunks until a later clean activation.
+      // Other tabs may still run the previous build until they reload. Keep its
+      // hashed chunks until a later clean activation.
       const clients = await self.clients.matchAll({
         type: 'window',
         includeUncontrolled: true,

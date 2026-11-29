@@ -1,9 +1,10 @@
 import { useCallback, useState } from 'react'
 import { useCheckedActivityChallenge } from '../hooks/useActivityChallenge'
-import { pickUnseenProblem, useProblemHistory } from '../lib/useProblemHistory'
+import { useProblemHistory } from '../lib/useProblemHistory'
 import {
   generateProgressivePositionalNotationProblem,
   getPlaceValueTotal,
+  EMPTY_PLACE_VALUES,
   MAX_ONE_CROWN_TENS,
   MAX_TWO_CROWN_DIGIT,
   type PositionalNotationDifficulty,
@@ -18,14 +19,6 @@ import PositionalNotationPlayArea from './ui/PositionalNotationPlayArea'
 import MathActivityShell from './ui/MathActivityShell'
 import { getActivityFeedbackAnimationStyles } from './ui/activityAnimationStyles'
 
-const EMPTY_VALUES: PlaceValues = {
-  hundredThousands: 0,
-  tenThousands: 0,
-  thousands: 0,
-  hundreds: 0,
-  tens: 0,
-  ones: 0,
-}
 const POSITIONAL_NOTATION_DIFFICULTIES: CrownDifficultyOption<PositionalNotationDifficulty>[] =
   [
     { value: 'one-crown', label: 'One crown', crowns: 1 },
@@ -39,8 +32,8 @@ const PositionalNotation = (props: ActivityChoreProps) => {
   const [difficulty, setDifficulty] =
     useState<PositionalNotationDifficulty>('one-crown')
   const [targetNumber, setTargetNumber] = useState(0)
-  const [values, setValues] = useState<PlaceValues>(EMPTY_VALUES)
-  const { isSeen, markSeen, clearHistory } = useProblemHistory([difficulty])
+  const [values, setValues] = useState<PlaceValues>(EMPTY_PLACE_VALUES)
+  const { drawProblem, clearHistory } = useProblemHistory([difficulty])
 
   const nextProblem = useCallback(
     (nextIndex: number) => {
@@ -50,20 +43,19 @@ const PositionalNotation = (props: ActivityChoreProps) => {
           totalProblems,
           difficulty
         )
-      const problem = pickUnseenProblem(generate, (candidate) =>
-        isSeen(candidate.target.toString())
+      const problem = drawProblem(generate, (candidate) =>
+        candidate.target.toString()
       )
-      markSeen(problem.target.toString())
       setTargetNumber(problem.target)
-      setValues(EMPTY_VALUES)
+      setValues(EMPTY_PLACE_VALUES)
     },
-    [difficulty, isSeen, markSeen, totalProblems]
+    [difficulty, drawProblem, totalProblems]
   )
 
   const resetProblem = useCallback(() => {
     clearHistory()
     setTargetNumber(0)
-    setValues(EMPTY_VALUES)
+    setValues(EMPTY_PLACE_VALUES)
   }, [clearHistory])
 
   const handleDifficultyChange = useCallback(
@@ -75,16 +67,7 @@ const PositionalNotation = (props: ActivityChoreProps) => {
     [difficulty, resetProblem]
   )
 
-  const {
-    retryCount,
-    resultHistory,
-    isSetup,
-    isFinished,
-    isSuccessState,
-    persistence,
-    isCorrect,
-    isWrong,
-  } = useCheckedActivityChallenge({
+  const challenge = useCheckedActivityChallenge({
     ...props,
     canStart: targetNumber === 0,
     onStart: () => nextProblem(0),
@@ -92,6 +75,7 @@ const PositionalNotation = (props: ActivityChoreProps) => {
     isAnswerCorrect: getPlaceValueTotal(values) === targetNumber,
     onNextProblem: nextProblem,
   })
+  const { retryCount, resultHistory, isCorrect, isWrong } = challenge
 
   const setPlaceValue = useCallback((kind: PlaceValueKind, value: number) => {
     setValues((current) => ({ ...current, [kind]: value }))
@@ -99,11 +83,8 @@ const PositionalNotation = (props: ActivityChoreProps) => {
 
   return (
     <MathActivityShell
-      persistence={persistence}
       {...props}
-      isFinished={isFinished}
-      isSuccessState={isSuccessState}
-      isSetup={isSetup}
+      challenge={challenge}
       animationStyles={getActivityFeedbackAnimationStyles('pv')}
       difficultyControl={
         <CrownDifficultyControl

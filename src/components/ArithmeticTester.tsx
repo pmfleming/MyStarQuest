@@ -3,7 +3,7 @@ import { getThemeAsset } from '../ui/themeAssets'
 import { useState, useCallback } from 'react'
 import { NumberStepper } from './ui/StepperButton'
 import { uiTokens } from '../tokens'
-import { pickUnseenProblem, useProblemHistory } from '../lib/useProblemHistory'
+import { useProblemHistory } from '../lib/useProblemHistory'
 import { useCheckedActivityChallenge } from '../hooks/useActivityChallenge'
 import type { MathDifficulty } from '../data/types'
 import type { ActivityChoreProps } from './ui/ActivityControls'
@@ -81,7 +81,7 @@ const ArithmeticTester = (props: ArithmeticTesterProps) => {
   const [problem, setProblem] = useState(EMPTY_PROBLEM)
   const { a: valA, b: valB, c: valC, op1, op2 } = problem
   const [userAnswer, setUserAnswer] = useState(0)
-  const { isSeen, markSeen, clearHistory } = useProblemHistory()
+  const { drawProblem, clearHistory } = useProblemHistory()
 
   const expectedAnswer = (() => {
     let res = op1 === '+' ? valA + valB : valA - valB
@@ -92,14 +92,10 @@ const ArithmeticTester = (props: ArithmeticTesterProps) => {
   })()
 
   const nextProblem = useCallback(() => {
-    const p = pickUnseenProblem(
-      () => generateProblem(difficulty),
-      (problem) => isSeen(getProblemKey(problem))
-    )
-    markSeen(getProblemKey(p))
+    const p = drawProblem(() => generateProblem(difficulty), getProblemKey)
     setProblem(p)
     setUserAnswer(0)
-  }, [difficulty, isSeen, markSeen])
+  }, [difficulty, drawProblem])
 
   const resetProblem = useCallback(() => {
     clearHistory()
@@ -107,16 +103,7 @@ const ArithmeticTester = (props: ArithmeticTesterProps) => {
     setUserAnswer(0)
   }, [clearHistory])
 
-  const {
-    retryCount,
-    resultHistory,
-    isSetup,
-    isFinished,
-    isSuccessState,
-    persistence,
-    isCorrect,
-    isWrong,
-  } = useCheckedActivityChallenge({
+  const challenge = useCheckedActivityChallenge({
     ...props,
     canStart: valA === 0,
     onStart: nextProblem,
@@ -124,14 +111,12 @@ const ArithmeticTester = (props: ArithmeticTesterProps) => {
     isAnswerCorrect: userAnswer === expectedAnswer,
     onNextProblem: nextProblem,
   })
+  const { retryCount, resultHistory, isCorrect, isWrong } = challenge
 
   return (
     <MathActivityShell
-      persistence={persistence}
       {...props}
-      isFinished={isFinished}
-      isSuccessState={isSuccessState}
-      isSetup={isSetup}
+      challenge={challenge}
       animationStyles={getActivityFeedbackAnimationStyles('dotmath')}
       difficultyControl={
         <CrownDifficultyControl

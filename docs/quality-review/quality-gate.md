@@ -1,6 +1,6 @@
 # TypeScript quality gate
 
-MyStarQuest uses **ts-react-quality-lens 0.3.0**, pinned to commit `8e8349c19fa22b1971bca3689d2712b5fdeebcd0` (latest `main` verified 16 November 2026) from [pmfleming/ts-react-quality-lens](https://github.com/pmfleming/ts-react-quality-lens). The CI workflow checks out and builds this revision separately from the application dependencies. The latest [deep review and refactor](2026-11-16-followup.md) compares fresh measurements with matching analysis identities, starting from checkpoint commit `39840b3`. Historical results for the former standalone comic remain under `target/comic-analysis/`; that website has since been retired, and the app retains its story and animations.
+MyStarQuest uses **ts-react-quality-lens 0.3.0**, pinned to commit `8e8349c19fa22b1971bca3689d2712b5fdeebcd0` (latest `main` verified 29 November 2026) from [pmfleming/ts-react-quality-lens](https://github.com/pmfleming/ts-react-quality-lens). The CI workflow checks out and builds this revision separately from the application dependencies. The latest [deep review and refactor](2026-11-29-refactor.md) compares the working tree before and after the changes using matching analysis identities. Historical results for the former standalone comic remain under `target/comic-analysis/`; that website has since been retired, and the app retains its story and animations.
 
 With the pinned checkout built in `tmp/quality-lens-latest`, run:
 

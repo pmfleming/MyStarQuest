@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import type { WeatherExploration } from '../../hooks/useWeatherExploration'
 import { formatTemperature } from '../../lib/weather/weatherConditions'
 import {
@@ -6,20 +6,22 @@ import {
   type WeatherLevel,
 } from '../../lib/weather/weatherVisuals'
 import WeatherOptionImage from './WeatherOptionImage'
+import { skyStages } from '../../lib/weather/exploredWeather'
 import { useTheme } from '../../contexts/ThemeContext'
-import StepperButton from '../ui/StepperButton'
+import TemperatureButton from './TemperatureButton'
 import WeatherThermometer from './WeatherThermometer'
 import { uiTokens } from '../../tokens'
 
 const nextLevel: Record<WeatherLevel, WeatherLevel> = { 0: 1, 1: 2, 2: 3, 3: 0 }
 const precipitationLabels = { 0: 'None', 1: 'Light', 2: 'Moderate', 3: 'Heavy' }
-const windOptions = {
-  0: { speed: 0, label: 'Calm' },
-  1: { speed: 10, label: 'Light' },
-  2: { speed: 25, label: 'Moderate' },
-  3: { speed: 45, label: 'Strong' },
-}
-const compactButtonStyle = { width: 44, height: 44, fontSize: '1.5rem' }
+const windOptions = [
+  { speed: 0, label: 'Calm' },
+  { speed: 10, label: 'Light' },
+  { speed: 25, label: 'Moderate' },
+  { speed: 45, label: 'Strong' },
+] as const
+
+let hasUsedWeatherControls = false
 
 function CycleControl({
   label,
@@ -32,12 +34,13 @@ function CycleControl({
   onClick: () => void
   children: ReactNode
 }) {
+  const { theme } = useTheme()
   const id = useId()
   return (
     <div className="weather-cycle-control">
       <button
         type="button"
-        className="weather-cycle-button"
+        className={`weather-tile weather-cycle-button ${theme.buttonStyle}`}
         aria-label={`Cycle ${label.toLowerCase()}`}
         aria-describedby={id}
         onClick={onClick}
@@ -56,74 +59,39 @@ function CycleControl({
   )
 }
 
-function StepControl({
-  label,
-  children,
-  onUp,
-  onDown,
-  upDisabled,
-  downDisabled,
-  upLabel,
-  downLabel,
-}: {
-  label: string
-  children: ReactNode
-  onUp: () => void
-  onDown: () => void
-  upDisabled: boolean
-  downDisabled: boolean
-  upLabel: string
-  downLabel: string
-}) {
-  const id = useId()
-  const { theme } = useTheme()
-  return (
-    <div className="weather-step-control" role="group" aria-labelledby={id}>
-      <span id={id} className="sr-only">
-        {label}
-      </span>
-      <div className="weather-step-value">{children}</div>
-      <div className="weather-step-buttons">
-        <StepperButton
-          theme={theme}
-          direction="next"
-          ariaLabel={upLabel}
-          disabled={upDisabled}
-          onClick={onUp}
-          style={compactButtonStyle}
-        />
-        <StepperButton
-          theme={theme}
-          direction="prev"
-          ariaLabel={downLabel}
-          disabled={downDisabled}
-          onClick={onDown}
-          style={compactButtonStyle}
-        />
-      </div>
-    </div>
-  )
-}
-
 export default function WeatherControls({
   exploration,
 }: {
   exploration: WeatherExploration
 }) {
-  const { visuals, windSpeed, adjust } = exploration
+  const { visuals, windSpeed, sky, adjust } = exploration
   const { theme } = useTheme()
+  const temperatureId = useId()
+  const [showHint, setShowHint] = useState(
+    () => !hasUsedWeatherControls && !exploration.isExploring
+  )
+  function dismissHint() {
+    hasUsedWeatherControls = true
+    setShowHint(false)
+  }
   const temperature = visuals.temperature ?? 18
   const windIndex = getWeatherWindLevel(windSpeed ?? 0)
-  const windOption = windOptions[windIndex]
-  const precipitationIndex = visuals.precipitationLevel
+  const dryLabels = {
+    clear: visuals.isDay ? 'Sunny skies' : 'Clear skies',
+    mist: 'Mist',
+    cloudy: 'Clouds',
+  }
   const precipitationLabel =
-    visuals.precipitationLevel === 0
-      ? 'None'
-      : `${precipitationLabels[precipitationIndex]} ${visuals.precipitation.replace('-', ' ')}`
-  const changeTemperature = (amount: number) => {
-    const next = Math.round((temperature + amount) * 10) / 10
-    adjust({
-      temperature: amount > 0 ? Math.min(45, next) : Math.max(-20, next),
+    sky === 'clear' || sky === 'mist' || sky === 'cloudy'
+      ? dryLabels[sky]
+      : `${precipitationLabels[visuals.precipitationLevel]} ${visuals.precipitation.replace('-', ' ')}`
+  function changeTemperature(amount: number) {
+    dismissHint()
+    adjust((current) => {
+      const next = Math.round((current.temperature + amount) * 10) / 10
+      return {
+        temperature: amount > 0 ? Math.min(45, next) : Math.max(-20, next),
+      }
     })
   }
   return (
@@ -131,63 +99,82 @@ export default function WeatherControls({
       className="weather-controls"
       style={{
         width: uiTokens.controlRowWidth,
-        color: theme.colors.primary,
+        color: theme.colors.text,
+        background: theme.colors.bg,
         fontFamily: theme.fonts.heading,
       }}
     >
-      <StepControl
-        label="Temperature"
-        upLabel="Increase temperature"
-        downLabel="Decrease temperature"
-        onUp={() => changeTemperature(1)}
-        onDown={() => changeTemperature(-1)}
-        upDisabled={temperature >= 45}
-        downDisabled={temperature <= -20}
+      <div
+        className={`weather-tile weather-temperature-tile ${theme.buttonStyle}`}
+        role="group"
+        aria-label="Temperature"
       >
         <WeatherThermometer theme={theme} temperature={visuals.temperature} />
         <output
+          id={temperatureId}
           className="weather-temperature-value"
           aria-label="Temperature value"
         >
           {formatTemperature(visuals.temperature)}
         </output>
-      </StepControl>
+        <TemperatureButton
+          warmer
+          disabled={temperature >= 45}
+          describedBy={temperatureId}
+          onStep={() => changeTemperature(1)}
+        />
+        <TemperatureButton
+          warmer={false}
+          disabled={temperature <= -20}
+          describedBy={temperatureId}
+          onStep={() => changeTemperature(-1)}
+        />
+      </div>
+      <CycleControl
+        label="Precipitation"
+        value={visuals.available ? precipitationLabel : '—'}
+        onClick={() => {
+          dismissHint()
+          adjust({
+            sky: skyStages[(skyStages.indexOf(sky) + 1) % skyStages.length],
+          })
+        }}
+      >
+        <WeatherOptionImage
+          themeId={theme.id}
+          kind={visuals.precipitation}
+          sky={sky}
+          isDay={visuals.isDay}
+          level={visuals.precipitationLevel}
+          label={
+            visuals.available ? precipitationLabel : 'Precipitation unavailable'
+          }
+          unavailable={!visuals.available}
+        />
+        {showHint && (
+          <span className="weather-tap-hint" aria-hidden="true">
+            👆
+          </span>
+        )}
+      </CycleControl>
       <CycleControl
         label="Wind"
         value={windSpeed === null ? '—' : `${windSpeed} km/h`}
-        onClick={() =>
-          adjust({
-            windSpeed: windOptions[nextLevel[windIndex]].speed,
-          })
-        }
+        onClick={() => {
+          dismissHint()
+          adjust({ windSpeed: windOptions[nextLevel[windIndex]].speed })
+        }}
       >
         <WeatherOptionImage
           themeId={theme.id}
           kind="wind"
           level={windIndex}
           label={
-            windSpeed === null ? 'Wind unavailable' : `${windOption.label} wind`
+            windSpeed === null
+              ? 'Wind unavailable'
+              : `${windOptions[windIndex].label} wind`
           }
           unavailable={windSpeed === null}
-        />
-      </CycleControl>
-      <CycleControl
-        label="Precipitation"
-        value={visuals.available ? precipitationLabel : '—'}
-        onClick={() =>
-          adjust({
-            precipitationLevel: nextLevel[precipitationIndex],
-          })
-        }
-      >
-        <WeatherOptionImage
-          themeId={theme.id}
-          kind={visuals.precipitation}
-          level={visuals.precipitationLevel}
-          label={
-            visuals.available ? precipitationLabel : 'Precipitation unavailable'
-          }
-          unavailable={!visuals.available}
         />
       </CycleControl>
     </div>

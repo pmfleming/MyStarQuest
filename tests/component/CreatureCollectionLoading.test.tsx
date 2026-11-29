@@ -68,7 +68,7 @@ it('retries a failed collection and ignores its late response after another sele
   await act(async () => {
     teenieRequest.resolve(teeniepings)
   })
-  expect(screen.getByAltText('Artping')).toBeInTheDocument()
+  expect(screen.getByAltText('Allmineping')).toBeInTheDocument()
   expect(screen.queryByRole('status')).not.toBeInTheDocument()
   expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   expect(p.onComplete).not.toHaveBeenCalled()

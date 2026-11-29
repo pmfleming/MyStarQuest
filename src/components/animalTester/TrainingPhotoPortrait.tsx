@@ -27,7 +27,11 @@ function learningPicture(animal: CatalogAnimal): LearningPicture | undefined {
         ? 'The illustration could not load.'
         : 'The reconstruction could not load.',
     }
-  if (animal.kind === 'teenieping' || animal.kind === 'punirune')
+  if (
+    animal.kind === 'country' ||
+    animal.kind === 'teenieping' ||
+    animal.kind === 'punirune'
+  )
     return undefined
   const photo = getCreaturePhoto(animal.name)
   if (!photo) return undefined

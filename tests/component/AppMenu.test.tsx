@@ -134,11 +134,11 @@ describe('shared app menu', () => {
     expect(screen.getByRole('button', { name: 'Children' })).toBeVisible()
     expect(screen.getByRole('button', { name: 'Sign out' })).toBeVisible()
     fireEvent.click(screen.getByRole('button', { name: 'Reset today' }))
-    await waitFor(() =>
+    await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-    )
+      expect(screen.getByRole('button', { name: 'Open menu' })).toHaveFocus()
+    })
     expect(reset).toHaveBeenCalledTimes(1)
-    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveFocus()
     expect(screen.getByRole('status')).toBeInTheDocument()
     expect(screen.queryByText('···')).not.toBeInTheDocument()
   })

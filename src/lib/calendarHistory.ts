@@ -1,5 +1,6 @@
 import { buildDateKey, getDateKeyInTimeZone, parseDateKey } from './today'
 import { dateFormats } from './dateFormats'
+import { getMealPeriod, type MealPeriod } from './mealTime'
 
 export type HistoryKind = 'chores' | 'tests' | 'rewards' | 'activity'
 export type HistoryView = 'all' | 'completed' | 'chores' | 'tests' | 'rewards'
@@ -15,6 +16,7 @@ export type CalendarHistoryEntry = {
   stars: number
   imageKey: string
   taskType: string
+  mealPeriod?: MealPeriod
   pending: boolean
   outcome: string
 }
@@ -81,6 +83,7 @@ export function buildCalendarHistory(
             ? getDateKeyInTimeZone(date, timeZone)
             : ''
       if (!dateKey) return []
+      const taskType = text(data.taskType) || text(definition?.taskType)
       return [
         {
           id: `${reward ? 'reward' : 'task'}-${id}`,
@@ -94,7 +97,11 @@ export function buildCalendarHistory(
           timestamp: date?.getTime() ?? 0,
           stars: finite(reward ? data.costStars : data.delta),
           imageKey: text(data.imageKey ?? definition?.imageKey),
-          taskType: text(data.taskType) || text(definition?.taskType),
+          taskType,
+          mealPeriod:
+            !reward && taskType === 'eating' && date
+              ? getMealPeriod(date, timeZone)
+              : undefined,
           pending: data.pending === true,
           outcome: text(data.outcome) || 'success',
         },

@@ -1,8 +1,8 @@
 # Teenieping game artwork
 
-The third collection in the Animals activity is Teeniepings. Its catalog follows the 87 portraits already in `src/assets/teenie`; castle scenery is excluded.
+The Teeniepings collection now contains 159 Who am I cards after the [season 1–6 and prequel movie coverage audit](teenieping-coverage.md). The [completion preview](teenieping-completion.html) covers the 69 newly added cards. The sections below document the original artwork batches; castle scenery is excluded.
 
-Each portrait requires four individually generated illustrations:
+Each card has four clue illustrations; the completion batch reuses existing artwork where it fits:
 
 | Clue  | Picture                                                   |
 | ----- | --------------------------------------------------------- |
@@ -11,7 +11,7 @@ Each portrait requires four individually generated illustrations:
 | Theme | A simple visual symbol for an emotion, activity, or motif |
 | Magic | The researched magical effect in action                   |
 
-The complete set contains 348 transparent WebP files under `src/assets/teenie/{looks,prop,theme,magic}/{id}.webp`. The selector is enabled only when the entire set is present. The [artwork preview](teenieping-artwork.html) reports the current exported count and offers coloured backgrounds for checking transparency.
+The original 87-card batch contains 348 transparent WebP files under `src/assets/teenie/{looks,prop,theme,magic}/{id}.webp`. Together with three custom cards and this completion batch, the current catalogue has 636 clue slots. The [original artwork preview](teenieping-artwork.html) and [completion preview](teenieping-completion.html) offer coloured backgrounds for checking transparency.
 
 ## Generation and sources
 
@@ -29,7 +29,7 @@ Use the preview on lilac, white, dark blue, and mint to check light outlines, ho
 
 ## Game behaviour
 
-Learn shows all four clues beside each portrait. Solo reveals Theme, Prop, Magic, then Looks, with three answer choices. Alternate forms of the answer's underlying identity are excluded from its distractors: Happying/Giggleping and Henryping/Frogping. The two-player mode supports hiding and showing the main portrait while retaining the clue cards.
+Learn shows all four clues beside each portrait. Solo reveals Theme, Prop, Magic, then Looks, with three answer choices. Alternate forms of the answer's underlying identity are excluded from its distractors: Happying/Giggleping, Henryping/Frogping and Onlyping/Maskping. The two-player mode supports hiding and showing the main portrait while retaining the clue cards.
 
 The game checks verify portrait coverage, 348 separate clue URLs, collection switching, clue order, answer handling, and two-player controls. On 9 September 2026, all 24 tests across the Animal, Insect, Teenieping, collection loading, Spelling, standard action list, and theme asset suites passed. TypeScript, the production build, and ESLint for the changed code also passed.
 

@@ -6,6 +6,7 @@ import {
   type Firestore,
   type Transaction,
   type DocumentSnapshot,
+  type QueryDocumentSnapshot,
   type DocumentReference,
 } from 'firebase-admin/firestore'
 import { HttpsError } from 'firebase-functions/v2/https'
@@ -36,8 +37,11 @@ const precondition = (message: string): never => {
 }
 
 type DocumentData = Record<string, unknown>
-const dataOf = (snapshot: DocumentSnapshot): DocumentData | undefined =>
-  snapshot.data()
+function dataOf(snapshot: QueryDocumentSnapshot): DocumentData
+function dataOf(snapshot: DocumentSnapshot): DocumentData | undefined
+function dataOf(snapshot: DocumentSnapshot) {
+  return snapshot.data()
+}
 
 export type Caller = {
   uid: string
@@ -76,6 +80,76 @@ function wireValue(value: unknown): unknown {
       Object.entries(value).map(([key, item]) => [key, wireValue(item)])
     )
   return value
+}
+
+function completedTaskProgress(
+  task: QueryDocumentSnapshot,
+  collection: string,
+  childId: string,
+  today: string,
+  timeZone: string
+) {
+  const data = dataOf(task)
+  const field = completedFields[String(data.taskType ?? 'standard')]
+  const completeAt = data[field] ?? data.lastAttemptedAt
+  if (
+    typeof completeAt !== 'number' ||
+    sharedDateKey(completeAt, timeZone) !== today
+  )
+    return
+  return {
+    collection,
+    entityId: task.id,
+    childId,
+    dateKey: today,
+    complete: true,
+    generation: 0,
+    revision: 1,
+    patch: Object.fromEntries(
+      Object.entries(data).filter(
+        ([key]) => key.startsWith('manage') || key.startsWith('lastAttempt')
+      )
+    ),
+    imported: true,
+  }
+}
+
+function mergeDeviceProgress(
+  states: Map<string, DocumentData>,
+  doc: QueryDocumentSnapshot,
+  childId: string
+) {
+  const data = dataOf(doc)
+  if (
+    !['chores', 'tests'].includes(String(data.collection)) ||
+    typeof data.taskId !== 'string' ||
+    typeof data.dateKey !== 'string'
+  )
+    return
+  const importedPatch = record(data.patch ?? {})
+  const terminal =
+    data.complete === true ||
+    Object.entries(importedPatch).some(
+      ([field, value]) =>
+        (field.endsWith('CompletedAt') && typeof value === 'number') ||
+        (field.endsWith('Outcome') && value === 'failure')
+    )
+  const key = progressKey(String(data.collection), data.taskId, data.dateKey)
+  const previous = states.get(key)
+  // Never re-award imported completion, and never replace it with an unfinished device.
+  if (!previous?.complete || terminal)
+    states.set(key, {
+      collection: data.collection,
+      entityId: data.taskId,
+      childId,
+      dateKey: data.dateKey,
+      complete: terminal,
+      generation: 0,
+      revision: 1,
+      patch: { ...(previous?.patch ?? {}), ...importedPatch },
+      consumed: Boolean(previous?.consumed || data.consumed),
+      imported: true,
+    })
 }
 
 export class SharingService {
@@ -122,11 +196,11 @@ export class SharingService {
       return {
         parents: parents.docs.map((doc) => ({
           uid: doc.id,
-          email: (dataOf(doc) ?? {}).invitedEmail,
-          status: (dataOf(doc) ?? {}).status,
+          email: dataOf(doc).invitedEmail,
+          status: dataOf(doc).status,
         })),
         invitations: invitations.docs.map((doc) =>
-          safeInvitation(doc.id, dataOf(doc) ?? {}, this.now())
+          safeInvitation(doc.id, dataOf(doc), this.now())
         ),
       }
     })
@@ -150,10 +224,8 @@ export class SharingService {
         true
       )
       const owner = await tx.get(root)
-      if (
-        dataOf(owner)?.sharingMigrationChild &&
-        dataOf(owner)?.sharingMigrationChild !== childId
-      )
+      const migratingChild = dataOf(owner)?.sharingMigrationChild
+      if (migratingChild && migratingChild !== childId)
         precondition('Finish the other child migration first.')
       if (!dryRun && child.sharedDataVersion !== 1) {
         if (storedNumber(child, 'sharingMigrationLeaseUntil') > this.now())
@@ -193,9 +265,7 @@ export class SharingService {
       deviceStates: deviceStates.size,
     }
     if (dryRun) return report
-    const used = new Set(
-      redemptions.docs.map((doc) => (dataOf(doc) ?? {}).rewardId)
-    )
+    const used = new Set(redemptions.docs.map((doc) => dataOf(doc).rewardId))
     const timeZone = String(initial.timeZone ?? 'Europe/London')
     const today = sharedDateKey(this.now(), timeZone)
     const states = new Map<string, DocumentData>()
@@ -204,90 +274,33 @@ export class SharingService {
       ['tests', tests],
     ] as const) {
       for (const task of snapshot.docs) {
-        const data = dataOf(task) ?? {}
-        const field = completedFields[String(data.taskType ?? 'standard')]
-        const completeAt = data[field] ?? data.lastAttemptedAt
-        if (
-          typeof completeAt !== 'number' ||
-          sharedDateKey(completeAt, timeZone) !== today
-        )
-          continue
-        states.set(progressKey(collection, task.id, today), {
+        const saved = completedTaskProgress(
+          task,
           collection,
-          entityId: task.id,
           childId,
-          dateKey: today,
-          complete: true,
-          generation: 0,
-          revision: 1,
-          patch: Object.fromEntries(
-            Object.entries(data).filter(
-              ([key]) =>
-                key.startsWith('manage') || key.startsWith('lastAttempt')
-            )
-          ),
-          imported: true,
-        })
+          today,
+          timeZone
+        )
+        if (saved) states.set(progressKey(collection, task.id, today), saved)
       }
     }
-    for (const doc of deviceStates.docs) {
-      const data = dataOf(doc) ?? {}
-      if (
-        !['chores', 'tests'].includes(String(data.collection)) ||
-        typeof data.taskId !== 'string' ||
-        typeof data.dateKey !== 'string'
-      )
-        continue
-      const importedPatch = record(data.patch ?? {})
-      const terminal =
-        data.complete === true ||
-        Object.entries(importedPatch).some(
-          ([field, value]) =>
-            (field.endsWith('CompletedAt') && typeof value === 'number') ||
-            (field.endsWith('Outcome') && value === 'failure')
-        )
-      const key = progressKey(
-        String(data.collection),
-        data.taskId,
-        data.dateKey
-      )
-      const previous = states.get(key)
-      // Never re-award imported completion, and never replace it with an unfinished device.
-      if (!previous?.complete || terminal)
-        states.set(key, {
-          collection: data.collection,
-          entityId: data.taskId,
-          childId,
-          dateKey: data.dateKey,
-          complete: Boolean(previous?.complete || terminal),
-          generation: 0,
-          revision: 1,
-          patch: { ...(previous?.patch ?? {}), ...(data.patch ?? {}) },
-          consumed: Boolean(previous?.consumed || data.consumed),
-          imported: true,
-        })
-    }
+    for (const doc of deviceStates.docs)
+      mergeDeviceProgress(states, doc, childId)
     const writes: [string, DocumentData][] = rewards.docs
-      .filter(
-        (doc) => (dataOf(doc) ?? {}).isRepeating === true || !used.has(doc.id)
-      )
+      .filter((doc) => dataOf(doc).isRepeating === true || !used.has(doc.id))
       .map((doc) => [
         `${ref.path}/rewards/${doc.id}`,
-        { ...(dataOf(doc) ?? {}), childId, migratedFrom: doc.ref.path },
+        { ...dataOf(doc), childId, migratedFrom: doc.ref.path },
       ])
     for (const [name, snapshot] of [
       ['starEvents', starEvents],
       ['redemptions', redemptions],
     ] as const) {
       for (const event of snapshot.docs)
-        writes.push([
-          `${ref.path}/${name}/legacy-${event.id}`,
-          dataOf(event) ?? {},
-        ])
+        writes.push([`${ref.path}/${name}/legacy-${event.id}`, dataOf(event)])
     }
     for (const [type, template] of Object.entries(TEST_TEMPLATES)) {
-      if (tests.docs.some((doc) => (dataOf(doc) ?? {}).taskType === type))
-        continue
+      if (tests.docs.some((doc) => dataOf(doc).taskType === type)) continue
       const path = `users/${ownerUid}/tests/default-${type}-${childId}`
       if ((await this.db.doc(path).get()).exists)
         precondition(
@@ -385,7 +398,7 @@ export class SharingService {
           fail('This send request was already used.')
         return { invitationId: inviteId }
       }
-      if (parents.docs.some((doc) => (dataOf(doc) ?? {}).status === 'active'))
+      if (parents.docs.some((doc) => dataOf(doc).status === 'active'))
         throw new HttpsError(
           'already-exists',
           'This parent already has access.'

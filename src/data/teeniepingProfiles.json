@@ -1,5 +1,53 @@
 [
   {
+    "id": "allmine",
+    "name": "Allmineping",
+    "identity": "allmine",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Orange curls and floppy ears",
+      "prop": "Picnic basket",
+      "theme": "Wanting everything",
+      "magic": "Take objects through a magic basket"
+    }
+  },
+  {
+    "id": "allure",
+    "name": "Allureping",
+    "identity": "allure",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Pointy white ears and a fluffy pink tail",
+      "prop": "Hourglass",
+      "theme": "Playful tricks",
+      "magic": "Make copies of herself"
+    }
+  },
+  {
+    "id": "alone",
+    "name": "Aloneping",
+    "identity": "alone",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blue leaf-topped hat and long orange ears",
+      "prop": "Fishing rod",
+      "theme": "Being alone",
+      "magic": "Make others feel lonely"
+    }
+  },
+  {
+    "id": "aria",
+    "name": "Ariaping",
+    "identity": "aria",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Purple braided hair and a pink flower",
+      "prop": "Violin",
+      "theme": "Music and rhythm",
+      "magic": "Make voices sound robotic"
+    }
+  },
+  {
     "id": "art",
     "name": "Artping",
     "identity": "art",
@@ -33,6 +81,18 @@
       "prop": "Swan snow globe",
       "theme": "Ballet",
       "magic": "Make others copy ballet steps"
+    }
+  },
+  {
+    "id": "bebe",
+    "name": "Bebeping",
+    "identity": "bebe",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Yellow hood and pink hair tuft",
+      "prop": "Baby rattle",
+      "theme": "Being a baby",
+      "magic": "Turn others into babies"
     }
   },
   {
@@ -72,6 +132,42 @@
     }
   },
   {
+    "id": "bubble",
+    "name": "Bubbleping",
+    "identity": "bubble",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blue bubble braids with pink tips",
+      "prop": "Clam shell with a pearl",
+      "theme": "Undersea wonders",
+      "magic": "Transform into a mermaid"
+    }
+  },
+  {
+    "id": "buddy",
+    "name": "Buddyping",
+    "identity": "buddy",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blue curls and round blue jewels",
+      "prop": "Castanets",
+      "theme": "Friendship",
+      "magic": "Make copies of other people and things"
+    }
+  },
+  {
+    "id": "candy",
+    "name": "Candyping",
+    "identity": "candy",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Pink candy pigtails and a yellow bow",
+      "prop": "Pumpkin candy basket",
+      "theme": "Sweet treats",
+      "magic": "Make others act sweet"
+    }
+  },
+  {
     "id": "chacha",
     "name": "Chachaping",
     "identity": "chacha",
@@ -96,6 +192,18 @@
     }
   },
   {
+    "id": "charming",
+    "name": "Charmingping",
+    "identity": "charming",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blond bob and blue feather",
+      "prop": "Handbag and opera glasses",
+      "theme": "Charm and manners",
+      "magic": "Summon items for a charming look"
+    }
+  },
+  {
     "id": "charm",
     "name": "Charmping",
     "identity": "charm",
@@ -108,15 +216,15 @@
     }
   },
   {
-    "id": "charming",
-    "name": "Charmingping",
-    "identity": "charming",
+    "id": "cheerup",
+    "name": "Cheerupping",
+    "identity": "cheerup",
     "bonusCharacter": false,
     "clues": {
-      "looks": "Blond bob and blue feather",
-      "prop": "Handbag and opera glasses",
-      "theme": "Charm and manners",
-      "magic": "Summon items for a charming look"
+      "looks": "Amber ponytail and a red cheek star",
+      "prop": "Blue pom-poms",
+      "theme": "Encouragement",
+      "magic": "Make others cheer someone on"
     }
   },
   {
@@ -132,6 +240,19 @@
     }
   },
   {
+    "id": "choruspings",
+    "name": "Choruspings",
+    "identity": "choruspings",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Rainbow hair and white sunglasses",
+      "prop": "Roses",
+      "theme": "Backing dancers",
+      "magic": "Summoned by Trotping"
+    },
+    "portraitId": "looks/choruspings"
+  },
+  {
     "id": "claire",
     "name": "Claireping",
     "identity": "claire",
@@ -141,6 +262,42 @@
       "prop": "Magic wand",
       "theme": "Beauty",
       "magic": "Wrap others in magical fabric"
+    }
+  },
+  {
+    "id": "cool",
+    "name": "Coolping",
+    "identity": "cool",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Icy blue hair and diamond collar",
+      "prop": "Blue ice lolly",
+      "theme": "Cold things",
+      "magic": "Freeze objects"
+    }
+  },
+  {
+    "id": "cozy",
+    "name": "Cozyping",
+    "identity": "cozy",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blonde looped pigtails and blue jewels",
+      "prop": "Knitting needles",
+      "theme": "Cosy warmth",
+      "magic": "Turn objects into wool"
+    }
+  },
+  {
+    "id": "cupid",
+    "name": "Cupidping",
+    "identity": "cupid",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Pink baby hat, little crown and wings",
+      "prop": "Bow and heart arrows",
+      "theme": "Sharing true feelings",
+      "magic": "Reveal others' inner thoughts"
     }
   },
   {
@@ -165,6 +322,18 @@
       "prop": "First-aid kit",
       "theme": "Health",
       "magic": "Call the Nursepings to help"
+    }
+  },
+  {
+    "id": "curie",
+    "name": "Curieping",
+    "identity": "curie",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Red question-mark curl and blue side hair",
+      "prop": "Magnifying glass",
+      "theme": "Curiosity",
+      "magic": "Make things bigger"
     }
   },
   {
@@ -240,6 +409,18 @@
     }
   },
   {
+    "id": "donut",
+    "name": "Donutping",
+    "identity": "donut",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Pink hair and winged doughnut clips",
+      "prop": "Doughnuts",
+      "theme": "Finding a way through",
+      "magic": "Open doughnut-shaped escape holes"
+    }
+  },
+  {
     "id": "doremi",
     "name": "Doremiping",
     "identity": "doremi",
@@ -312,6 +493,18 @@
     }
   },
   {
+    "id": "fashion",
+    "name": "Fashionping",
+    "identity": "fashion",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Long red hair and sunglasses",
+      "prop": "Mannequin and measuring tape",
+      "theme": "Designing clothes",
+      "magic": "Change clothes into new designs"
+    }
+  },
+  {
     "id": "flitter",
     "name": "Flitterping",
     "identity": "flitter",
@@ -324,6 +517,18 @@
     }
   },
   {
+    "id": "flora",
+    "name": "Floraping",
+    "identity": "flora",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Green leaf hat and yellow flower",
+      "prop": "Red rose",
+      "theme": "Caring for nature",
+      "magic": "Turn things into flowers"
+    }
+  },
+  {
     "id": "fluffy",
     "name": "Fluffyping",
     "identity": "fluffy",
@@ -333,6 +538,18 @@
       "prop": "Cotton-candy jar and stick",
       "theme": "Innocence",
       "magic": "Make cotton-candy clouds"
+    }
+  },
+  {
+    "id": "freeze",
+    "name": "Freezeping",
+    "identity": "freeze",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Pointy ice-blue hair and checked scarf",
+      "prop": "Ice cream cone",
+      "theme": "Frozen treats",
+      "magic": "Make icy masks"
     }
   },
   {
@@ -432,6 +649,18 @@
     }
   },
   {
+    "id": "handy",
+    "name": "Handyping",
+    "identity": "handy",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Yellow hair and orange overalls",
+      "prop": "Wrench and toolbox",
+      "theme": "Fixing things",
+      "magic": "Repair broken objects"
+    }
+  },
+  {
     "id": "happy",
     "name": "Happying",
     "identity": "happy",
@@ -453,6 +682,18 @@
       "prop": "Handheld mirror",
       "theme": "Love",
       "magic": "Shine a dazzling light"
+    }
+  },
+  {
+    "id": "heavy",
+    "name": "Heavyping",
+    "identity": "heavy",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Three pink hair buns and red armband",
+      "prop": "Dumbbell",
+      "theme": "Heaviness",
+      "magic": "Make objects heavy"
     }
   },
   {
@@ -492,6 +733,18 @@
     }
   },
   {
+    "id": "huffy",
+    "name": "Huffyping",
+    "identity": "huffy",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Red pigtails and heart-shaped cheeks",
+      "prop": "Lollipop",
+      "theme": "Wanting attention",
+      "magic": "Make others sulk"
+    }
+  },
+  {
     "id": "hula",
     "name": "Hulaping",
     "identity": "hula",
@@ -516,6 +769,18 @@
     }
   },
   {
+    "id": "iceflake",
+    "name": "Iceflakeping",
+    "identity": "iceflake",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Pink-yellow hair and a snowflake clip",
+      "prop": "Sleigh",
+      "theme": "Snowy weather",
+      "magic": "Make snow and ice"
+    }
+  },
+  {
     "id": "jelly",
     "name": "Jellyping",
     "identity": "jelly",
@@ -525,6 +790,30 @@
       "prop": "Bouncy ball",
       "theme": "Fun",
       "magic": "Turn objects into jelly"
+    }
+  },
+  {
+    "id": "joah",
+    "name": "Joahping",
+    "identity": "joah",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Long yellow ponytail and emerald tiara",
+      "prop": "Hairbrush",
+      "theme": "Kindness",
+      "magic": "Guide animals with magic"
+    }
+  },
+  {
+    "id": "justice",
+    "name": "Justiceping",
+    "identity": "justice",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blue hair and a police hat",
+      "prop": "Whistle",
+      "theme": "Justice",
+      "magic": "Make others freeze in place"
     }
   },
   {
@@ -612,6 +901,66 @@
     }
   },
   {
+    "id": "lucy",
+    "name": "Lucyping",
+    "identity": "lucy",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blue-to-pink bob and a purple dress",
+      "prop": "Glass jewellery box",
+      "theme": "Invisibility",
+      "magic": "Make things invisible"
+    }
+  },
+  {
+    "id": "luv",
+    "name": "Luvping",
+    "identity": "luv",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Yellow wing-shaped curls and red bow",
+      "prop": "Bow and heart arrows",
+      "theme": "Falling in love",
+      "magic": "Make others fall in love"
+    }
+  },
+  {
+    "id": "maca",
+    "name": "Macaping",
+    "identity": "maca",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "White pigtails and heart-macaron clips",
+      "prop": "Piping bag",
+      "theme": "Colours",
+      "magic": "Change the colour of things"
+    }
+  },
+  {
+    "id": "mallow",
+    "name": "Mallowping",
+    "identity": "mallow",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "White pigtails with pastel-coloured tips",
+      "prop": "Marshmallow plush",
+      "theme": "Softness",
+      "magic": "Make objects soft"
+    }
+  },
+  {
+    "id": "mask",
+    "name": "Maskping",
+    "identity": "only",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Black cloak and a purple mask",
+      "prop": "Golden key",
+      "theme": "A secret disguise",
+      "magic": "Open magical portals"
+    }
+  },
+  {
     "id": "memo",
     "name": "Memoping",
     "identity": "memo",
@@ -621,6 +970,18 @@
       "prop": "Turquoise diary and pen",
       "theme": "Careful organisation",
       "magic": "Make diary notes come true"
+    }
+  },
+  {
+    "id": "meringue",
+    "name": "Meringueping",
+    "identity": "meringue",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "White curls with pastel-coloured tips",
+      "prop": "Whisk",
+      "theme": "Decorating things",
+      "magic": "Add sweet toppings to objects"
     }
   },
   {
@@ -660,6 +1021,31 @@
     }
   },
   {
+    "id": "muff",
+    "name": "Muffping",
+    "identity": "muff",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Pink cream-shaped hair with little stars",
+      "prop": "Dummy / pacifier",
+      "theme": "Being little",
+      "magic": "Grow bigger when crying"
+    },
+    "portraitId": "looks/muff"
+  },
+  {
+    "id": "nana",
+    "name": "Nanaping",
+    "identity": "nana",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Red ponytail and a golden sun badge",
+      "prop": "Sun-shaped mirror",
+      "theme": "Passion",
+      "magic": "Reflect another fairy's magic"
+    }
+  },
+  {
     "id": "narr",
     "name": "Narrping",
     "identity": "narr",
@@ -685,16 +1071,39 @@
     }
   },
   {
-    "id": "okeydokey",
-    "name": "Okeydokeyping",
-    "portraitId": "OkeyDokey",
-    "identity": "okeydokey",
+    "id": "nora",
+    "name": "Noraping",
+    "identity": "nora",
     "bonusCharacter": false,
     "clues": {
-      "looks": "Blue braided pigtails and jeweled earmuffs",
-      "prop": "Snowman doll",
-      "theme": "Peace and friendship",
-      "magic": "Make magical snowballs"
+      "looks": "Yellow hood with blue and green ear pieces",
+      "prop": "Game console",
+      "theme": "Playing games",
+      "magic": "Make others start playing"
+    }
+  },
+  {
+    "id": "nori",
+    "name": "Noriping",
+    "identity": "nori",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Yellow hood with red and orange ear pieces",
+      "prop": "Baby bottle",
+      "theme": "Playful innocence",
+      "magic": "Pull people and objects closer"
+    }
+  },
+  {
+    "id": "nursepings",
+    "name": "Nursepings",
+    "identity": "nursepings",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blue hair buns and coloured nurse hats",
+      "prop": "Nurse hats",
+      "theme": "Helping patients",
+      "magic": "Summoned to help Cureping"
     }
   },
   {
@@ -710,6 +1119,19 @@
     }
   },
   {
+    "id": "okeydokey",
+    "name": "Okeydokeyping",
+    "portraitId": "OkeyDokey",
+    "identity": "okeydokey",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blue braided pigtails and jeweled earmuffs",
+      "prop": "Snowman doll",
+      "theme": "Peace and friendship",
+      "magic": "Make magical snowballs"
+    }
+  },
+  {
     "id": "only",
     "name": "Onlyping",
     "identity": "only",
@@ -722,6 +1144,18 @@
     }
   },
   {
+    "id": "oppo",
+    "name": "Oppoping",
+    "identity": "oppo",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Teal arrow-shaped hair and tail",
+      "prop": "Red and blue magnet",
+      "theme": "Opposites",
+      "magic": "Turn things upside down"
+    }
+  },
+  {
     "id": "oww",
     "name": "Owwping",
     "identity": "oww",
@@ -731,6 +1165,54 @@
       "prop": "Plaster / bandage",
       "theme": "Feeling pain",
       "magic": "Make a small bump hurt more"
+    }
+  },
+  {
+    "id": "pancake",
+    "name": "Pancakeping",
+    "identity": "pancake",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Pancake hat and round red glasses",
+      "prop": "Frying pan",
+      "theme": "Finishing a task",
+      "magic": "Stack things into a tower"
+    }
+  },
+  {
+    "id": "party",
+    "name": "Partyping",
+    "identity": "party",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Purple pigtails and star-shaped glasses",
+      "prop": "Party horn and balloons",
+      "theme": "Celebrations",
+      "magic": "Give others party glasses"
+    }
+  },
+  {
+    "id": "pat",
+    "name": "Patping",
+    "identity": "pat",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Green pigtails and clover jewels",
+      "prop": "Clover blanket",
+      "theme": "Comforting friends",
+      "magic": "Soothe others with a magic blanket"
+    }
+  },
+  {
+    "id": "petit",
+    "name": "Petitping",
+    "identity": "petit",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Yellow hair and a green suit",
+      "prop": "Paper boat",
+      "theme": "Letting worries go",
+      "magic": "Make others forget sad memories"
     }
   },
   {
@@ -758,6 +1240,30 @@
     }
   },
   {
+    "id": "pudding",
+    "name": "Puddingping",
+    "identity": "pudding",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Brown heart-shaped bun and a cherry",
+      "prop": "Pudding jar",
+      "theme": "Finding dance confidence",
+      "magic": "Make others dance"
+    }
+  },
+  {
+    "id": "puff",
+    "name": "Puffping",
+    "identity": "puff",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Pink hair buns and a rainbow cap",
+      "prop": "Gumball dispenser",
+      "theme": "Bubble-gum mischief",
+      "magic": "Blow magical gum bubbles"
+    }
+  },
+  {
     "id": "rainbow",
     "name": "Rainbow Ping",
     "identity": "rainbow",
@@ -767,6 +1273,18 @@
       "prop": "Magic wand",
       "theme": "Kindness",
       "magic": "Fix everything and do many different things"
+    }
+  },
+  {
+    "id": "rella",
+    "name": "Rellaping",
+    "identity": "rella",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blue bun, silver tiara and blue dress",
+      "prop": "Glass slippers",
+      "theme": "Doing the right thing",
+      "magic": "Make time repeat in a loop"
     }
   },
   {
@@ -794,6 +1312,18 @@
     }
   },
   {
+    "id": "sand",
+    "name": "Sandping",
+    "identity": "sand",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Brown hair with sandwich-cookie clips",
+      "prop": "Spatula",
+      "theme": "Being close together",
+      "magic": "Fill gaps with cream"
+    }
+  },
+  {
     "id": "scrub",
     "name": "Scrubping",
     "identity": "scrub",
@@ -803,6 +1333,42 @@
       "prop": "Shower head",
       "theme": "Washing",
       "magic": "Wash others with bubbles and water"
+    }
+  },
+  {
+    "id": "sculpt",
+    "name": "Sculptping",
+    "identity": "sculpt",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Teal hair and a brown jewelled cap",
+      "prop": "Sculpting hammer",
+      "theme": "Creating sculptures",
+      "magic": "Bring sculptures to life"
+    }
+  },
+  {
+    "id": "shasha",
+    "name": "Shashaping",
+    "identity": "shasha",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blue ice-cream curls and a cone hat",
+      "prop": "Ice cream cone hat",
+      "theme": "Looking on the bright side",
+      "magic": "Call little ice cream fairies to help"
+    }
+  },
+  {
+    "id": "shelly",
+    "name": "Shellyping",
+    "identity": "shelly",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Pink ponytail and a rainbow shell clip",
+      "prop": "Conch shell",
+      "theme": "Sea adventures",
+      "magic": "Transform into a mermaid"
     }
   },
   {
@@ -818,6 +1384,18 @@
     }
   },
   {
+    "id": "shush",
+    "name": "Shushping",
+    "identity": "shush",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Purple glasses and a graduation hat",
+      "prop": "Book and pencil",
+      "theme": "Studying",
+      "magic": "Make others recite their times tables"
+    }
+  },
+  {
     "id": "shy",
     "name": "Shyping",
     "identity": "shy",
@@ -827,6 +1405,18 @@
       "prop": "Carrot cushion",
       "theme": "Shyness",
       "magic": "Make others shy"
+    }
+  },
+  {
+    "id": "sigh",
+    "name": "Sighping",
+    "identity": "sigh",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Teal curls and a purple collar",
+      "prop": "Yellow bugle",
+      "theme": "Feeling gloomy",
+      "magic": "Make others feel gloomy and unlucky"
     }
   },
   {
@@ -890,6 +1480,19 @@
     }
   },
   {
+    "id": "soldierpings",
+    "name": "Soldierpings",
+    "identity": "soldierpings",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Black armour and golden claws",
+      "prop": "Dark spears",
+      "theme": "Guarding their leader",
+      "magic": "Changed into guards by Truthping"
+    },
+    "portraitId": "looks/soldierpings"
+  },
+  {
     "id": "sparkle",
     "name": "Sparkleping",
     "identity": "sparkle",
@@ -899,6 +1502,30 @@
       "prop": "Star hairpin",
       "theme": "Wishes",
       "magic": "Throw a magical boomerang star"
+    }
+  },
+  {
+    "id": "spark",
+    "name": "Sparkping",
+    "identity": "spark",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Yellow lightning hat and blue curls",
+      "prop": "Lightning staff",
+      "theme": "Exciting adventures",
+      "magic": "Travel through electricity"
+    }
+  },
+  {
+    "id": "splash",
+    "name": "Splashping",
+    "identity": "splash",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Pink and yellow hair with starfish clips",
+      "prop": "Conch shell",
+      "theme": "Freedom in the sea",
+      "magic": "Ask sea animals to help"
     }
   },
   {
@@ -923,6 +1550,30 @@
       "prop": "Sticker book",
       "theme": "Collecting stickers",
       "magic": "Turn things into stickers"
+    }
+  },
+  {
+    "id": "stick",
+    "name": "Stickping",
+    "identity": "stick",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Green bob with a yellow streak",
+      "prop": "Glue stick",
+      "theme": "Sticking together",
+      "magic": "Make things stick together"
+    }
+  },
+  {
+    "id": "style",
+    "name": "Styleping",
+    "identity": "style",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Yellow pigtails with blue and pink streaks",
+      "prop": "Scissors and comb",
+      "theme": "Hairstyling",
+      "magic": "Give others new hairstyles"
     }
   },
   {
@@ -962,6 +1613,30 @@
     }
   },
   {
+    "id": "teehee",
+    "name": "Teeheeping",
+    "identity": "teehee",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Purple curls and ruby hair bows",
+      "prop": "Confetti popper",
+      "theme": "Laughter",
+      "magic": "Make useful objects appear"
+    }
+  },
+  {
+    "id": "tickle",
+    "name": "Tickleping",
+    "identity": "tickle",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Green pigtails and yellow jewel",
+      "prop": "Feather fan",
+      "theme": "Tickling games",
+      "magic": "Send tiny feathers to tickle others"
+    }
+  },
+  {
     "id": "tidy",
     "name": "Tidyping",
     "identity": "tidy",
@@ -986,6 +1661,18 @@
     }
   },
   {
+    "id": "together",
+    "name": "Togetherping",
+    "identity": "together",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Pink, yellow and blue pigtails",
+      "prop": "Rainbow paint roller",
+      "theme": "Teamwork",
+      "magic": "Make others work together"
+    }
+  },
+  {
     "id": "toy",
     "name": "Toyping",
     "identity": "toy",
@@ -995,6 +1682,18 @@
       "prop": "Yo-yo",
       "theme": "Playing",
       "magic": "Turn people and objects into toys"
+    }
+  },
+  {
+    "id": "trot",
+    "name": "Trotping",
+    "identity": "trot",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blue hair, dark glasses and a red jacket",
+      "prop": "Golden microphone",
+      "theme": "Singing with joy",
+      "magic": "Call two backing dancers to appear"
     }
   },
   {
@@ -1022,6 +1721,19 @@
     }
   },
   {
+    "id": "truth",
+    "name": "Truthping",
+    "identity": "truth",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blue loop-shaped ears and a white heart",
+      "prop": "Heart-shaped forehead mark",
+      "theme": "Learning to trust again",
+      "magic": "Create lightning"
+    },
+    "portraitId": "looks/truth"
+  },
+  {
     "id": "tutu",
     "name": "Tutuping",
     "identity": "tutu",
@@ -1034,6 +1746,18 @@
     }
   },
   {
+    "id": "tweet",
+    "name": "Tweetping",
+    "identity": "tweet",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Yellow glasses and blue curled hair",
+      "prop": "Red megaphone",
+      "theme": "Chattering",
+      "magic": "Make others reveal secrets"
+    }
+  },
+  {
     "id": "twinkle",
     "name": "Twinkleping",
     "identity": "twinkle",
@@ -1043,6 +1767,54 @@
       "prop": "Hand puppet",
       "theme": "Brightness",
       "magic": "Make crescent-moon barriers"
+    }
+  },
+  {
+    "id": "twirl",
+    "name": "Twirlping",
+    "identity": "twirl",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Teal ponytail and white ice skates",
+      "prop": "Spinning top",
+      "theme": "Trying your best",
+      "magic": "Create an ice rink"
+    }
+  },
+  {
+    "id": "waffle",
+    "name": "Waffleping",
+    "identity": "waffle",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Red and white hair with a waffle clip",
+      "prop": "Waffle cymbals",
+      "theme": "Pressing flat",
+      "magic": "Make objects flat"
+    }
+  },
+  {
+    "id": "wannabe",
+    "name": "Wannabeping",
+    "identity": "wannabe",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Huge pink bow and purple pigtails",
+      "prop": "Masquerade mask",
+      "theme": "Disguises",
+      "magic": "Transform into someone else"
+    }
+  },
+  {
+    "id": "wavy",
+    "name": "Wavyping",
+    "identity": "wavy",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Long red hair and a green head chain",
+      "prop": "Clam wand",
+      "theme": "Ocean waves",
+      "magic": "Create waves"
     }
   },
   {
@@ -1070,6 +1842,54 @@
     }
   },
   {
+    "id": "wiz",
+    "name": "Wizping",
+    "identity": "wiz",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Blue curls, glasses and a witch hat",
+      "prop": "Cane and potion flask",
+      "theme": "Discovering spells",
+      "magic": "Make two people swap bodies"
+    }
+  },
+  {
+    "id": "wonder",
+    "name": "Wonderping",
+    "identity": "wonder",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Red ponytail and a yellow eye mask",
+      "prop": "Boomerang",
+      "theme": "Being a hero",
+      "magic": "Use magical super strength"
+    }
+  },
+  {
+    "id": "yogurt",
+    "name": "Yogurtping",
+    "identity": "yogurt",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "White curls and a yellow berry bonnet",
+      "prop": "Spoon",
+      "theme": "Yogurt and nutrition",
+      "magic": "Send counting sheep to help others sleep"
+    }
+  },
+  {
+    "id": "yummy",
+    "name": "Yummyping",
+    "identity": "yummy",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Red and green pigtails and a chef hat",
+      "prop": "Ladle",
+      "theme": "Tasty cooking",
+      "magic": "Make kitchen tools move"
+    }
+  },
+  {
     "id": "yumyum",
     "name": "Yumyumping",
     "identity": "yumyum",
@@ -1079,6 +1899,18 @@
       "prop": "Fork",
       "theme": "Hunger",
       "magic": "Make others keep eating"
+    }
+  },
+  {
+    "id": "zip",
+    "name": "Zipping",
+    "identity": "zip",
+    "bonusCharacter": false,
+    "clues": {
+      "looks": "Yellow helmet and red scarf",
+      "prop": "Scooter",
+      "theme": "Speed",
+      "magic": "Zoom along super fast"
     }
   }
 ]

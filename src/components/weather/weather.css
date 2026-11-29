@@ -20,12 +20,27 @@
 }
 .weather-character-space {
   position: absolute;
-  inset: 22% 14% 7%;
+  inset: 23% 14% 7%;
+}
+.weather-character-space::before {
+  content: '';
+  position: absolute;
+  inset: auto 34% 0;
+  height: 5%;
+  background: radial-gradient(ellipse, #69416645, transparent 72%);
 }
 .weather-character {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  object-position: bottom;
   width: 100%;
   height: 100%;
   overflow: hidden;
+}
+.weather-foreground {
+  top: auto;
+  height: auto;
 }
 .weather-fog {
   background: linear-gradient(transparent 15%, #e6ecf0bb 75%, #e6ecf0e6);
@@ -93,6 +108,10 @@
   border: 3px solid;
   border-radius: 26px;
 }
+.weather-scene[data-condition='heavy-snow'] .weather-foreground {
+  transform: scale(1.16);
+  transform-origin: center bottom;
+}
 .weather-panel-retry {
   display: block;
   margin: 0 auto 16px;
@@ -104,114 +123,178 @@
   cursor: pointer;
 }
 
+.weather-scene-windsock {
+  position: absolute;
+  left: 4%;
+  bottom: 8%;
+  width: 23%;
+  height: 31%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
 .weather-controls {
   display: grid;
-  grid-template-columns: minmax(112px, 1.15fr) repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
   max-width: 100%;
   margin: 0 auto;
-  padding: 12px 8px 14px;
+  padding: 14px 14px 20px;
   box-sizing: border-box;
 }
-.weather-step-control {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  align-items: start;
-  min-width: 0;
-}
-.weather-step-buttons {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: start;
-  margin-top: 8px;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-}
-.weather-step-buttons > button {
-  flex-shrink: 0;
-}
-.weather-cycle-control {
-  min-width: 0;
-}
-.weather-cycle-button {
-  display: block;
+.weather-tile {
+  position: relative;
+  box-sizing: border-box;
   width: 100%;
-  padding: 0;
+  height: 108px;
+  background: white;
+  background: linear-gradient(
+    150deg,
+    white 55%,
+    color-mix(in srgb, currentColor 6%, white)
+  );
+  color: inherit;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.weather-temperature-tile {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  container-type: inline-size;
+}
+.weather-temp-zone {
+  position: relative;
   border: 0;
-  border-radius: 12px;
   background: transparent;
   color: inherit;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
 }
-.weather-cycle-button:active {
-  transform: scale(0.97);
+.weather-temp-zone.warmer {
+  border-radius: 18px 18px 0 0;
 }
-.weather-step-value {
-  grid-column: 2;
-  grid-row: 1;
-  margin-left: -12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 4px;
-  min-width: 0;
-  pointer-events: none;
+.weather-temp-zone.cooler {
+  border-radius: 0 0 18px 18px;
+}
+.weather-temp-zone::after {
+  content: '';
+  position: absolute;
+  right: 14%;
+  top: 40%;
+  width: 10px;
+  height: 10px;
+  border-top: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+  transform: rotate(-45deg);
+}
+.weather-temp-zone.cooler::after {
+  transform: rotate(135deg);
+}
+.weather-temp-zone:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.weather-temp-zone:enabled:active {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
+@media (hover: hover) {
+  .weather-temp-zone:enabled:hover {
+    background: color-mix(in srgb, currentColor 7%, transparent);
+  }
 }
 .weather-thermometer {
-  width: 100%;
-  max-width: 112px;
-  height: auto;
+  position: absolute;
+  top: 5%;
+  left: -3%;
+  width: 69%;
+  height: 90%;
+  pointer-events: none;
+}
+.weather-temperature-value {
+  position: absolute;
+  top: 50%;
+  right: 2%;
+  transform: translateY(-50%);
+  padding: 0 2px;
+  border-radius: 6px;
+  background: white;
+  font-size: clamp(14px, 19cqi, 20px);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.weather-cycle-button {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.weather-cycle-button:active {
+  transform: translate(2px, 3px);
+  box-shadow: none;
 }
 .weather-option-image {
   position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  width: 100%;
-  max-width: 100%;
-  aspect-ratio: 1;
-  flex-shrink: 0;
-}
-.weather-option-environment,
-.weather-option-effects {
-  position: absolute;
-  inset: 0;
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100%;
+  pointer-events: none;
 }
-.weather-option-environment {
-  object-fit: cover;
+.weather-option-effects,
+.weather-sky-symbol {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.weather-sky-symbol {
+  width: 94%;
+  height: 94%;
 }
 .weather-option-unknown {
   position: absolute;
-  right: 4px;
+  right: 0;
   top: 0;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 800;
-  color: #35435f;
 }
-.weather-step-value output:not(.sr-only) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 42px;
-  font-size: 0.875rem;
-  line-height: 1.2;
-  text-align: center;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+.weather-tap-hint {
+  position: absolute;
+  right: 4%;
+  bottom: 3%;
+  font-size: 23px;
+  line-height: 1;
+  pointer-events: none;
+  transform: rotate(-22deg);
 }
-.weather-step-value output.weather-temperature-value {
-  width: max-content;
-  font-size: 1.75rem;
-  font-weight: 800;
-  white-space: nowrap;
+@media (prefers-reduced-motion: no-preference) {
+  .weather-tap-hint {
+    animation: weather-tap 1.4s ease-in-out 2;
+  }
+  @keyframes weather-tap {
+    50% {
+      transform: translate(-3px, -5px) rotate(-22deg) scale(0.93);
+    }
+  }
 }
-.weather-step-buttons > button:focus-visible,
+.weather-temp-zone:focus-visible {
+  outline: none;
+}
+.weather-temp-zone:focus-visible::before {
+  content: '';
+  position: absolute;
+  right: calc(14% - 7px);
+  top: calc(40% - 7px);
+  width: 24px;
+  height: 24px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
 .weather-cycle-button:focus-visible {
   outline: 3px solid currentColor;
-  outline-offset: 3px;
+  outline-offset: 1px;
 }

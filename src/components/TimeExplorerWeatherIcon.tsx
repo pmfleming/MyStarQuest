@@ -1,7 +1,7 @@
 import type { ThemeId } from '../ui/themeOptions'
 import type { WeatherScene } from '../lib/weather/weatherConditions'
-import teenie from '../assets/themes/teenie/weather-character-live.png'
-import princess from '../assets/themes/princess/weather/characters/mild.webp'
+import teenie from '../assets/themes/teenie/weather/layers/base.webp'
+import princess from '../assets/themes/princess/weather/layers/base.webp'
 
 const icons: Record<WeatherScene, string> = {
   sunny: '☀️',

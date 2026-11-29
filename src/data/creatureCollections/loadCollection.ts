@@ -18,14 +18,15 @@ export const loadCollection = (
   const inFlight = pending[id]
   if (inFlight) return inFlight
 
-  const request =
-    id === 'punirunes'
-      ? import('./punirunes')
-      : id === 'dinosaurs'
-        ? import('./dinosaurs')
-        : id === 'insects'
-          ? import('./insects')
-          : import('./teeniepings')
+  const loaders = {
+    animals: () => Promise.resolve({ default: animals }),
+    countries: () => import('./countries'),
+    dinosaurs: () => import('./dinosaurs'),
+    insects: () => import('./insects'),
+    punirunes: () => import('./punirunes'),
+    teeniepings: () => import('./teeniepings'),
+  }
+  const request = loaders[id]()
   const result = request
     .then(({ default: data }) => {
       loaded[id] = data

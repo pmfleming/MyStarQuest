@@ -21,6 +21,78 @@ const event = (id: string, dateKey: string, taskCollection = 'chores') => ({
   },
 })
 describe('calendar history', () => {
+  it.each([
+    ['2026-11-17T06:02:00Z', '07:02', 'breakfast'],
+    ['2026-11-17T08:59:59Z', '09:59', 'breakfast'],
+    ['2026-11-17T09:00:00Z', '10:00', 'lunch'],
+    ['2026-11-17T14:59:59Z', '15:59', 'lunch'],
+    ['2026-11-17T15:00:00Z', '16:00', 'dinner'],
+    ['2026-07-17T08:00:00Z', '10:00', 'lunch'],
+    ['2026-11-17T23:00:00Z', '00:00', 'breakfast'],
+  ])(
+    'uses the original meal time and child timezone at %s',
+    (time, clock, meal) => {
+      const history = buildCalendarHistory(
+        [
+          {
+            id: 'meal',
+            data: {
+              taskType: 'eating',
+              taskTitle: 'Dinner',
+              occurredAt: Date.parse(time),
+              createdAt: new Date('2026-11-18T18:00:00Z'),
+              pending: true,
+            },
+          },
+        ],
+        [],
+        [],
+        [],
+        [],
+        'Europe/Amsterdam'
+      )
+      expect(history[0]).toMatchObject({ time: clock, mealPeriod: meal })
+    }
+  )
+
+  it('uses legacy creation times and leaves undated meals and other activities without a meal period', () => {
+    const history = buildCalendarHistory(
+      [
+        {
+          id: 'legacy-meal',
+          data: {
+            taskId: 'meal',
+            createdAt: { toDate: () => new Date('2026-11-17T11:00:00Z') },
+          },
+        },
+        {
+          id: 'unknown-time',
+          data: { taskId: 'meal', dateKey: '2026-11-17' },
+        },
+        {
+          id: 'other',
+          data: {
+            taskType: 'standard',
+            occurredAt: Date.parse('2026-11-17T06:02:00Z'),
+          },
+        },
+      ],
+      [],
+      [{ id: 'meal', data: { taskType: 'eating' } }],
+      [],
+      [],
+      'Europe/Amsterdam'
+    )
+    expect(
+      history.find(({ id }) => id === 'task-legacy-meal')?.mealPeriod
+    ).toBe('lunch')
+    for (const id of ['task-unknown-time', 'task-other']) {
+      expect(
+        history.find((entry) => entry.id === id)?.mealPeriod
+      ).toBeUndefined()
+    }
+  })
+
   it.each([null, 'invalid', {}, new Date(NaN)])(
     'rejects malformed timestamp conversion results: %s',
     (result) => {

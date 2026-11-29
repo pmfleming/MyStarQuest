@@ -11,9 +11,9 @@ import AnimatedTabLayout from './routes/AnimatedTabLayout'
 import { defaultTabPath } from './lib/tabNavigation'
 import AppErrorBoundary from './components/AppErrorBoundary'
 import LoginPage from './pages/LoginPage'
-import { routeModules } from './routes/routeModules'
+import { TabPreloadContext } from './contexts/ActivityTabContext'
+import { preloadRoute, routeModules } from './routes/routeModules'
 import RoutePreloader from './routes/RoutePreloader'
-import AppUpdateNotice from './components/AppUpdateNotice'
 
 const InvitationPage = lazy(() => import('./sharing/InvitationPage'))
 const DashboardPage = lazy(routeModules.chores)
@@ -26,7 +26,6 @@ const ProtectedDataRoute = lazy(routeModules.protectedData)
 const App = () => {
   return (
     <AppErrorBoundary>
-      <AppUpdateNotice />
       <AuthProvider>
         <SchoolCalendarSync />
         <ThemeProvider>
@@ -51,7 +50,13 @@ const App = () => {
                       element={<InvitationPage />}
                     />
                     <Route path="/login" element={<LoginPage />} />
-                    <Route element={<ProtectedRoute />}>
+                    <Route
+                      element={
+                        <TabPreloadContext value={preloadRoute}>
+                          <ProtectedRoute />
+                        </TabPreloadContext>
+                      }
+                    >
                       <Route element={<ProtectedDataRoute />}>
                         <Route
                           path="/"

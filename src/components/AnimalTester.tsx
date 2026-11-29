@@ -66,7 +66,7 @@ const ANIMAL_DIFFICULTIES: CrownDifficultyOption<AnimalDifficulty>[] = [
 const FactCard = ({
   fact,
   onClick,
-  isPressed = false,
+  isPressed,
   expanded,
   onToggleZoom,
 }: {
@@ -86,6 +86,8 @@ const FactCard = ({
       type="button"
       {...gestures}
       className="animal-fact-card"
+      data-country-clue={fact.countryClue || undefined}
+      data-size-comparison={fact.comparisons ? true : undefined}
       aria-pressed={onClick ? isPressed : undefined}
       aria-label={`${fact.label}: ${fact.text}`}
     >
@@ -123,8 +125,10 @@ const FactGrid = ({
   onAbilityClick,
   isGenericAbilityShown = false,
   creatureKey,
+  onCycleComparison,
 }: {
   facts: VisualFact[]
+  onCycleComparison: (count: number) => void
   onAbilityClick?: () => void
   isGenericAbilityShown?: boolean
   creatureKey?: string
@@ -152,8 +156,14 @@ const FactGrid = ({
                 previous === fact.label ? null : fact.label
               )
             }
-            onClick={fact.isAbility ? onAbilityClick : undefined}
-            isPressed={Boolean(fact.isAbility && isGenericAbilityShown)}
+            onClick={
+              fact.comparisons
+                ? () => onCycleComparison(fact.comparisons!.length)
+                : fact.isAbility
+                  ? onAbilityClick
+                  : undefined
+            }
+            isPressed={fact.isAbility ? isGenericAbilityShown : undefined}
           />
         </div>
       ))}
@@ -164,20 +174,38 @@ const FactGrid = ({
 const AnimalPortrait = ({
   animal,
   photo,
+  showLocation = false,
 }: {
   animal: CatalogAnimal
+  showLocation?: boolean
   photo?: { src: string; alt: string; onError: () => void }
-}) => (
-  <div className="animal-portrait">
-    <img
-      src={photo?.src ?? animal.image}
-      decoding="async"
-      alt={photo?.alt ?? creatureDisplayName(animal)}
-      onError={photo?.onError}
-    />
-    <strong>{creatureDisplayName(animal)}</strong>
-  </div>
-)
+}) => {
+  const map = showLocation && animal.kind === 'country' ? animal : undefined
+  return (
+    <div
+      className="animal-portrait"
+      data-continent-map={map ? true : undefined}
+    >
+      <img
+        src={map?.locationImage ?? photo?.src ?? animal.image}
+        style={
+          map ? { backgroundImage: `url("${map.continentImage}")` } : undefined
+        }
+        decoding="async"
+        alt={
+          map
+            ? `${map.name} highlighted on the map of ${map.mapContinent}`
+            : (photo?.alt ?? creatureDisplayName(animal))
+        }
+        onError={photo?.onError}
+      />
+      <strong>
+        {creatureDisplayName(animal)}
+        {map && <small> · {map.mapContinent}</small>}
+      </strong>
+    </div>
+  )
+}
 
 type AnimalPlayContentProps = ReturnType<
   typeof useAnimalSession
@@ -201,7 +229,16 @@ const AnimalPlayContent = (props: AnimalPlayContentProps) => {
     onSelectLetter,
     onToggleLearnAbility,
   } = props
-  const teachingFacts = getTeachingFacts(animal, theme.id, mode !== 'learn')
+  const [comparisonIndex, setComparisonIndex] = useState(0)
+  const cycleComparison = (count: number) =>
+    setComparisonIndex((index) => (index + 1) % count)
+  const teachingFacts = getTeachingFacts(
+    animal,
+    theme.id,
+    mode !== 'learn' || isGenericLearnAbilityShown
+  ).map((fact) =>
+    fact.comparisons ? { ...fact, ...fact.comparisons[comparisonIndex] } : fact
+  )
   // Keep the appearance detail until last, so it does not reveal the answer first.
   const playFacts =
     animal.kind === 'teenieping'
@@ -218,12 +255,15 @@ const AnimalPlayContent = (props: AnimalPlayContentProps) => {
     return (
       <>
         <TrainingPhotoPortrait key={`portrait-${animal.kind}`} animal={animal}>
-          {(photo) => <AnimalPortrait animal={animal} photo={photo} />}
+          {(photo) => (
+            <AnimalPortrait animal={animal} photo={photo} showLocation />
+          )}
         </TrainingPhotoPortrait>
         <FactGrid
           key={`${animal.kind}-${mode}`}
           creatureKey={animal.name}
-          facts={getTeachingFacts(animal, theme.id, isGenericLearnAbilityShown)}
+          facts={teachingFacts}
+          onCycleComparison={cycleComparison}
           onAbilityClick={onToggleLearnAbility}
           isGenericAbilityShown={isGenericLearnAbilityShown}
         />
@@ -248,6 +288,7 @@ const AnimalPlayContent = (props: AnimalPlayContentProps) => {
       key={`${animal.kind}-${animal.name}-${animalIndex}-${mode}`}
       {...props}
       facts={playFacts}
+      onCycleComparison={cycleComparison}
     />
   )
 }
@@ -296,29 +337,31 @@ function SoloAnswerChoices({
               disabled={Boolean(leavingChoice) || answeredCorrectly}
               aria-label={creatureDisplayName(choice)}
               style={{
-                minHeight: 126,
+                minHeight: choice.kind === 'country' ? 64 : 126,
                 padding: 5,
                 borderRadius: 20,
                 border: `4px solid ${borderColor}`,
                 background: theme.colors.surface,
                 color: theme.colors.text,
                 fontFamily: theme.fonts.heading,
-                fontSize: '0.76rem',
+                fontSize: choice.kind === 'country' ? '1rem' : '0.76rem',
                 fontWeight: 800,
                 overflowWrap: 'anywhere',
                 animation,
               }}
             >
-              <img
-                src={
-                  choice.kind === 'prehistoric' && difficulty === 'hard'
-                    ? choice.realisticImage
-                    : choice.image
-                }
-                decoding="async"
-                alt=""
-                style={{ width: '100%', height: 84, objectFit: 'contain' }}
-              />
+              {choice.kind !== 'country' && (
+                <img
+                  src={
+                    choice.kind === 'prehistoric' && difficulty === 'hard'
+                      ? choice.realisticImage
+                      : choice.image
+                  }
+                  decoding="async"
+                  alt=""
+                  style={{ width: '100%', height: 84, objectFit: 'contain' }}
+                />
+              )}
               {creatureDisplayName(choice)}
               {isCorrect ? ' \u2713' : isWrong ? ' \u2715' : ''}
             </button>
@@ -329,7 +372,10 @@ function SoloAnswerChoices({
 }
 
 function AnimalGuessingRound(
-  props: AnimalPlayContentProps & { facts: VisualFact[] }
+  props: AnimalPlayContentProps & {
+    facts: VisualFact[]
+    onCycleComparison: (count: number) => void
+  }
 ) {
   const {
     facts,
@@ -366,7 +412,13 @@ function AnimalGuessingRound(
           </PicturePortrait>
         </div>
       ) : (
-        fact && <FactGrid key={step} facts={[fact]} />
+        fact && (
+          <FactGrid
+            key={step}
+            facts={[fact]}
+            onCycleComparison={props.onCycleComparison}
+          />
+        )
       )}
       {mode === 'solo' && <SoloAnswerChoices {...props} />}
       <div className="activity-inline-action-row animal-guessing-navigation">

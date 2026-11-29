@@ -16,7 +16,7 @@ import {
   type ActivityResult,
 } from '../lib/activityOutcome'
 import { preloadImage } from '../lib/imageLoading'
-import { useProblemHistory } from '../lib/useProblemHistory'
+import { pickUnseenProblem, useProblemHistory } from '../lib/useProblemHistory'
 import { getThemeAsset } from '../ui/themeAssets'
 import {
   ActivityOutcomeShell,
@@ -25,7 +25,9 @@ import {
   type ActivityChoreProps,
 } from './ui/ActivityControls'
 import LetterCaseControl, { type LetterCase } from './ui/LetterCaseControl'
-import SegmentedChoiceControl from './ui/SegmentedChoiceControl'
+import SegmentedChoiceControl, {
+  type SegmentedChoiceOption,
+} from './ui/SegmentedChoiceControl'
 import { getChoiceFeedbackAnimationStyles } from './ui/activityAnimationStyles'
 
 const NEXT_LETTER_DELAY_MS = 450
@@ -46,14 +48,10 @@ type LetterChoice = {
   state: 'idle' | 'correct' | 'leaving'
 }
 
-const SPELLING_SET_OPTIONS: {
-  id: SpellingWordSetId
-  label: string
-  icon: string
-}[] = [
-  { id: 'teenie', label: 'Teenie', icon: teenieSetIcon },
-  { id: 'animals', label: 'Animals', icon: animalsSetIcon },
-  { id: 'pokemon', label: 'Pokémon', icon: pokemonSetIcon },
+const SPELLING_SET_OPTIONS: SegmentedChoiceOption<SpellingWordSetId>[] = [
+  { value: 'teenie', label: 'Teenie', icon: teenieSetIcon },
+  { value: 'animals', label: 'Animals', icon: animalsSetIcon },
+  { value: 'pokemon', label: 'Pokémon', icon: pokemonSetIcon },
 ]
 
 const getRequiredItem = <T,>(
@@ -352,21 +350,14 @@ const SpellingTester = ({
   )
 
   const chooseAnimal = useCallback(
-    (excludedName?: string) => {
-      let animal = pickRandomItem(spellingWords, 'spelling word')
-      let attempts = 0
-
-      while (
-        (animal.name === excludedName ||
-          isSeen(`${spellingSet}-${animal.name}`)) &&
-        attempts < 20
-      ) {
-        animal = pickRandomItem(spellingWords, 'spelling word')
-        attempts++
-      }
-
-      return animal
-    },
+    (excludedName?: string) =>
+      pickUnseenProblem(
+        () => pickRandomItem(spellingWords, 'spelling word'),
+        (animal) =>
+          animal.name === excludedName ||
+          isSeen(`${spellingSet}-${animal.name}`),
+        20
+      ),
     [isSeen, spellingSet, spellingWords]
   )
 
@@ -489,11 +480,7 @@ const SpellingTester = ({
             <SegmentedChoiceControl
               theme={theme}
               value={spellingSet}
-              options={SPELLING_SET_OPTIONS.map((option) => ({
-                value: option.id,
-                label: option.label,
-                icon: option.icon,
-              }))}
+              options={SPELLING_SET_OPTIONS}
               onChange={handleSpellingSetChange}
               ariaLabel="Spelling pictures"
             />

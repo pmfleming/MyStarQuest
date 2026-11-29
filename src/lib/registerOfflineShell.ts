@@ -1,6 +1,5 @@
 import { Capacitor } from '@capacitor/core'
 import { afterFirstPaint } from './afterFirstPaint'
-import { setWaitingWorker } from './appUpdate'
 
 // Native assets already ship in the APK. Do not let a web cache mask an APK update.
 export function registerOfflineShell() {
@@ -10,56 +9,68 @@ export function registerOfflineShell() {
     !('serviceWorker' in navigator)
   )
     return
-  let pending = false
   let registration: ServiceWorkerRegistration | undefined
+  let controller = navigator.serviceWorker.controller
+  let activatingWorker: ServiceWorker | null = null
+  let reloadPending = false
+  let reloading = false
+  const reloadIfReady = () => {
+    if (!reloadPending || navigator.onLine === false || reloading) return
+    reloading = true
+    window.location.reload()
+  }
+  const activateUpdate = () => {
+    const worker = registration?.waiting
+    if (!worker || worker === activatingWorker || navigator.onLine === false)
+      return
+    activatingWorker = worker
+    worker.postMessage({ type: 'ACTIVATE_UPDATE' })
+  }
   const cacheVisited = () =>
     navigator.serviceWorker.controller?.postMessage({
       type: 'CACHE_VISITED',
       urls: performance.getEntriesByType('resource').map((entry) => entry.name),
     })
-  navigator.serviceWorker.addEventListener('controllerchange', cacheVisited)
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    const nextController = navigator.serviceWorker.controller
+    // First installation needs no reload. Later changes also update other tabs.
+    if (controller && nextController && controller !== nextController)
+      reloadPending = true
+    controller = nextController
+    reloadIfReady()
+    cacheVisited()
+  })
   const register = async () => {
-    if (pending || navigator.onLine === false) return
-    pending = true
+    if (navigator.onLine === false) return
     try {
       if (!registration) {
         registration = await navigator.serviceWorker.register('/sw.js', {
           updateViaCache: 'none',
         })
-        const refreshUpdate = () =>
-          setWaitingWorker(registration?.waiting ?? null)
-        refreshUpdate()
         const watchInstall = () => {
           registration?.installing?.addEventListener(
             'statechange',
-            refreshUpdate
+            activateUpdate
           )
         }
         watchInstall()
         registration.addEventListener('updatefound', watchInstall)
-        navigator.serviceWorker.addEventListener(
-          'controllerchange',
-          refreshUpdate
-        )
         cacheVisited()
       }
+      // Only waiting workers have finished downloading the complete app shell.
+      activateUpdate()
       if (registration.active) await registration.update()
+      activateUpdate()
     } catch {
       // Unsupported storage or a dropped installation leaves normal online use intact.
-    } finally {
-      pending = false
     }
   }
   window.addEventListener('online', () => {
-    void register()
+    // Finish a downloaded startup update without checking for another release.
+    reloadIfReady()
+    activateUpdate()
   })
-  let lastCheck = Date.now()
-  document.addEventListener('visibilitychange', () => {
-    // Returning to a long-lived tab should discover releases without polling.
-    if (document.hidden || Date.now() - lastCheck < 60_000) return
-    lastCheck = Date.now()
-    void register()
-  })
+  // Startup and browser refresh each run this once; no background checks.
   afterFirstPaint(() => {
     void register()
   })

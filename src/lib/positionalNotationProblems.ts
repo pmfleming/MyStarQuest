@@ -17,6 +17,15 @@ export const PLACE_VALUE_FACTORS = {
 export type PlaceValueKind = keyof typeof PLACE_VALUE_FACTORS
 export type PlaceValues = Record<PlaceValueKind, number>
 
+export const EMPTY_PLACE_VALUES: PlaceValues = {
+  hundredThousands: 0,
+  tenThousands: 0,
+  thousands: 0,
+  hundreds: 0,
+  tens: 0,
+  ones: 0,
+}
+
 export const POSITIONAL_NOTATION_PLACES: Record<
   PositionalNotationDifficulty,
   PlaceValueKind[]

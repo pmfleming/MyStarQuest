@@ -221,10 +221,7 @@ export default function FractionsTester(props: FractionsTesterProps) {
     problemIndex,
     retryCount,
     resultHistory,
-    isSetup,
     isFinished,
-    isSuccessState,
-    persistence,
     isCorrect,
     isWrong,
     submitAnswer,
@@ -274,10 +271,7 @@ export default function FractionsTester(props: FractionsTesterProps) {
     <div className="fractions-activity" style={style}>
       <MathActivityShell
         {...props}
-        persistence={persistence}
-        isFinished={isFinished}
-        isSuccessState={isSuccessState}
-        isSetup={isSetup}
+        challenge={challenge}
         animationStyles={
           getActivityFeedbackAnimationStyles('fractions') +
           getChoiceFeedbackAnimationStyles('fractions')

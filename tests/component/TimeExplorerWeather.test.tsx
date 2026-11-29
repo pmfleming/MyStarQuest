@@ -66,6 +66,7 @@ vi.mock('../../src/hooks/useCurrentWeather', () => ({
 }))
 
 import TimeExplorerPage from '../../src/pages/TimeExplorerPage'
+import { WEATHER_LABELS } from '../../src/lib/weather/weatherConditions'
 
 beforeEach(() => {
   localStorage.clear()
@@ -107,9 +108,127 @@ const openWeather = async () => {
 }
 
 describe('Time Explorer weather panel', () => {
+  it.each(['princess', 'teenie'])(
+    'fits the four rain jackets to the %s character as the weather changes',
+    async (theme) => {
+      state.themeId = theme
+      state.weather!.data = {
+        ...state.weather!.data!,
+        temperature: 5,
+        windSpeed: 0,
+      }
+      render(<TimeExplorerPage />)
+      await openWeather()
+      const jacket = () =>
+        document.querySelector('[data-weather-garment^="rain-jacket"]')
+      const expectJacket = (file: string) =>
+        expect(jacket()).toHaveAttribute(
+          'src',
+          expect.stringContaining(
+            '/' + theme + '/weather/layers/' + file + '.webp'
+          )
+        )
+      expectJacket('rain-jacket-very-cold')
+      clickOption('Increase temperature')
+      expectJacket('rain-jacket-cold')
+      clickOption('Increase temperature', 9)
+      expectJacket('rain-jacket')
+      clickOption('Increase temperature', 10)
+      expectJacket('rain-jacket-hot')
+      clickOption('Cycle wind', 2)
+      expectJacket('rain-jacket')
+    }
+  )
+
+  it.each(['princess', 'teenie'])(
+    'shows the %s sky illustrations for sun, mist and clear nights',
+    async (theme) => {
+      state.themeId = theme
+      state.weather!.data = {
+        ...state.weather!.data!,
+        temperature: 11,
+        weatherCode: 0,
+        rain: 0,
+        windSpeed: 0,
+      }
+      render(<TimeExplorerPage />)
+      await openWeather()
+      const sky = screen.getByRole('button', { name: 'Cycle precipitation' })
+      const expectSymbol = (symbol: string) =>
+        expect(sky.querySelector('.weather-sky-symbol')).toHaveAttribute(
+          'src',
+          expect.stringContaining(
+            '/' + theme + '/weather/options/' + symbol + '.webp'
+          )
+        )
+      expectSymbol('sun')
+      clickOption('Decrease temperature')
+      expectSymbol('moon')
+      fireEvent.click(sky)
+      expectSymbol('mist')
+    }
+  )
+
+  it('reaches every scene using only the temperature, wind and sky buttons', async () => {
+    state.weather!.data = {
+      ...state.weather!.data!,
+      temperature: 17,
+      windSpeed: 0,
+      rain: 0,
+      weatherCode: 0,
+    }
+    render(<TimeExplorerPage />)
+    await openWeather()
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+    const scene = screen.getByRole('img', { name: /Princess outdoors:/ })
+    const seen = new Set<string>()
+    const visit = (
+      expected: keyof typeof WEATHER_LABELS,
+      button: string,
+      taps = 1
+    ) => {
+      clickOption(button, taps)
+      expect(scene).toHaveAttribute('data-condition', expected)
+      seen.add(expected)
+    }
+    const sky = 'Cycle precipitation',
+      wind = 'Cycle wind'
+    visit('sunny', 'Increase temperature')
+    visit('fog', sky)
+    visit('partly-cloudy', sky)
+    visit('overcast', wind)
+    visit('drizzle', sky)
+    visit('rain', sky)
+    visit('heavy-rain', sky)
+    visit('thunderstorm', wind, 2)
+    visit('hail', 'Decrease temperature', 4)
+    visit('windy', sky)
+    visit('sunny', wind)
+    visit('clear-night', 'Decrease temperature', 6)
+    visit('partly-cloudy-night', sky, 2)
+    visit('drizzle', sky)
+    visit('freezing-rain', 'Decrease temperature', 8)
+    visit('sleet', 'Increase temperature')
+    visit('snow', 'Decrease temperature', 5)
+    visit('heavy-snow', sky, 2)
+    visit('cold', sky)
+    visit('hot', 'Increase temperature', 32)
+    expect([...seen].sort()).toEqual(
+      Object.keys(WEATHER_LABELS)
+        .filter((key) => key !== 'unavailable')
+        .sort()
+    )
+    clickOption('Reset all to now')
+    expect(scene).toHaveAttribute('data-condition', 'sunny')
+    expect(screen.getByLabelText('Temperature value')).toHaveTextContent('17°C')
+  })
+
   it('adapts precipitation to temperature, preserves intensity and wind, and resets to live weather', async () => {
     const { rerender } = render(<TimeExplorerPage />)
     await openWeather()
+    const baseCharacter = screen
+      .getByRole('img', { name: /Princess outdoors:/ })
+      .querySelector('[data-weather-character]')
     const weatherButton = screen.getByRole('button', { name: /Show weather:/ })
     expect(weatherButton).toHaveTextContent('🌧️')
     expect(weatherButton).toHaveAccessibleDescription('Current weather: Rain')
@@ -142,10 +261,19 @@ describe('Time Explorer weather panel', () => {
     const princess = screen.getByRole('img', {
       name: /Princess outdoors: Your weather/,
     })
-    expect(princess).toHaveAccessibleName(/waterproof expedition parka/)
-    expect(princess.querySelector('image')).toHaveAttribute(
-      'href',
-      expect.stringContaining('/princess/weather/wardrobe.png')
+    expect(princess.querySelector('[data-weather-character]')).toBe(
+      baseCharacter
+    )
+    expect(princess).toHaveAccessibleName(/insulated snowsuit/)
+    expect(
+      princess.querySelector('[data-weather-garment="snowsuit"]')
+    ).toBeInTheDocument()
+    expect(
+      princess.querySelector('[data-weather-garment="rain-jacket"]')
+    ).not.toBeInTheDocument()
+    expect(princess.querySelector('[data-weather-character]')).toHaveAttribute(
+      'src',
+      expect.stringContaining('/princess/weather/layers/base.webp')
     )
     expect(
       princess.querySelector('[data-weather-precipitation="snow"]')
@@ -158,7 +286,7 @@ describe('Time Explorer weather panel', () => {
       screen.getByRole('img', { name: 'Strong wind' }).querySelector('img')
     ).toHaveAttribute(
       'src',
-      expect.stringContaining('/princess/seasons/autumn-daytime.webp')
+      expect.stringContaining('/weather/controls/wind-strong.webp')
     )
     expect(screen.getByRole('img', { name: 'Heavy snow' })).toBeInTheDocument()
     expect(state.weather!.data!.temperature).toBe(16)
@@ -173,10 +301,12 @@ describe('Time Explorer weather panel', () => {
     const heartsping = screen.getByRole('img', {
       name: /Heartsping outdoors: Your weather/,
     })
-    expect(heartsping).toHaveAccessibleName(/waterproof expedition parka/)
-    expect(heartsping.querySelector('image')).toHaveAttribute(
-      'href',
-      expect.stringContaining('/teenie/weather/wardrobe.png')
+    expect(heartsping).toHaveAccessibleName(/insulated snowsuit/)
+    expect(
+      heartsping.querySelector('[data-weather-character]')
+    ).toHaveAttribute(
+      'src',
+      expect.stringContaining('/teenie/weather/layers/base.webp')
     )
     expect(screen.getByRole('img', { name: 'Strong wind' })).toHaveAttribute(
       'data-option-theme',
@@ -186,14 +316,20 @@ describe('Time Explorer weather panel', () => {
       'data-option-theme',
       'teenie'
     )
-    for (const name of ['Strong wind', 'Heavy snow']) {
-      expect(
-        screen.getByRole('img', { name }).querySelector('img')
-      ).toHaveAttribute(
-        'src',
-        expect.stringContaining('/teenie/seasons/winter-daytime.webp')
-      )
-    }
+    expect(
+      screen.getByRole('img', { name: 'Strong wind' }).querySelector('img')
+    ).toHaveAttribute(
+      'src',
+      expect.stringContaining('/weather/controls/wind-strong.webp')
+    )
+    expect(
+      screen
+        .getByRole('img', { name: 'Heavy snow' })
+        .querySelectorAll('image')[1]
+    ).toHaveAttribute(
+      'href',
+      expect.stringContaining('/weather/controls/snowflake.webp')
+    )
     fireEvent.click(screen.getByRole('button', { name: /Show weather:/ }))
     clickOption('Show calendar')
     await openWeather()
@@ -214,8 +350,45 @@ describe('Time Explorer weather panel', () => {
     )
     expect(
       screen.getByRole('img', { name: /Heartsping outdoors:/ })
-    ).toHaveAccessibleName(/light hooded rain jacket/)
+    ).toHaveAccessibleName(/waterproof rain jacket/)
   })
+
+  it.each([
+    {
+      start: 44,
+      direction: 'Increase',
+      end: 45,
+      layers: ['sundress', 'visor', 'water-bottle'],
+    },
+    { start: -19, direction: 'Decrease', end: -20, layers: ['snowsuit'] },
+  ])(
+    'dresses for the $end°C end of the temperature control',
+    async ({ start, direction, end, layers }) => {
+      state.weather!.data = {
+        ...state.weather!.data!,
+        temperature: start,
+        weatherCode: 0,
+        rain: 0,
+        windSpeed: 45,
+      }
+      render(<TimeExplorerPage />)
+      await openWeather()
+      clickOption(`${direction} temperature`)
+      expect(screen.getByLabelText('Temperature value')).toHaveTextContent(
+        `${end}°C`
+      )
+      const scene = screen.getByRole('img', { name: /Princess outdoors:/ })
+      const garments = () =>
+        Array.from(scene.querySelectorAll('[data-weather-garment]'), (image) =>
+          image.getAttribute('data-weather-garment')
+        )
+      expect(garments()).toEqual(layers)
+      clickOption('Cycle precipitation', 3)
+      expect(garments()).toEqual(
+        end > 0 ? ['sundress', 'rain-jacket-hot', 'water-bottle'] : ['snowsuit']
+      )
+    }
+  )
 
   it('initializes on arrival of live data and clears exploration on city changes', async () => {
     const response = state.weather!.data
@@ -250,7 +423,7 @@ describe('Time Explorer weather panel', () => {
     state.cityIndex = 1
     state.weather = { ...state.weather!, data: null, loading: true }
     rerender(<TimeExplorerPage />)
-    clickOption('Cycle precipitation', 3)
+    clickOption('Cycle precipitation', 5)
     state.weather = { ...state.weather!, data: response, loading: false }
     rerender(<TimeExplorerPage />)
     expect(screen.getByLabelText('Precipitation value')).toHaveTextContent(
@@ -264,6 +437,6 @@ describe('Time Explorer weather panel', () => {
     ).not.toBeInTheDocument()
     expect(
       screen.getByRole('img', { name: /Your weather/ })
-    ).toHaveAccessibleName(/light cardigan and leggings/)
+    ).toHaveAccessibleName(/knitted cardigan/)
   })
 })

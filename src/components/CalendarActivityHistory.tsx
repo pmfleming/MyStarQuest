@@ -2,6 +2,7 @@ import { type CSSProperties, type ReactNode } from 'react'
 import type { Theme } from '../contexts/ThemeContext'
 import { useSelectedDate } from '../contexts/SelectedDateContext'
 import { parseDateKey } from '../lib/today'
+import { getMealChoreTitle } from '../lib/mealTime'
 import {
   selectCalendarHistory,
   type CalendarHistoryEntry,
@@ -76,13 +77,13 @@ function HistoryEntry({
     item.kind === 'rewards'
       ? getRewardImage(item.imageKey, theme.id)
       : item.taskType === 'eating' || item.taskType === 'watertoiletcheck'
-        ? getPresetChoreOverviewImage(item.taskType, theme.id)
+        ? getPresetChoreOverviewImage(item.taskType, theme.id, item.mealPeriod)
         : getChoreImage(item.imageKey, theme.id)
 
   return (
     <ExpandableAgendaItem
       className="day-agenda__item calendar-history__item"
-      ariaLabel={`${item.title}, ${item.kind === 'rewards' ? 'reward granted' : 'completed'}, ${item.stars} stars${item.pending ? ', waiting to sync' : ''}`}
+      ariaLabel={`${getMealChoreTitle(item, item.mealPeriod)}, ${item.kind === 'rewards' ? 'reward granted' : 'completed'}, ${item.stars} stars${item.pending ? ', waiting to sync' : ''}`}
       style={{
         background:
           item.kind === 'rewards'

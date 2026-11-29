@@ -46,6 +46,26 @@
   width: 100%;
   height: 100%;
 }
+.animal-fact-card[data-country-clue] img {
+  inset: 4% 4% auto;
+  width: 92%;
+  height: 78%;
+}
+.animal-fact-card[data-size-comparison] {
+  cursor: pointer;
+}
+.animal-fact-card[data-size-comparison] strong {
+  font-family: var(--animal-body);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.animal-fact-card[data-size-comparison] strong::after {
+  content: '↻';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
 .animal-fact-symbol {
   position: absolute;
   inset: 0;
@@ -104,6 +124,16 @@
   width: 100%;
   height: 132px;
   object-fit: contain;
+}
+.animal-portrait[data-continent-map] img {
+  height: clamp(174px, 53vw, 225px);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.animal-portrait small {
+  color: var(--animal-text);
+  font: 700 0.78rem var(--animal-body);
 }
 .animal-portrait strong {
   color: var(--animal-primary);

@@ -147,10 +147,18 @@ async function answer(type: TestType) {
     click(source.split('/').pop()![0].toLowerCase())
   } else if (type === 'spelling') {
     // The word picture and tiles both expose the word being spelled.
-    const picture = [...document.querySelectorAll('img')].find(
-      (img) => img.alt && document.querySelector(`div[aria-label="${img.alt}"]`)
-    )!
-    const word = picture.alt.toLowerCase()
+    const word = await vi.waitFor(async () => {
+      const picture = [...document.images].find(
+        (img) =>
+          img.alt && document.querySelector(`div[aria-label="${img.alt}"]`)
+      )
+      if (picture) return picture.alt.toLowerCase()
+      // Starting the first round can schedule a second frame after the history reset.
+      await act(() => {
+        vi.advanceTimersToNextFrame()
+      })
+      throw new Error('Waiting for the spelling word')
+    })
     for (const letter of word) {
       click(letter)
       await tick(450)

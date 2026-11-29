@@ -9,6 +9,12 @@ export function storyImage(src: string, className: string) {
   return image
 }
 
+export function decodeStoryImages(container: Element) {
+  return Promise.all(
+    Array.from(container.querySelectorAll('img'), (image) => image.decode())
+  )
+}
+
 export function syncStoryAnimationVisibility(animations: Animation[]) {
   for (const animation of animations) {
     if (animation.playState === 'finished') continue
@@ -35,9 +41,8 @@ type LayerScene = {
   panelIds: readonly string[]
   build: (stage: HTMLElement, id: string) => void
   entrance?: string
-  onReady?: () => void
+  animate?: (animations: Animation[]) => void
   onStop?: () => void
-  onVisibilityChange?: () => void
 }
 
 /** Own loading, cancellation and visibility for CSS and WAAPI story layers. */
@@ -53,8 +58,24 @@ export function createStoryLayerScene(host: HTMLElement, scene: LayerScene) {
   const surface =
     host.closest<HTMLElement>('.story-page-sheet, .panel-frame') ?? host
 
+  const motionPreference = scene.animate
+    ? matchMedia('(prefers-reduced-motion: reduce)')
+    : undefined
+  const animations: Animation[] = []
+  function cancelAnimations() {
+    animations.splice(0).forEach((animation) => animation.cancel())
+  }
+
+  function animate() {
+    cancelAnimations()
+    if (motionPreference?.matches || !stage.classList.contains('ready')) return
+    scene.animate?.(animations)
+    if (document.hidden) syncStoryAnimationVisibility(animations)
+  }
+
   function stop() {
     generation++
+    cancelAnimations()
     scene.onStop?.()
     observer?.disconnect()
     observer = undefined
@@ -72,7 +93,7 @@ export function createStoryLayerScene(host: HTMLElement, scene: LayerScene) {
 
   function visibility() {
     stage.classList.toggle('paused', document.hidden)
-    scene.onVisibilityChange?.()
+    syncStoryAnimationVisibility(animations)
   }
 
   async function show(id: string) {
@@ -82,9 +103,7 @@ export function createStoryLayerScene(host: HTMLElement, scene: LayerScene) {
     stage.dataset.panelId = id
     scene.build(stage, id)
     try {
-      await Promise.all(
-        [...stage.querySelectorAll('img')].map((image) => image.decode())
-      )
+      await decodeStoryImages(stage)
     } catch {
       // A stale failure must not stop the replacement scene.
       if (run === generation) stop()
@@ -93,7 +112,7 @@ export function createStoryLayerScene(host: HTMLElement, scene: LayerScene) {
     if (run !== generation) return
     stage.classList.add('ready')
     visibility()
-    scene.onReady?.()
+    animate()
     if (scene.entrance) {
       observer = new MutationObserver(startEntrance)
       observer.observe(surface, {
@@ -104,6 +123,7 @@ export function createStoryLayerScene(host: HTMLElement, scene: LayerScene) {
     }
   }
 
+  motionPreference?.addEventListener('change', animate)
   document.addEventListener('visibilitychange', visibility)
   return {
     stage,
@@ -113,6 +133,7 @@ export function createStoryLayerScene(host: HTMLElement, scene: LayerScene) {
       disposed = true
       stop()
       stage.remove()
+      motionPreference?.removeEventListener('change', animate)
       document.removeEventListener('visibilitychange', visibility)
     },
   }

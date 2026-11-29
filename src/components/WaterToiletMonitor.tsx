@@ -1,13 +1,6 @@
 import { AsyncButton } from './ui/AsyncButton'
 import StarDisplay from './ui/StarDisplay'
-import {
-  fallbackToiletVisuals,
-  fallbackWaterVisuals,
-  getToiletImage,
-  getWaterImage,
-  toiletLabels,
-  waterLabels,
-} from '../ui/waterToiletAssets'
+import { getMonitorTile } from '../ui/waterToiletAssets'
 import type { ToiletStatus, WaterLevel } from '../data/types'
 import type { Theme } from '../contexts/ThemeContext'
 import { uiTokens } from '../tokens'
@@ -34,8 +27,14 @@ const WaterToiletMonitor = ({
   onCycleWater,
   onCycleToilet,
 }: WaterToiletMonitorProps) => {
-  const waterImage = getWaterImage(theme, waterLevel)
-  const toiletImage = getToiletImage(theme, toiletStatus)
+  const tiles = [
+    { ...getMonitorTile(theme, waterLevel), id: 'water', cycle: onCycleWater },
+    {
+      ...getMonitorTile(theme, toiletStatus),
+      id: 'toilet',
+      cycle: onCycleToilet,
+    },
+  ]
 
   const isActuallyInteractive = isInteractive && !isCompleted
 
@@ -78,55 +77,31 @@ const WaterToiletMonitor = ({
           gap: '14px',
         }}
       >
-        <AsyncButton
-          type="button"
-          onClick={onCycleWater}
-          disabled={!isActuallyInteractive}
-          aria-label={waterLabels[waterLevel]}
-          style={tileStyle}
-        >
-          {waterImage ? (
-            <img
-              src={waterImage}
-              alt={waterLabels[waterLevel]}
-              style={{
-                width: '100%',
-                maxWidth: '108px',
-                maxHeight: '108px',
-                objectFit: 'contain',
-              }}
-            />
-          ) : (
-            <span style={{ fontSize: '2.5rem' }}>
-              {fallbackWaterVisuals[waterLevel]}
-            </span>
-          )}
-        </AsyncButton>
-
-        <AsyncButton
-          type="button"
-          onClick={onCycleToilet}
-          disabled={!isActuallyInteractive}
-          aria-label={toiletLabels[toiletStatus]}
-          style={tileStyle}
-        >
-          {toiletImage ? (
-            <img
-              src={toiletImage}
-              alt={toiletLabels[toiletStatus]}
-              style={{
-                width: '100%',
-                maxWidth: '108px',
-                maxHeight: '108px',
-                objectFit: 'contain',
-              }}
-            />
-          ) : (
-            <span style={{ fontSize: '2.5rem' }}>
-              {fallbackToiletVisuals[toiletStatus]}
-            </span>
-          )}
-        </AsyncButton>
+        {tiles.map(({ id, image, label, fallback, cycle }) => (
+          <AsyncButton
+            key={id}
+            type="button"
+            onClick={cycle}
+            disabled={!isActuallyInteractive}
+            aria-label={label}
+            style={tileStyle}
+          >
+            {image ? (
+              <img
+                src={image}
+                alt={label}
+                style={{
+                  width: '100%',
+                  maxWidth: '108px',
+                  maxHeight: '108px',
+                  objectFit: 'contain',
+                }}
+              />
+            ) : (
+              <span style={{ fontSize: '2.5rem' }}>{fallback}</span>
+            )}
+          </AsyncButton>
+        ))}
       </div>
 
       <StarDisplay
