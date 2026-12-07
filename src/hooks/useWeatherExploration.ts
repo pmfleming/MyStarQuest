@@ -16,10 +16,12 @@ import {
   saveTimeExplorerState,
 } from '../features/dayNightExplorer/timeExplorerStorage'
 import type { ExplorerCityId } from '../features/dayNightExplorer/dayNightExplorerOptions'
+import type { SolarPhase } from '../lib/solar'
 
 export function useWeatherExploration(
   cityId: ExplorerCityId,
-  data: WeatherConditions | null
+  data: WeatherConditions | null,
+  phase: SolarPhase
 ) {
   const [state, setState] = useState<{
     cityId: string
@@ -34,22 +36,25 @@ export function useWeatherExploration(
             temperature: draft.visuals.temperature ?? 18,
             windSpeed: draft.windSpeed ?? 0,
             sky: getSkyStage(draft.visuals),
+            cloudLevel: draft.visuals.cloudLevel,
           }
         : null,
     }
   })
   if (state.cityId !== cityId) setState({ cityId, settings: null })
   const settings = state.cityId === cityId ? state.settings : null
-  const conditions = useMemo(
-    () => (settings ? getExploredConditions(settings) : data),
-    [settings, data]
-  )
+  const isDay = phase !== 'night'
+  const conditions = useMemo(() => {
+    if (settings) return getExploredConditions(settings, isDay)
+    return data && { ...data, isDay }
+  }, [settings, data, isDay])
   const visuals = useMemo(
     () => ({
       ...getWeatherVisuals(conditions),
       temperature: conditions?.temperature ?? null,
+      isDay,
     }),
-    [conditions]
+    [conditions, isDay]
   )
   const windSpeed = conditions?.windSpeed ?? null
   const sky = settings?.sky ?? getSkyStage(visuals)
@@ -74,25 +79,51 @@ export function useWeatherExploration(
           temperature: visuals.temperature ?? 18,
           windSpeed: windSpeed ?? 0,
           sky,
+          cloudLevel: visuals.cloudLevel,
         }
+        const update = typeof change === 'function' ? change(base) : change
         return {
           cityId,
           settings: {
             ...base,
-            ...(typeof change === 'function' ? change(base) : change),
+            ...update,
+            cloudLevel:
+              update.sky === undefined && update.windSpeed === undefined
+                ? base.cloudLevel
+                : undefined,
           },
         }
       })
     },
-    [cityId, visuals.temperature, windSpeed, sky]
+    [cityId, visuals.temperature, visuals.cloudLevel, windSpeed, sky]
   )
   const reset = useCallback(
     () => setState({ cityId, settings: null }),
     [cityId]
   )
   return useMemo(
-    () => ({ visuals, sky, windSpeed, isExploring, scene, adjust, reset }),
-    [visuals, sky, windSpeed, isExploring, scene, adjust, reset]
+    () => ({
+      visuals,
+      sky,
+      windSpeed,
+      isExploring,
+      scene,
+      phase,
+      conditions,
+      adjust,
+      reset,
+    }),
+    [
+      visuals,
+      sky,
+      windSpeed,
+      isExploring,
+      scene,
+      phase,
+      conditions,
+      adjust,
+      reset,
+    ]
   )
 }
 

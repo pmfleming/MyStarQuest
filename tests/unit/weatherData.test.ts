@@ -71,7 +71,7 @@ it.each([
   'maps %s skies at %s°C and %s km/h to code %s',
   (sky, temperature, windSpeed, code) => {
     expect(
-      getExploredConditions({ sky, temperature, windSpeed }).weatherCode
+      getExploredConditions({ sky, temperature, windSpeed }, true).weatherCode
     ).toBe(code)
   }
 )

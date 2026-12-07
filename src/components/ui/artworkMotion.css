@@ -1,0 +1,40 @@
+/* Outcome pictures arrive with a little movement. */
+@keyframes artwork-outcome-success {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes artwork-outcome-failure {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.04) rotate(-3deg);
+  }
+  70% {
+    transform: scale(1) rotate(3deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.artwork-outcome-success {
+  animation: artwork-outcome-success 600ms cubic-bezier(0.22, 1, 0.36, 1)
+    backwards;
+}
+
+.artwork-outcome-failure {
+  animation: artwork-outcome-failure 600ms ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artwork-outcome-success,
+  .artwork-outcome-failure {
+    animation: none !important;
+  }
+}

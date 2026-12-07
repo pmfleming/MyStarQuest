@@ -2,9 +2,11 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { EXPLORER_CITY_OPTIONS } from '../../src/features/dayNightExplorer/dayNightExplorerOptions'
 import type { WeatherSnapshot } from '../../src/lib/weather/weatherStore'
+import type { SolarPhase } from '../../src/lib/solar'
 
 const state = vi.hoisted(() => ({
   cityIndex: 0,
+  phase: 'day' as SolarPhase,
   themeId: 'princess',
   selectedDate: new Date(2026, 8, 13),
   weather: null as WeatherSnapshot | null,
@@ -51,6 +53,7 @@ vi.mock('../../src/features/dayNightExplorer/useDayNightExplorerModel', () => ({
   default: () => ({
     resetToNow: state.resetToNow,
     weatherCity: EXPLORER_CITY_OPTIONS[state.cityIndex],
+    weatherPhase: state.phase,
     planet: {},
     clock: {
       hourAngle: 45,
@@ -71,6 +74,7 @@ import { WEATHER_LABELS } from '../../src/lib/weather/weatherConditions'
 beforeEach(() => {
   localStorage.clear()
   state.cityIndex = 0
+  state.phase = 'day'
   state.themeId = 'princess'
   state.selectedDate = new Date(2026, 8, 13)
   state.retry.mockClear()
@@ -108,6 +112,45 @@ const openWeather = async () => {
 }
 
 describe('Time Explorer weather panel', () => {
+  it.each([
+    ['day', 0],
+    ['day', 1],
+    ['sunrise', 2],
+    ['sunset', 3],
+    ['night', 0],
+    ['night', 2],
+    ['night', 3],
+  ] as const)(
+    'keeps the dry landscape at 6°C and 5°C during %s with sky code %i',
+    async (phase, weatherCode) => {
+      state.phase = phase
+      state.weather!.data = {
+        ...state.weather!.data!,
+        temperature: 6,
+        weatherCode,
+        rain: 0,
+        windSpeed: 0,
+      }
+      render(<TimeExplorerPage />)
+      await openWeather()
+      const scene = screen.getByRole('img', { name: /outdoors:/ })
+      const scenery = () =>
+        Array.from(
+          scene.querySelectorAll<HTMLImageElement>(
+            '.weather-environment, .weather-foreground'
+          ),
+          (image) => image.src
+        )
+      const atSix = scenery()
+      const coverAtSix = scene.getAttribute('data-cloud-cover')
+      clickOption('Decrease temperature')
+      expect(scene).toHaveAttribute('data-condition', 'cold')
+      expect(scene).toHaveAttribute('data-phase', phase)
+      expect(scene).toHaveAttribute('data-cloud-cover', coverAtSix)
+      expect(scenery()).toEqual(atSix)
+    }
+  )
+
   it.each(['princess', 'teenie'])(
     'fits the four rain jackets to the %s character as the weather changes',
     async (theme) => {
@@ -151,8 +194,10 @@ describe('Time Explorer weather panel', () => {
         rain: 0,
         windSpeed: 0,
       }
-      render(<TimeExplorerPage />)
+      const { rerender } = render(<TimeExplorerPage />)
       await openWeather()
+      const scene = screen.getByRole('img', { name: /outdoors:/ })
+      const character = scene.querySelector('[data-weather-character]')
       const sky = screen.getByRole('button', { name: 'Cycle precipitation' })
       const expectSymbol = (symbol: string) =>
         expect(sky.querySelector('.weather-sky-symbol')).toHaveAttribute(
@@ -163,13 +208,20 @@ describe('Time Explorer weather panel', () => {
         )
       expectSymbol('sun')
       clickOption('Decrease temperature')
+      expectSymbol('sun')
+      for (const phase of ['sunrise', 'sunset', 'night'] as const) {
+        state.phase = phase
+        rerender(<TimeExplorerPage />)
+        expect(scene).toHaveAttribute('data-phase', phase)
+        expect(scene.querySelector('[data-weather-character]')).toBe(character)
+      }
       expectSymbol('moon')
       fireEvent.click(sky)
       expectSymbol('mist')
     }
   )
 
-  it('reaches every scene using only the temperature, wind and sky buttons', async () => {
+  it('reaches every scene using the clock and weather controls', async () => {
     state.weather!.data = {
       ...state.weather!.data!,
       temperature: 17,
@@ -177,7 +229,7 @@ describe('Time Explorer weather panel', () => {
       rain: 0,
       weatherCode: 0,
     }
-    render(<TimeExplorerPage />)
+    const { rerender } = render(<TimeExplorerPage />)
     await openWeather()
     expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
     const scene = screen.getByRole('img', { name: /Princess outdoors:/ })
@@ -204,6 +256,8 @@ describe('Time Explorer weather panel', () => {
     visit('hail', 'Decrease temperature', 4)
     visit('windy', sky)
     visit('sunny', wind)
+    state.phase = 'night'
+    rerender(<TimeExplorerPage />)
     visit('clear-night', 'Decrease temperature', 6)
     visit('partly-cloudy-night', sky, 2)
     visit('drizzle', sky)
@@ -213,11 +267,17 @@ describe('Time Explorer weather panel', () => {
     visit('heavy-snow', sky, 2)
     visit('cold', sky)
     visit('hot', 'Increase temperature', 32)
+    expect(scene.querySelector('.weather-environment')).toHaveAttribute(
+      'src',
+      expect.stringContaining('/landscapes/night.webp')
+    )
     expect([...seen].sort()).toEqual(
       Object.keys(WEATHER_LABELS)
         .filter((key) => key !== 'unavailable')
         .sort()
     )
+    state.phase = 'day'
+    rerender(<TimeExplorerPage />)
     clickOption('Reset all to now')
     expect(scene).toHaveAttribute('data-condition', 'sunny')
     expect(screen.getByLabelText('Temperature value')).toHaveTextContent('17°C')

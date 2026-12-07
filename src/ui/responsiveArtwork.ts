@@ -10,6 +10,18 @@ import full4 from '../assets/rewards/claw-game-princess.webp'
 import small4 from '../assets/rewards/claw-game-princess-256.webp'
 import full5 from '../assets/rewards/claw-game-teenie.webp'
 import small5 from '../assets/rewards/claw-game-teenie-256.webp'
+import full6 from '../assets/rewards/magazines-princess.webp'
+import small6 from '../assets/rewards/magazines-princess-256.webp'
+import full7 from '../assets/rewards/magazines-teenie.webp'
+import small7 from '../assets/rewards/magazines-teenie-256.webp'
+import full8 from '../assets/rewards/cardboard-model-princess.webp'
+import small8 from '../assets/rewards/cardboard-model-princess-256.webp'
+import full9 from '../assets/rewards/cardboard-model-teenie.webp'
+import small9 from '../assets/rewards/cardboard-model-teenie-256.webp'
+import princessHomework from '../assets/themes/princess/school-homework.webp'
+import princessHomeworkSmall from '../assets/themes/princess/school-homework-256.webp'
+import teenieHomework from '../assets/themes/teenie/school-homework.webp'
+import teenieHomeworkSmall from '../assets/themes/teenie/school-homework-256.webp'
 
 const variants = new Map([
   [full0, `${small0} 256w, ${full0} 768w`],
@@ -18,6 +30,12 @@ const variants = new Map([
   [full3, `${small3} 256w, ${full3} 768w`],
   [full4, `${small4} 256w, ${full4} 768w`],
   [full5, `${small5} 256w, ${full5} 768w`],
+  [full6, `${small6} 256w, ${full6} 768w`],
+  [full7, `${small7} 256w, ${full7} 768w`],
+  [full8, `${small8} 256w, ${full8} 768w`],
+  [full9, `${small9} 256w, ${full9} 768w`],
+  [princessHomework, `${princessHomeworkSmall} 256w, ${princessHomework} 768w`],
+  [teenieHomework, `${teenieHomeworkSmall} 256w, ${teenieHomework} 768w`],
 ])
 
 export const artworkSrcSet = (src?: string) =>

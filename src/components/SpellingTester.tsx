@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import animalsSetIcon from '../assets/global/cat-camel-cow.webp'
 import teenieSetIcon from '../assets/global/teenieping.webp'
 import pokemonSetIcon from '../assets/pokemon/pikachu.png'
+import { COUNTRY_AND_INSECT_OPTIONS } from '../data/pictureWordSets'
 import {
   SPELLING_WORD_SETS,
   type SpellingWordSetId,
@@ -52,6 +53,7 @@ const SPELLING_SET_OPTIONS: SegmentedChoiceOption<SpellingWordSetId>[] = [
   { value: 'teenie', label: 'Teenie', icon: teenieSetIcon },
   { value: 'animals', label: 'Animals', icon: animalsSetIcon },
   { value: 'pokemon', label: 'Pokémon', icon: pokemonSetIcon },
+  ...COUNTRY_AND_INSECT_OPTIONS,
 ]
 
 const getRequiredItem = <T,>(
@@ -185,11 +187,14 @@ const SpellingWordTiles = ({
   theme,
 }: SpellingWordTilesProps) => (
   <div
-    className="flex w-full items-center justify-center"
+    className="flex w-full flex-wrap items-center justify-center"
     style={{ gap: 8, minHeight: 54 }}
     aria-label={animalName}
   >
     {letters.map((letter, index) => {
+      if (letter === ' ') {
+        return <span key={index} aria-hidden="true" className="w-3" />
+      }
       const isRevealed = index < spelledCount
       const isCurrent =
         index === spelledCount &&
@@ -406,7 +411,8 @@ const SpellingTester = ({
     if (choices.some((item) => item.state !== 'idle')) return
 
     if (choice.letter === targetLetter) {
-      const nextSpelledCount = spelledCount + 1
+      let nextSpelledCount = spelledCount + 1
+      while (animalLetters[nextSpelledCount] === ' ') nextSpelledCount++
       setChoices((previous) =>
         updateChoiceState(previous, choice.id, 'correct')
       )

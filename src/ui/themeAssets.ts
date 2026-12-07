@@ -19,6 +19,7 @@ import waterToiletOverview from '../assets/themes/princess/water-toilet-check-ov
 import mathsCounter from '../assets/themes/princess/maths-counter.svg'
 import practicePiano from '../assets/themes/princess/practice-piano.webp'
 import practiceJudo from '../assets/themes/princess/practice-judo.webp'
+import schoolHomework from '../assets/themes/princess/school-homework.webp'
 import nowIcon from '../assets/themes/princess/now-character.png'
 import storyReturnIcon from '../assets/themes/princess/story-return-character.webp'
 import storyPageIcon from '../assets/themes/princess/story-page-next.webp'
@@ -76,6 +77,7 @@ const princessAssets = {
   writing,
   practicePiano,
   practiceJudo,
+  schoolHomework,
   brave,
   gettingDressed,
   dinnerOverview,
@@ -155,6 +157,7 @@ const teenieRoles = {
   writing: 'writing.webp',
   practicePiano: 'practice-piano.webp',
   practiceJudo: 'practice-judo.webp',
+  schoolHomework: 'school-homework.webp',
   brave: 'brave.webp',
   gettingDressed: 'getting-dressed.webp',
   dinnerOverview: 'meal-dinner.webp',

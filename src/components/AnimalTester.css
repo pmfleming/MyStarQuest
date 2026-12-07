@@ -167,6 +167,10 @@
   overflow: hidden;
 }
 
+.country-answer-options button:disabled img {
+  filter: grayscale(1);
+}
+
 .animal-learning-navigation {
   position: relative;
   display: grid;

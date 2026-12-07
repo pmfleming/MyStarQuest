@@ -1,4 +1,16 @@
 import countryGlobe from '../../assets/animal-locations/europe.webp'
+import princessSolo from '../../assets/country-mode-icons/princess/one-player.webp'
+import princessTogether from '../../assets/country-mode-icons/princess/two-players.webp'
+import teenieCountrySolo from '../../assets/country-mode-icons/teenie/one-player.webp'
+import teenieCountryTogether from '../../assets/country-mode-icons/teenie/two-players.webp'
+import princessOutline from '../../assets/country-mode-icons/princess/outline.webp'
+import princessCapital from '../../assets/country-mode-icons/princess/capital.webp'
+import princessName from '../../assets/country-mode-icons/princess/name.webp'
+import princessFlag from '../../assets/country-mode-icons/princess/flag.webp'
+import teenieOutline from '../../assets/country-mode-icons/teenie/outline.webp'
+import teenieCapital from '../../assets/country-mode-icons/teenie/capital.webp'
+import teenieName from '../../assets/country-mode-icons/teenie/name.webp'
+import teenieFlag from '../../assets/country-mode-icons/teenie/flag.webp'
 import animalLearn from '../../assets/animal-mode-icons/learn.webp'
 import animalSolo from '../../assets/animal-mode-icons/one-player.webp'
 import animalTogether from '../../assets/animal-mode-icons/two-players.webp'
@@ -21,15 +33,35 @@ import puniruneLearn from '../../assets/punirunes/Pikarun.png'
 import puniruneTogether from '../../assets/punirunes/Ranrun.png'
 import type { AnimalMode } from './useAnimalSession'
 
+export const COUNTRY_OPTION_IMAGES = {
+  princess: {
+    modes: {
+      learn: countryGlobe,
+      solo: princessSolo,
+      together: princessTogether,
+    },
+    outline: princessOutline,
+    capital: princessCapital,
+    name: princessName,
+    flag: princessFlag,
+  },
+  teenie: {
+    modes: {
+      learn: countryGlobe,
+      solo: teenieCountrySolo,
+      together: teenieCountryTogether,
+    },
+    outline: teenieOutline,
+    capital: teenieCapital,
+    name: teenieName,
+    flag: teenieFlag,
+  },
+}
+
 export const CREATURE_MODE_IMAGES: Record<
-  CreatureCollection,
+  Exclude<CreatureCollection, 'countries'>,
   Record<AnimalMode, string>
 > = {
-  countries: {
-    learn: countryGlobe,
-    solo: animalSolo,
-    together: animalTogether,
-  },
   animals: { learn: animalLearn, solo: animalSolo, together: animalTogether },
   dinosaurs: { learn: animalLearn, solo: animalSolo, together: animalTogether },
   insects: { learn: insectLearn, solo: insectSolo, together: insectTogether },

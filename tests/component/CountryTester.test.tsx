@@ -65,25 +65,36 @@ it.each([
   }
 )
 
-it.each(['Learn', '1 Player', '2 Players'])(
+async function setupCountries() {
+  const props = {
+    theme: themes.princess,
+    totalProblems: 1,
+    starReward: 1,
+    isRunning: false,
+    onAdjustProblems: vi.fn(),
+    onStarsChange: vi.fn(),
+    onComplete: vi.fn(),
+    onExit: vi.fn(),
+  }
+  const view = render(<AnimalTester {...props} />)
+  await act(async () => {
+    fireEvent.click(screen.getByRole('radio', { name: 'Countries' }))
+  })
+  return {
+    props,
+    start: () => view.rerender(<AnimalTester {...props} isRunning />),
+  }
+}
+
+it.each(['Learn', '2 Players'])(
   'plays Countries through the collection picker in %s',
   async (mode) => {
-    const props = {
-      theme: themes.princess,
-      totalProblems: 1,
-      starReward: 1,
-      isRunning: false,
-      onAdjustProblems: vi.fn(),
-      onStarsChange: vi.fn(),
-      onComplete: vi.fn(),
-      onExit: vi.fn(),
-    }
-    const view = render(<AnimalTester {...props} />)
-    await act(async () => {
-      fireEvent.click(screen.getByRole('radio', { name: 'Countries' }))
-    })
+    const { props, start } = await setupCountries()
     fireEvent.click(screen.getByRole('radio', { name: mode }))
-    view.rerender(<AnimalTester {...props} isRunning />)
+    expect(
+      screen.queryByRole('radiogroup', { name: 'Country clue' })
+    ).toBeNull()
+    start()
     const sizeTile = () => screen.getByRole('button', { name: /^SIZE:/ })
     const cycleSize = () => {
       for (const reference of ['nl', 'ie', 'tw']) {
@@ -126,18 +137,8 @@ it.each(['Learn', '1 Player', '2 Players'])(
     expect(
       screen.queryByAltText(/highlighted on the map of/)
     ).not.toBeInTheDocument()
-    if (mode === '2 Players') {
-      expect(screen.getByAltText('Albania')).toBeInTheDocument()
-      next()
-    } else {
-      const choices = within(
-        screen.getByLabelText('Country choices')
-      ).getAllByRole('button')
-      expect(choices).toHaveLength(3)
-      expect(
-        choices.every((button) => button.querySelector('img') === null)
-      ).toBe(true)
-    }
+    expect(screen.getByAltText('Albania')).toBeInTheDocument()
+    next()
     expect(
       screen.getByRole('button', { name: /^OUTLINE:/ })
     ).toBeInTheDocument()
@@ -148,17 +149,69 @@ it.each(['Learn', '1 Player', '2 Players'])(
       ).toBeInTheDocument()
       if (label === 'SIZE:') cycleSize()
     }
-    if (mode === '2 Players') {
-      fireEvent.click(screen.getByRole('button', { name: 'Show answer' }))
-      expect(screen.getByAltText('Albania')).toBeInTheDocument()
-      fireEvent.click(screen.getByRole('button', { name: 'Finish game' }))
-      expect(props.onExit).toHaveBeenCalledOnce()
-    } else {
-      expect(screen.getByRole('button', { name: 'Next clue' })).toBeDisabled()
-      fireEvent.click(screen.getByRole('button', { name: 'Albania' }))
-      await waitFor(() => expect(props.onComplete).toHaveBeenCalledOnce(), {
-        timeout: 2000,
+    fireEvent.click(screen.getByRole('button', { name: 'Show answer' }))
+    expect(screen.getByAltText('Albania')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Finish game' }))
+    expect(props.onExit).toHaveBeenCalledOnce()
+  }
+)
+
+const radio = (name: string) => screen.getByRole('radio', { name })
+
+it('switches to name answers when a capital clue rules out capital answers', async () => {
+  await setupCountries()
+  fireEvent.click(radio('1 Player'))
+  expect(radio('Show the outline')).toBeChecked()
+  expect(radio('Guess by name')).toBeChecked()
+  fireEvent.click(radio('Guess by capital'))
+  expect(radio('Guess by capital')).toBeChecked()
+  fireEvent.click(radio('Show the capital'))
+  expect(radio('Guess by capital')).toBeDisabled()
+  expect(radio('Guess by name')).toBeChecked()
+  fireEvent.click(radio('Show the outline'))
+  expect(radio('Guess by capital')).toBeEnabled()
+})
+
+it.each([
+  ['outline', 'name'],
+  ['outline', 'flag'],
+  ['outline', 'capital'],
+  ['capital', 'name'],
+  ['capital', 'flag'],
+])(
+  'plays a solo round showing the %s and guessing by %s',
+  async (clue, answer) => {
+    const { props, start } = await setupCountries()
+    fireEvent.click(radio('1 Player'))
+    fireEvent.click(radio(`Show the ${clue}`))
+    fireEvent.click(radio(`Guess by ${answer}`))
+    start()
+    expect(
+      screen.getByRole('button', {
+        name:
+          clue === 'outline' ? /^OUTLINE:/ : 'CAPITAL: My capital is Tirana',
       })
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Next clue' })).toBeNull()
+    const choices = within(screen.getByLabelText('Country choices'))
+    const buttons = choices.getAllByRole('button')
+    expect(buttons).toHaveLength(3)
+    const country = countries.catalog[0]!
+    if (country.kind !== 'country') throw new Error('Expected Albania')
+    let correct
+    if (answer === 'flag') {
+      correct = choices.getByRole('button', { name: country.flagDescription })
+      expect(correct.querySelector('img')).toHaveAttribute('src', country.image)
+      expect(buttons.every((button) => button.textContent === '')).toBe(true)
+    } else {
+      correct = choices.getByRole('button', {
+        name: answer === 'capital' ? 'Tirana' : 'Albania',
+      })
+      expect(buttons.every((button) => !button.querySelector('img'))).toBe(true)
     }
+    fireEvent.click(correct)
+    await waitFor(() => expect(props.onComplete).toHaveBeenCalledOnce(), {
+      timeout: 2000,
+    })
   }
 )

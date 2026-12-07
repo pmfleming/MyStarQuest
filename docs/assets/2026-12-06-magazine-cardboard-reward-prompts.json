@@ -1,0 +1,38 @@
+{
+  "mode": "codex exec built-in image_gen (gpt-6-astra), then magenta-fringe cleanup and scripts/optimize-card-artwork.py",
+  "assets": [
+    {
+      "style": "teenie",
+      "path": "src/assets/rewards/magazines-teenie.png",
+      "references": [
+        "src/assets/teenie/heart.webp (character)",
+        "src/assets/rewards/claw-game-teenie.png (style)"
+      ],
+      "subject": "Fanned stack of three children's magazines, Heartsping on the top cover, free-gift star wand and sticker sheet in a blister."
+    },
+    {
+      "style": "princess",
+      "path": "src/assets/rewards/magazines-princess.png",
+      "references": [
+        "src/assets/themes/princess/category-reading.webp (character)",
+        "src/assets/rewards/claw-game-princess.png (style)"
+      ],
+      "subject": "Fanned stack of three children's magazines, the app princess on the top cover, free-gift tiara and ring in a blister."
+    },
+    {
+      "style": "teenie",
+      "path": "src/assets/rewards/cardboard-model-teenie.png",
+      "references": [
+        "src/assets/teenie/art.webp (character)",
+        "src/assets/rewards/claw-game-teenie.png (style)"
+      ],
+      "subject": "Handmade corrugated-cardboard castle with tape, paint splashes and paper stars; Artping painting it; scissors and tape roll."
+    },
+    {
+      "style": "princess",
+      "path": "src/assets/rewards/cardboard-model-princess.png",
+      "references": ["src/assets/rewards/claw-game-princess.png (style)"],
+      "subject": "Handmade corrugated-cardboard fairy-tale castle with pink paint, gold paper trim and crown; scissors, glue stick and tape roll; no character."
+    }
+  ]
+}

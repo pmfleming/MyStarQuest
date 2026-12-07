@@ -50,7 +50,7 @@ const LoginPage = () => {
       contentClassName="flex flex-1 items-center justify-center"
     >
       <section
-        className="w-full space-y-6 rounded-xl bg-black/30 p-8 shadow-lg"
+        className="msq-rise-in w-full space-y-6 rounded-xl bg-black/30 p-8 shadow-lg"
         style={getSurfaceWidthConstraints()}
       >
         <header className="space-y-2 text-center">

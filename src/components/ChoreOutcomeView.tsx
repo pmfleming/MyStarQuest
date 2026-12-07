@@ -1,6 +1,7 @@
 import { useTheme } from '../contexts/ThemeContext'
 import { getThemeAsset } from '../ui/themeAssets'
 import { uiTokens } from '../tokens'
+import './ui/artworkMotion.css'
 
 type ChoreOutcomeViewProps = {
   imageSrc?: string
@@ -45,6 +46,7 @@ const ChoreOutcomeView = ({
         }
         alt=""
         aria-hidden="true"
+        className={`artwork-outcome-${outcome}`}
         style={{
           position: fillsCard ? 'absolute' : undefined,
           inset: fillsCard ? 0 : undefined,

@@ -12,7 +12,7 @@ import ScheduleDayTypeControl from '../components/ui/ScheduleDayTypeControl'
 import StarDisplay from '../components/ui/StarDisplay'
 import { InlineChoiceList } from '../components/ui/InlineChoiceList'
 import { uiTokens } from '../tokens'
-import { getChoreImage, getChoreImageOptions } from '../assets/chores/assets'
+import { getChoreImageOptions } from '../assets/chores/assets'
 import {
   DEFAULT_DINNER_BITES,
   DEFAULT_DINNER_DURATION_SECONDS,
@@ -93,24 +93,6 @@ const typeOptions = [
       title: 'Water & Toilet Check',
       nonSchoolDayEnabled: false,
       starValue: DEFAULT_WATER_TOILET_STARS,
-    },
-  },
-  {
-    type: 'standard',
-    label: 'Practice piano',
-    defaultDraft: {
-      ...defaultDraft,
-      title: 'Practice piano',
-      imageKey: 'practicePiano',
-    },
-  },
-  {
-    type: 'standard',
-    label: 'Practice judo',
-    defaultDraft: {
-      ...defaultDraft,
-      title: 'Practice judo',
-      imageKey: 'practiceJudo',
     },
   },
 ] satisfies readonly ChoreTypeOption[]
@@ -210,13 +192,12 @@ const ChoreCreationFlow = ({
         <InlineChoiceList
           theme={theme}
           choices={typeOptions.map((option) => ({
-            key: option.defaultDraft.imageKey || option.type,
+            key: option.type,
             label: option.type === 'eating' ? mealTitle : option.label,
             icon:
               option.type === 'eating'
                 ? getMealImage(theme.id, mealPeriod)
-                : (getChoreImage(option.defaultDraft.imageKey, theme.id) ??
-                  getTaskTypeIcon(option.type, theme.id)),
+                : getTaskTypeIcon(option.type, theme.id),
             disabled: isSaving,
             onSelect: () => selectType(option),
           }))}

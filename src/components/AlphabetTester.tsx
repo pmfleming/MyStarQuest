@@ -1,7 +1,15 @@
 import { useCallback, useRef, useState } from 'react'
 import { useActivityChallenge } from '../hooks/useActivityChallenge'
 import { preloadImage } from '../lib/imageLoading'
-import { shuffle } from '../lib/shuffle'
+import {
+  generateAlphabetProblem,
+  type AlphabetPictureSet,
+  type LetterPosition,
+} from '../data/alphabetProblems'
+import { COUNTRY_AND_INSECT_OPTIONS } from '../data/pictureWordSets'
+import animalsIcon from '../assets/animals/lion.webp'
+import mixedIcon from '../assets/global/cat-camel-cow.webp'
+import SegmentedChoiceControl from './ui/SegmentedChoiceControl'
 import { pickUnseenProblem, useProblemHistory } from '../lib/useProblemHistory'
 import { getThemeAsset } from '../ui/themeAssets'
 import {
@@ -11,71 +19,14 @@ import {
   type ActivityChoreProps,
 } from './ui/ActivityControls'
 import LetterCaseControl, { type LetterCase } from './ui/LetterCaseControl'
-
-import { createAssetCatalog } from '../data/assetCatalog'
-
-/* ------------------------------------------------------------------ */
-/*  Constants & Assets                                                 */
-/* ------------------------------------------------------------------ */
-
-const ALPHABET_ASSET_MODULES = import.meta.glob<string>(
-  '../assets/alphabet/*.{png,jpg,jpeg,webp,svg}',
-  { eager: true, import: 'default' }
-)
-
-const alphabetAssetsByLetter = new Map<string, string[]>()
-for (const { name, image } of createAssetCatalog(ALPHABET_ASSET_MODULES)
-  .assets) {
-  const letter = name.charAt(0).toUpperCase()
-  alphabetAssetsByLetter.set(letter, [
-    ...(alphabetAssetsByLetter.get(letter) ?? []),
-    image,
-  ])
-}
-
-const ALPHABET_ASSETS = Array.from(
-  alphabetAssetsByLetter,
-  ([letter, files]) => ({ letter, files })
-)
-
-const ALL_LETTERS = ALPHABET_ASSETS.map((asset) => asset.letter)
-
-const pickRandomItem = <T,>(items: readonly T[]): T => {
-  const item = items[Math.floor(Math.random() * items.length)]
-  if (item === undefined) throw new Error('Cannot choose from an empty list')
-  return item
-}
-
-/* ------------------------------------------------------------------ */
-/*  Helpers                                                            */
-/* ------------------------------------------------------------------ */
-
-function generateAlphabetProblem(): {
-  letter: string
-  image: string
-  choices: string[]
-} {
-  const targetData = pickRandomItem(ALPHABET_ASSETS)
-  const image = pickRandomItem(targetData.files)
-  const letter = targetData.letter
-
-  const choices = [letter]
-  const others = ALL_LETTERS.filter((l) => l !== letter)
-  while (choices.length < 3) {
-    const rand = pickRandomItem(others)
-    if (!choices.includes(rand)) choices.push(rand)
-  }
-  return { letter, image, choices: shuffle(choices) }
-}
-
-/* ------------------------------------------------------------------ */
-/*  Component                                                          */
-/* ------------------------------------------------------------------ */
+import LetterPositionIcon from './ui/LetterPositionIcon'
 
 const EMPTY_PROBLEM: ReturnType<typeof generateAlphabetProblem> = {
   letter: '',
   image: '',
   choices: [],
+  maskedWord: '',
+  key: '',
 }
 
 const AlphabetTester = (props: ActivityChoreProps) => {
@@ -90,33 +41,45 @@ const AlphabetTester = (props: ActivityChoreProps) => {
     failureModeEnabled = true,
   } = props
   const [letterCase, setLetterCase] = useState<LetterCase>('lower')
+  const [pictureSet, setPictureSet] = useState<AlphabetPictureSet>('mixed')
+  const [position, setPosition] = useState<LetterPosition>('first')
   const [
-    { letter: currentTarget, image: currentImage, choices: currentChoices },
+    {
+      letter: currentTarget,
+      image: currentImage,
+      choices: currentChoices,
+      maskedWord,
+    },
     setProblem,
   ] = useState(EMPTY_PROBLEM)
-  const { isSeen, drawProblem, clearHistory } = useProblemHistory([letterCase])
+  const { isSeen, drawProblem, clearHistory } = useProblemHistory([
+    letterCase,
+    pictureSet,
+    position,
+  ])
   const [wrongChoice, setWrongChoice] = useState<string | null>(null)
   const queuedProblem = useRef<ReturnType<
     typeof generateAlphabetProblem
   > | null>(null)
 
   const nextProblem = useCallback(() => {
+    const generate = () => generateAlphabetProblem(pictureSet, position)
     const generateCurrent = () => {
-      const problem = queuedProblem.current ?? generateAlphabetProblem()
+      const problem = queuedProblem.current ?? generate()
       queuedProblem.current = null
       return problem
     }
-    const p = drawProblem(generateCurrent, (problem) => problem.letter)
+    const p = drawProblem(generateCurrent, (problem) => problem.key)
     setProblem(p)
     setWrongChoice(null)
 
     const next = pickUnseenProblem(
-      generateAlphabetProblem,
-      (problem) => problem.letter === p.letter || isSeen(problem.letter)
+      generate,
+      (problem) => problem.key === p.key || isSeen(problem.key)
     )
     queuedProblem.current = next
     preloadImage(next.image)
-  }, [isSeen, drawProblem])
+  }, [isSeen, drawProblem, pictureSet, position])
 
   const resetProblem = useCallback(() => {
     clearHistory()
@@ -175,11 +138,62 @@ const AlphabetTester = (props: ActivityChoreProps) => {
         previousAriaLabel="Fewer problems"
         nextAriaLabel="More problems"
         beforeProblemControl={
-          <LetterCaseControl
-            theme={theme}
-            value={letterCase}
-            onChange={setLetterCase}
-          />
+          <div className="flex w-full flex-col gap-2">
+            <SegmentedChoiceControl<LetterPosition>
+              theme={theme}
+              value={position}
+              options={[
+                {
+                  value: 'first',
+                  label: 'First letter',
+                  symbol: (
+                    <LetterPositionIcon position="first" themeId={theme.id} />
+                  ),
+                },
+                {
+                  value: 'anywhere',
+                  label: 'Anywhere',
+                  symbol: (
+                    <LetterPositionIcon
+                      position="anywhere"
+                      themeId={theme.id}
+                    />
+                  ),
+                },
+              ]}
+              showSymbolLabels={false}
+              onChange={(next) => {
+                if (next === 'anywhere' && pictureSet === 'mixed')
+                  setPictureSet('animals')
+                setPosition(next)
+              }}
+              ariaLabel="Missing letter position"
+            />
+            <SegmentedChoiceControl<AlphabetPictureSet>
+              theme={theme}
+              value={pictureSet}
+              options={[
+                ...(position === 'first'
+                  ? [
+                      {
+                        value: 'mixed' as const,
+                        label: 'Mixed pictures',
+                        icon: mixedIcon,
+                      },
+                    ]
+                  : []),
+                { value: 'animals', label: 'Animals', icon: animalsIcon },
+                ...COUNTRY_AND_INSECT_OPTIONS,
+              ]}
+              onChange={setPictureSet}
+              ariaLabel="Alphabet pictures"
+            />
+            <LetterCaseControl
+              theme={theme}
+              value={letterCase}
+              onChange={setLetterCase}
+            />
+          </div>
         }
         starMax={10}
       />
@@ -206,12 +220,29 @@ const AlphabetTester = (props: ActivityChoreProps) => {
           >
             <img
               src={currentImage}
-              alt="Identify the first letter"
+              alt={
+                maskedWord
+                  ? 'Identify the missing letter'
+                  : 'Identify the first letter'
+              }
               decoding="async"
               fetchPriority="high"
               className="h-full w-full object-contain"
             />
           </div>
+
+          {maskedWord && (
+            <div
+              className="w-full text-center text-3xl font-bold tracking-wider"
+              style={{
+                fontFamily: theme.fonts.heading,
+                color: theme.colors.text,
+                overflowWrap: 'anywhere',
+              }}
+            >
+              {letterCase === 'upper' ? maskedWord : maskedWord.toLowerCase()}
+            </div>
+          )}
 
           {/* Choice Buttons */}
           <div

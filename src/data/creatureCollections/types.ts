@@ -16,6 +16,8 @@ export type CreatureCollection =
 export type CountryKnowledge = {
   kind: 'country'
   name: string
+  capital: string
+  flagDescription: string
   image: string
   locationImage: string
   mapContinent: string

@@ -8,6 +8,43 @@
     opacity: 0;
   }
 }
+@keyframes whimsical-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+/* Cards rise into place; the first few follow one another down the list. */
+.whimsical-card {
+  animation: whimsical-card-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.whimsical-card:nth-child(2) {
+  animation-delay: 50ms;
+}
+.whimsical-card:nth-child(3) {
+  animation-delay: 100ms;
+}
+.whimsical-card:nth-child(n + 4) {
+  animation-delay: 150ms;
+}
+@keyframes whimsical-choice-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.08);
+  }
+}
+/* The yes / no choices pop in when a delete or reset asks for confirmation. */
+.standard-card-confirming-reset .whimsical-btn-utility {
+  animation: whimsical-choice-pop 260ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.standard-card-confirming-reset
+  .whimsical-btn-utility
+  + .whimsical-btn-utility {
+  animation-delay: 60ms;
+}
 .whimsical-card-exiting {
   animation: whimsical-poof 400ms ease-in forwards !important;
   pointer-events: none;
@@ -38,6 +75,18 @@
   background: #fce7f3 !important;
   color: #831843 !important;
   border-color: #c76598 !important;
+}
+@keyframes whimsical-icon-wiggle {
+  25% {
+    transform: rotate(-10deg) scale(1.08);
+  }
+  60% {
+    transform: rotate(8deg) scale(1.08);
+  }
+}
+/* Edit, delete and reset artwork wiggles when hovered or tapped. */
+.whimsical-btn-utility:is(:hover, :active):not(:disabled) img {
+  animation: whimsical-icon-wiggle 450ms ease-in-out;
 }
 @keyframes standard-card-spin {
   to {
@@ -84,6 +133,7 @@
   .whimsical-card,
   .whimsical-card-exiting,
   .whimsical-btn,
+  .whimsical-btn-utility img,
   .standard-card-spinner {
     animation: none !important;
     transition: none !important;

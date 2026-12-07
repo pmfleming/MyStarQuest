@@ -1,5 +1,6 @@
 import { memo, useId, type CSSProperties } from 'react'
 import type { ThemeId } from '../../ui/themeOptions'
+import type { SolarPhase } from '../../lib/solar'
 import {
   getWeatherLayer,
   getWeatherScenery,
@@ -48,32 +49,26 @@ function Precipitation({
         className={`weather-particle weather-particle--${kind}`}
         style={style}
       >
-        {kind === 'snow' ? (
-          <path
-            d={`M${x - 4} ${y}h8M${x} ${y - 4}v8M${x - 3} ${y - 3}l6 6M${x - 3} ${y + 3}l6-6`}
-            stroke="white"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-        ) : kind === 'hail' ? (
-          <circle
-            cx={x}
-            cy={y}
-            r={3 + (index % 2)}
-            fill="#edf9ff"
-            stroke="#a9cadf"
-          />
-        ) : (
-          <g
-            transform={`translate(${x} ${y}) rotate(${-12 - drift}) scale(.8)`}
-          >
-            <RainDrop
-              themeId={themeId}
-              frozen={kind === 'freezing-rain'}
-              sparkle={index % 8 === 0}
+        <g transform={`translate(${x} ${y}) scale(${front ? 0.84 : 0.44})`}>
+          {kind === 'snow' ? (
+            <path
+              d="M-4 0h8M0 -4v8M-3 -3l6 6M-3 3l6-6"
+              stroke="white"
+              strokeWidth="1.6"
+              strokeLinecap="round"
             />
-          </g>
-        )}
+          ) : kind === 'hail' ? (
+            <circle r={3} fill="#edf9ff" stroke="#a9cadf" />
+          ) : (
+            <g transform={`rotate(${-12 - drift}) scale(.45 .8)`}>
+              <RainDrop
+                themeId={themeId}
+                frozen={kind === 'freezing-rain'}
+                sparkle={index % 8 === 0}
+              />
+            </g>
+          )}
+        </g>
       </g>
     )
   })
@@ -84,6 +79,7 @@ function Precipitation({
       aria-hidden="true"
       data-weather-precipitation={visuals.precipitation}
       data-level={visuals.precipitationLevel}
+      data-depth={front ? 'near' : 'far'}
     >
       {particles}
     </svg>
@@ -92,10 +88,10 @@ function Precipitation({
 
 function ConditionsLayer({
   visuals,
-  scene,
+  showSun,
 }: {
   visuals: WeatherVisuals
-  scene: SceneName
+  showSun: boolean
 }) {
   const skyId = useId()
   if (!visuals.available) return null
@@ -108,7 +104,7 @@ function ConditionsLayer({
           <stop offset="1" stopColor="#ffc856" />
         </radialGradient>
       </defs>
-      {(scene === 'sunny' || scene === 'partly-cloudy') && (
+      {showSun && visuals.precipitationLevel === 0 && (
         <g
           fill="#ffe26d"
           stroke="#ffd044"
@@ -125,14 +121,12 @@ function ConditionsLayer({
           <circle cx="78" cy="65" r="27" fill={`url(#${skyId}-sun)`} />
         </g>
       )}
-      {(scene === 'partly-cloudy' || scene === 'partly-cloudy-night') && (
-        <g
-          style={{
-            filter: visuals.isDay ? undefined : 'brightness(.48) saturate(.7)',
-          }}
-        >
+      {visuals.cloudLevel > 0 && visuals.cloudLevel < 3 && (
+        <g className="weather-clouds">
           <image href={cloud} x="38" y="45" width="152" height="81" />
-          <image href={cloud} x="229" y="25" width="128" height="68" />
+          {visuals.cloudLevel === 2 && (
+            <image href={cloud} x="229" y="25" width="128" height="68" />
+          )}
         </g>
       )}
       {visuals.thunder && (
@@ -149,6 +143,7 @@ function ConditionsLayer({
 
 type WeatherSceneProps = {
   themeId: ThemeId
+  phase: SolarPhase
   scene: SceneName
   visuals: WeatherVisuals
   label: string
@@ -159,6 +154,7 @@ type WeatherSceneProps = {
 export const WeatherScene = memo(function WeatherScene({
   themeId,
   scene,
+  phase,
   visuals,
   label,
   decorative = false,
@@ -167,36 +163,41 @@ export const WeatherScene = memo(function WeatherScene({
   const windDuration = 8 - visuals.windLevel * 1.5
   const windGustCount = visuals.windLevel * 2
   const outfit = getWeatherOutfit(visuals)
-  const scenery = getWeatherScenery(themeId, scene)
-  const nightLandscape = scene.endsWith('night')
-  const dark = visuals.isDay || nightLandscape ? 0 : 0.48
+  const scenery = getWeatherScenery(themeId, scene, phase, visuals.cloudLevel)
   return (
     <div
       className="weather-scene"
       data-compact={compact}
       data-available={visuals.available}
       data-condition={scene}
+      data-phase={phase}
+      data-cloud-cover={visuals.cloudLevel}
       data-outfit-band={outfit.band}
       data-outfit-waterproof={outfit.waterproof}
       role={decorative ? undefined : 'img'}
       aria-label={
         decorative
           ? undefined
-          : `${label}${visuals.available ? `. Wearing ${outfit.description}.` : ''}`
+          : `${label}, ${phase}${visuals.available ? `. Wearing ${outfit.description}.` : ''}`
       }
       aria-hidden={decorative || undefined}
     >
-      <img
-        className="weather-layer weather-environment"
-        src={scenery.background}
-        alt=""
-        decoding="async"
-      />
       <div
-        className="weather-layer"
-        style={{ background: `rgba(14, 25, 62, ${dark})` }}
-      />
-      <ConditionsLayer visuals={visuals} scene={scene} />
+        className="weather-layer weather-landscape"
+        data-moonlit={scenery.moonlit}
+      >
+        <img
+          className="weather-layer weather-environment"
+          src={scenery.background}
+          alt=""
+          decoding="async"
+        />
+        <div className="weather-layer weather-skylight" />
+      </div>
+      <ConditionsLayer visuals={visuals} showSun={scenery.showSun} />
+      {visuals.fog && (
+        <div className="weather-layer weather-fog weather-fog--far" />
+      )}
       <Precipitation visuals={visuals} front={false} themeId={themeId} />
       {!compact && visuals.available && (
         <img
@@ -205,10 +206,7 @@ export const WeatherScene = memo(function WeatherScene({
           alt=""
         />
       )}
-      <div
-        className="weather-character-space"
-        style={{ filter: visuals.isDay ? undefined : 'brightness(.78)' }}
-      >
+      <div className="weather-character-space">
         <img
           className="weather-character"
           data-weather-character
@@ -229,7 +227,6 @@ export const WeatherScene = memo(function WeatherScene({
         className="weather-layer weather-foreground"
         src={scenery.foreground}
         alt=""
-        style={{ filter: dark ? `brightness(${1 - dark})` : undefined }}
       />
       <Precipitation visuals={visuals} front themeId={themeId} />
       {visuals.windLevel > 0 && (
@@ -252,7 +249,7 @@ export const WeatherScene = memo(function WeatherScene({
                   transform: `translateX(${(i % 2) * 245 - 20}px)`,
                 }}
               >
-                <g transform="scale(1.2)">
+                <g transform="scale(.68)">
                   <WindRibbon themeId={themeId} />
                 </g>
               </g>
@@ -260,7 +257,9 @@ export const WeatherScene = memo(function WeatherScene({
           ))}
         </svg>
       )}
-      {visuals.fog && <div className="weather-layer weather-fog" />}
+      {visuals.fog && (
+        <div className="weather-layer weather-fog weather-fog--near" />
+      )}
       {!visuals.available && (
         <span className="weather-unknown" aria-hidden="true">
           ?

@@ -1,4 +1,8 @@
-import type { WeatherGarment } from '../lib/weather/weatherVisuals'
+import type {
+  WeatherGarment,
+  WeatherLevel,
+} from '../lib/weather/weatherVisuals'
+import type { SolarPhase } from '../lib/solar'
 import type { ThemeId } from './themeOptions'
 import { createAssetResolver } from '../data/assetCatalog'
 import type { WeatherScene } from '../lib/weather/weatherConditions'
@@ -59,19 +63,35 @@ const scenery = {
   'heavy-snow': ['snow', 'snow'],
   windy: ['wind', 'wind'],
   hot: ['heat', 'heat'],
-  cold: ['ice', 'ice'],
+  cold: ['meadow', 'meadow'],
   'clear-night': ['night', 'night'],
   'partly-cloudy-night': ['night', 'night'],
   unavailable: ['meadow', 'meadow'],
 } as const satisfies Record<WeatherScene, readonly [string, string]>
 
-export function getWeatherScenery(theme: ThemeId, scene: WeatherScene) {
-  const [sky, ground] = scenery[scene]
+export function getWeatherScenery(
+  theme: ThemeId,
+  scene: WeatherScene,
+  phase: SolarPhase,
+  cloudLevel: WeatherLevel
+) {
+  const [landscape, foregroundType] = scenery[scene]
+  let sky = landscape
+  // The heat painting contains a midday sun; the night painting contains a moon.
+  if (['hot', 'windy', 'cold'].includes(scene) && cloudLevel === 3)
+    sky = 'cloud'
+  else if (sky === 'heat' && (phase !== 'day' || cloudLevel >= 2))
+    sky = 'meadow'
+  if (phase === 'night' && (sky === 'meadow' || sky === 'wind')) sky = 'night'
+  const ground =
+    sky === 'night' && foregroundType === 'meadow' ? 'night' : foregroundType
   return {
     background: asset(
       `${theme}/weather/${sky === 'meadow' ? 'environment' : 'landscapes/' + sky}.webp`
     ),
     foreground: ground === 'meadow' ? meadow : foreground(`${ground}.webp`),
+    moonlit: sky === 'night',
+    showSun: phase === 'day' && cloudLevel < 3 && sky !== 'heat',
   }
 }
 

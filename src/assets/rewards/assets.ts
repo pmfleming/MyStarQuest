@@ -5,6 +5,10 @@ import yoshiEggImage from './YoshiEgg.webp'
 import teeniepingImage from './teenieping.webp'
 import clawGameTeenieImage from './claw-game-teenie.webp'
 import clawGamePrincessImage from './claw-game-princess.webp'
+import magazinesTeenieImage from './magazines-teenie.webp'
+import magazinesPrincessImage from './magazines-princess.webp'
+import cardboardModelTeenieImage from './cardboard-model-teenie.webp'
+import cardboardModelPrincessImage from './cardboard-model-princess.webp'
 import stickerBookImage from '../teenie/prop/sticker.webp'
 import { getSpellingImage } from '../../data/spellingAssets'
 import type { ThemeId } from '../../ui/themeOptions'
@@ -21,6 +25,12 @@ const rewardImageOptions = [
   },
   { id: 'legoPokemon', label: 'LEGO Pokémon', image: legoPokemonImage },
   { id: 'clawGame', label: 'Claw game', image: clawGamePrincessImage },
+  { id: 'magazines', label: 'Magazines', image: magazinesPrincessImage },
+  {
+    id: 'cardboardModel',
+    label: 'Cardboard model',
+    image: cardboardModelPrincessImage,
+  },
   { id: 'stickerBook', label: 'Sticker book', image: stickerBookImage },
 ]
 
@@ -29,12 +39,15 @@ const rewardImages = new Map(
 )
 rewardImages.set('pinkPrincess', teeniepingImage)
 
+const teenieRewardImages = new Map([
+  ['clawGame', clawGameTeenieImage],
+  ['magazines', magazinesTeenieImage],
+  ['cardboardModel', cardboardModelTeenieImage],
+])
+
 export const getRewardImage = (imageKey = '', themeId: ThemeId = 'princess') =>
-  imageKey === 'clawGame'
-    ? themeId === 'teenie'
-      ? clawGameTeenieImage
-      : clawGamePrincessImage
-    : rewardImages.get(imageKey)
+  (themeId === 'teenie' ? teenieRewardImages.get(imageKey) : undefined) ??
+  rewardImages.get(imageKey)
 
 export const getRewardImageOptions = (themeId: ThemeId) =>
   rewardImageOptions.map((option) => ({

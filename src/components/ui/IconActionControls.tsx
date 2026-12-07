@@ -1,3 +1,4 @@
+import ArtworkMotionSource from './ArtworkMotionSource'
 import { AsyncButton } from './AsyncButton'
 import type { CSSProperties } from 'react'
 import type { Theme } from '../../contexts/ThemeContext'
@@ -32,24 +33,27 @@ export const StandardIconImage = ({
   className,
   style,
 }: StandardIconImageProps) => (
-  <img
-    src={src}
-    alt=""
-    aria-hidden="true"
-    className={className}
-    style={{
-      width,
-      height,
-      maxWidth: width,
-      maxHeight: height,
-      objectFit: fit,
-      objectPosition: 'center',
-      display: 'block',
-      flex: '0 0 auto',
-      opacity,
-      ...style,
-    }}
-  />
+  <picture style={{ display: 'contents' }}>
+    <ArtworkMotionSource src={src} />
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      className={className}
+      style={{
+        width,
+        height,
+        maxWidth: width,
+        maxHeight: height,
+        objectFit: fit,
+        objectPosition: 'center',
+        display: 'block',
+        flex: '0 0 auto',
+        opacity,
+        ...style,
+      }}
+    />
+  </picture>
 )
 
 type IconActionButtonProps = {

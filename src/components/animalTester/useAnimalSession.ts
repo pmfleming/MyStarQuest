@@ -18,6 +18,8 @@ import { useCreatureCollection } from './useCreatureCollection'
 
 export type AnimalMode = 'learn' | 'solo' | 'together'
 export type AnimalDifficulty = 'easy' | 'hard'
+export type CountryClue = 'outline' | 'capital'
+export type CountryAnswer = 'name' | 'flag' | 'capital'
 const CHOICE_ANIMATION_MS = 650
 const MIN_PROBLEMS = 1
 const MAX_PROBLEMS = 9
@@ -48,6 +50,7 @@ function useAnimalCatalog(
   mode: AnimalMode,
   totalProblems: number,
   animalIndex: number,
+  distinctCapitals: boolean,
   onReset: () => void
 ) {
   const [animalOrder, setAnimalOrder] = useState(() =>
@@ -89,7 +92,7 @@ function useAnimalCatalog(
 
   const answerChoices = useMemo(() => {
     if (!animal) return []
-    const alternatives = shuffle(
+    let alternatives = shuffle(
       catalog.filter(
         (candidate) =>
           candidate.name !== animal.name &&
@@ -99,9 +102,18 @@ function useAnimalCatalog(
             candidate.identity === animal.identity
           )
       )
-    ).slice(0, 2)
-    return shuffle([animal, ...alternatives])
-  }, [animal, catalog])
+    )
+    if (animal.kind === 'country' && distinctCapitals) {
+      const capitals = new Set([animal.capital])
+      alternatives = alternatives.filter((candidate) => {
+        if (candidate.kind !== 'country' || capitals.has(candidate.capital))
+          return false
+        capitals.add(candidate.capital)
+        return true
+      })
+    }
+    return shuffle([animal, ...alternatives.slice(0, 2)])
+  }, [animal, catalog, distinctCapitals])
 
   return {
     ...collection,
@@ -134,6 +146,8 @@ export function useAnimalSession({
   } = useActivityPersistence({ onComplete, onFail })
   const [mode, setMode] = useState<AnimalMode>('learn')
   const [difficulty, setDifficulty] = useState<AnimalDifficulty>('easy')
+  const [countryClue, setCountryClue] = useState<CountryClue>('outline')
+  const [countryAnswer, setCountryAnswer] = useState<CountryAnswer>('name')
   const [results, setResults] = useState<ActivityResult[]>([])
   const [round, setRound] = useState(EMPTY_ROUND)
   const { animalIndex, leavingChoice, dismissedChoices, answeredCorrectly } =
@@ -169,7 +183,13 @@ export function useAnimalSession({
     answerChoices,
     resetCatalog,
     changeCollection: selectCollection,
-  } = useAnimalCatalog(mode, totalProblems, animalIndex, resetPlayState)
+  } = useAnimalCatalog(
+    mode,
+    totalProblems,
+    animalIndex,
+    countryClue === 'capital' || countryAnswer === 'capital',
+    resetPlayState
+  )
   const isSetup = !isRunning && !isCompleted
   const { isSuccessState, isFinished } = getActivityOutcome({
     isCompleted,
@@ -274,6 +294,12 @@ export function useAnimalSession({
     },
     difficulty,
     setDifficulty,
+    setCountryClue: (clue: CountryClue) => {
+      setCountryClue(clue)
+      if (clue === 'capital' && countryAnswer === 'capital')
+        setCountryAnswer('name')
+    },
+    setCountryAnswer,
     results,
     isSetup,
     isSuccessState,
@@ -284,6 +310,8 @@ export function useAnimalSession({
       getTeachingFacts,
       mode,
       difficulty,
+      countryClue,
+      countryAnswer,
       animalIndex,
       isLastAnimal,
       answerChoices,

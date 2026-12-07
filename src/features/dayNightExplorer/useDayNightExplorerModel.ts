@@ -2,7 +2,7 @@ import { useExplorerSession } from './useExplorerSession'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useSolarTimes } from '../../contexts/SelectedDateContext'
 import type { Theme } from '../../contexts/ThemeContext'
-import { getSunPosition } from '../../lib/solar'
+import { getSunPosition, type SolarPhase } from '../../lib/solar'
 import { getSeason } from '../../lib/seasons'
 import {
   buildExplorerInstant,
@@ -29,6 +29,7 @@ import { getAgendaForDate } from '../../lib/calendarSchedule'
 type UseDayNightExplorerModelResult = {
   resetToNow: () => void
   weatherCity: ReturnType<typeof getExplorerCityOption>
+  weatherPhase: SolarPhase
   planet: {
     globeReady: boolean
     globeFailed: boolean
@@ -154,6 +155,7 @@ export default function useDayNightExplorerModel(
   return {
     resetToNow,
     weatherCity: calculationCity,
+    weatherPhase: solarTimes.phaseAtMinutes(clock.minutes),
     planet: {
       globeReady,
       globeFailed,

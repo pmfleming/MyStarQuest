@@ -9,6 +9,7 @@ const choreArtworks: ChoreArtwork[] = [
   { id: 'writing', label: 'Writing', role: 'writing' },
   { id: 'practicePiano', label: 'Practice piano', role: 'practicePiano' },
   { id: 'practiceJudo', label: 'Practice judo', role: 'practiceJudo' },
+  { id: 'schoolHomework', label: 'Do school homework', role: 'schoolHomework' },
   { id: 'bravePrincess', label: 'Brave princess', role: 'brave' },
   {
     id: 'gettingDressedQuickly',

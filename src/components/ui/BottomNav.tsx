@@ -1,4 +1,5 @@
 import { AsyncButton } from './AsyncButton'
+import ArtworkMotionSource from './ArtworkMotionSource'
 import { useContext } from 'react'
 import { TabPreloadContext } from '../../contexts/ActivityTabContext'
 import { useNavigate } from 'react-router-dom'
@@ -22,6 +23,7 @@ const BottomNav = ({ theme, activeTabId }: BottomNavProps) => {
 
   return (
     <nav
+      className="msq-bottom-nav"
       aria-label="Primary tabs"
       style={{
         ...getFloatingSurfaceStyle(theme, { bottom: '24px' }, 12),
@@ -67,19 +69,22 @@ const BottomNav = ({ theme, activeTabId }: BottomNavProps) => {
               padding: 0,
             }}
           >
-            <img
-              src={getTabIcon(tab.id, theme.id)}
-              alt=""
-              aria-hidden="true"
-              style={{
-                width: `${uiTokens.topIconSize}px`,
-                height: `${uiTokens.topIconSize}px`,
-                objectFit: 'contain',
-                filter: isActive
-                  ? 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25))'
-                  : 'none',
-              }}
-            />
+            <picture style={{ display: 'contents' }}>
+              <ArtworkMotionSource src={getTabIcon(tab.id, theme.id)} />
+              <img
+                src={getTabIcon(tab.id, theme.id)}
+                alt=""
+                aria-hidden="true"
+                style={{
+                  width: `${uiTokens.topIconSize}px`,
+                  height: `${uiTokens.topIconSize}px`,
+                  objectFit: 'contain',
+                  filter: isActive
+                    ? 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25))'
+                    : 'none',
+                }}
+              />
+            </picture>
           </AsyncButton>
         )
       })}

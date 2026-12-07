@@ -1,0 +1,65 @@
+.letter-position-icon {
+  --tile-edge: #89558e;
+  --tile-fill: #eed5fa;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 40px;
+  vertical-align: middle;
+}
+
+.letter-position-icon[data-theme='princess'] {
+  --tile-edge: #926027;
+  --tile-fill: #ffe3a2;
+}
+
+.letter-position-tile,
+.letter-position-gap {
+  width: 23px;
+  height: 24px;
+  box-sizing: border-box;
+}
+
+.letter-position-tile {
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--tile-edge);
+  border-radius: 6px;
+  background: linear-gradient(#fffdf9, var(--tile-fill));
+  box-shadow: inset 0 -2px 0 #0001;
+  color: var(--tile-edge);
+  font:
+    800 17px/1 system-ui,
+    sans-serif;
+}
+
+.letter-position-gap {
+  position: relative;
+  border-bottom: 4px solid currentColor;
+  border-radius: 2px;
+}
+
+.letter-position-gap img {
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  width: 34px;
+  max-width: none;
+  height: 32px;
+  object-fit: contain;
+  transform: translateX(-50%);
+}
+
+.letter-position-arrows {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  padding: 0 1px;
+  border-radius: 5px;
+  background: var(--tile-fill);
+  color: var(--tile-edge);
+  font:
+    bold 16px/12px system-ui,
+    sans-serif;
+  transform: translateX(-50%);
+}

@@ -39,6 +39,50 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/tests/fixtures/time-explorer.html')
 })
 
+test('lights the same rain at the selected city’s local solar time', async ({
+  page,
+}) => {
+  const instant = new Date('2026-12-06T15:45:00Z')
+  await page.clock.setFixedTime(instant)
+  await page.route('https://api.open-meteo.com/**', (route) =>
+    route.fulfill({
+      json: {
+        current: {
+          time: instant.getTime() / 1000,
+          weather_code: 63,
+          temperature_2m: 16,
+          wind_speed_10m: 0,
+          rain: 3,
+          showers: 0,
+          snowfall: 0,
+          is_day: 1,
+        },
+      },
+    })
+  )
+  await page.reload()
+  await page.getByRole('button', { name: 'Show globe', exact: true }).click()
+  await page.getByRole('button', { name: /^Show weather:/ }).click()
+  for (const [city, phase] of [
+    ['Amsterdam', 'sunset'],
+    ['Dublin', 'day'],
+    ['Taipei', 'night'],
+  ] as const) {
+    await page.getByRole('button', { name: `Show ${city} view` }).click()
+    const scene = page
+      .getByRole('region', { name: `Weather in ${city}` })
+      .locator('.weather-scene')
+    await expect(scene).toHaveAttribute('data-phase', phase)
+    await expect(scene).toHaveAttribute('data-condition', 'rain')
+    await expect(
+      scene.locator('[data-weather-garment="rain-jacket"]')
+    ).toBeVisible()
+    await expect(
+      scene.locator('[data-weather-precipitation="rain"]')
+    ).toHaveCount(2)
+  }
+})
+
 test('holding the thermometer repeats until release without an extra step', async ({
   page,
 }) => {

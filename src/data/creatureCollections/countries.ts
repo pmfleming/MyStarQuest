@@ -86,6 +86,8 @@ const catalog: CountryKnowledge[] = roster.map(
     return {
       kind: 'country',
       name,
+      capital,
+      flagDescription,
       image: flag,
       locationImage: asset('locations', 'webp'),
       mapContinent,

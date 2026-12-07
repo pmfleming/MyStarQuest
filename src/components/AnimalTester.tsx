@@ -1,12 +1,14 @@
-import { useState, type CSSProperties } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import PicturePortrait from './animalTester/PicturePortrait'
 import { usePictureGestures } from './animalTester/usePictureGestures'
 import {
   useAnimalSession,
   type AnimalMode,
   type AnimalDifficulty,
+  type CountryAnswer,
 } from './animalTester/useAnimalSession'
 import {
+  COUNTRY_OPTION_IMAGES,
   CREATURE_MODE_IMAGES,
   CREATURE_COLLECTIONS,
   creatureLabel,
@@ -62,6 +64,35 @@ const ANIMAL_DIFFICULTIES: CrownDifficultyOption<AnimalDifficulty>[] = [
   { value: 'easy', label: 'Easy', crowns: 1 },
   { value: 'hard', label: 'Hard', crowns: 2 },
 ]
+
+function SoloOptionsReveal({
+  expanded,
+  children,
+}: {
+  expanded: boolean
+  children: ReactNode
+}) {
+  return (
+    <div
+      className="animal-difficulty-reveal"
+      data-expanded={expanded}
+      aria-hidden={!expanded}
+      inert={!expanded}
+    >
+      <div>
+        <div
+          style={{
+            display: 'grid',
+            gap: uiTokens.panelStackGap,
+            paddingTop: uiTokens.panelStackGap,
+          }}
+        >
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 const FactCard = ({
   fact,
@@ -287,10 +318,38 @@ const AnimalPlayContent = (props: AnimalPlayContentProps) => {
     <AnimalGuessingRound
       key={`${animal.kind}-${animal.name}-${animalIndex}-${mode}`}
       {...props}
-      facts={playFacts}
+      facts={
+        mode === 'solo' && animal.kind === 'country'
+          ? playFacts.filter(
+              (fact) => fact.label === props.countryClue.toUpperCase()
+            )
+          : playFacts
+      }
       onCycleComparison={cycleComparison}
     />
   )
+}
+
+function getChoiceContent(
+  choice: CatalogAnimal,
+  difficulty: AnimalDifficulty,
+  countryAnswer: CountryAnswer
+) {
+  if (choice.kind === 'country') {
+    if (countryAnswer === 'flag')
+      return { label: choice.flagDescription, text: '', image: choice.image }
+    const text = countryAnswer === 'capital' ? choice.capital : choice.name
+    return { label: text, text, image: undefined }
+  }
+  const text = creatureDisplayName(choice)
+  return {
+    label: text,
+    text,
+    image:
+      choice.kind === 'prehistoric' && difficulty === 'hard'
+        ? choice.realisticImage
+        : choice.image,
+  }
 }
 
 function SoloAnswerChoices({
@@ -301,6 +360,7 @@ function SoloAnswerChoices({
   leavingChoice,
   answeredCorrectly,
   difficulty,
+  countryAnswer,
   onSoloChoice,
 }: AnimalPlayContentProps) {
   return (
@@ -316,6 +376,7 @@ function SoloAnswerChoices({
       {answerChoices
         .filter((choice) => !dismissedChoices.includes(choice.name))
         .map((choice) => {
+          const content = getChoiceContent(choice, difficulty, countryAnswer)
           const isWrong = leavingChoice === choice.name
           const isCorrect = answeredCorrectly && choice.name === animal.name
           const borderColor = isCorrect
@@ -335,7 +396,7 @@ function SoloAnswerChoices({
               type="button"
               onClick={() => onSoloChoice(choice)}
               disabled={Boolean(leavingChoice) || answeredCorrectly}
-              aria-label={creatureDisplayName(choice)}
+              aria-label={content.label}
               style={{
                 minHeight: choice.kind === 'country' ? 64 : 126,
                 padding: 5,
@@ -350,19 +411,15 @@ function SoloAnswerChoices({
                 animation,
               }}
             >
-              {choice.kind !== 'country' && (
+              {content.image && (
                 <img
-                  src={
-                    choice.kind === 'prehistoric' && difficulty === 'hard'
-                      ? choice.realisticImage
-                      : choice.image
-                  }
+                  src={content.image}
                   decoding="async"
                   alt=""
                   style={{ width: '100%', height: 84, objectFit: 'contain' }}
                 />
               )}
-              {creatureDisplayName(choice)}
+              {content.text}
               {isCorrect ? ' \u2713' : isWrong ? ' \u2715' : ''}
             </button>
           )
@@ -421,35 +478,38 @@ function AnimalGuessingRound(
         )
       )}
       {mode === 'solo' && <SoloAnswerChoices {...props} />}
-      <div className="activity-inline-action-row animal-guessing-navigation">
-        {(['previous', 'next'] as const).map((direction) => (
-          <AnimalNavigationButton
-            key={direction}
-            direction={direction}
-            label={
-              direction === 'previous'
-                ? atEnd
-                  ? 'Last clue'
-                  : 'Previous clue'
-                : nextLabel
-            }
-            theme={theme}
-            onClick={
-              direction === 'previous'
-                ? () => setStep((value) => Math.max(firstStep, value - 1))
-                : atEnd
-                  ? onNext
-                  : () => setStep((value) => Math.min(facts.length, value + 1))
-            }
-            disabled={
-              answeredCorrectly ||
-              (direction === 'previous'
-                ? step === firstStep
-                : mode === 'solo' && lastClue)
-            }
-          />
-        ))}
-      </div>
+      {(mode === 'together' || facts.length > 1) && (
+        <div className="activity-inline-action-row animal-guessing-navigation">
+          {(['previous', 'next'] as const).map((direction) => (
+            <AnimalNavigationButton
+              key={direction}
+              direction={direction}
+              label={
+                direction === 'previous'
+                  ? atEnd
+                    ? 'Last clue'
+                    : 'Previous clue'
+                  : nextLabel
+              }
+              theme={theme}
+              onClick={
+                direction === 'previous'
+                  ? () => setStep((value) => Math.max(firstStep, value - 1))
+                  : atEnd
+                    ? onNext
+                    : () =>
+                        setStep((value) => Math.min(facts.length, value + 1))
+              }
+              disabled={
+                answeredCorrectly ||
+                (direction === 'previous'
+                  ? step === firstStep
+                  : mode === 'solo' && lastClue)
+              }
+            />
+          ))}
+        </div>
+      )}
     </section>
   )
 }
@@ -477,6 +537,8 @@ const AnimalTester = (props: ActivityChoreProps) => {
     setMode,
     difficulty,
     setDifficulty,
+    setCountryClue,
+    setCountryAnswer,
     results,
     isSetup,
     isSuccessState,
@@ -487,7 +549,11 @@ const AnimalTester = (props: ActivityChoreProps) => {
   } = useAnimalSession(props)
   const presentation = CREATURE_COLLECTIONS[collection]
   const collectionLabel = presentation.singular
-  const modeImages = CREATURE_MODE_IMAGES[collection]
+  const countryIcons = COUNTRY_OPTION_IMAGES[theme.id]
+  const modeImages =
+    collection === 'countries'
+      ? countryIcons.modes
+      : CREATURE_MODE_IMAGES[collection]
   usePrimaryActionImage(presentation.actionImage)
   const themeStyle: CSSProperties & Record<`--animal-${string}`, string> = {
     '--animal-primary': theme.colors.primary,
@@ -513,24 +579,56 @@ const AnimalTester = (props: ActivityChoreProps) => {
         onChange={setMode}
         ariaLabel={`${collectionLabel} game mode`}
       />
-      <div
-        className="animal-difficulty-reveal"
-        data-expanded={mode === 'solo'}
-        aria-hidden={mode !== 'solo'}
-        inert={mode !== 'solo'}
+      <SoloOptionsReveal
+        expanded={mode === 'solo' && collection !== 'countries'}
       >
-        <div>
-          <div style={{ paddingTop: uiTokens.panelStackGap }}>
-            <CrownDifficultyControl
-              theme={theme}
-              value={difficulty}
-              options={ANIMAL_DIFFICULTIES}
-              onChange={setDifficulty}
-              ariaLabel={`${collectionLabel} difficulty`}
-            />
-          </div>
-        </div>
-      </div>
+        <CrownDifficultyControl
+          theme={theme}
+          value={difficulty}
+          options={ANIMAL_DIFFICULTIES}
+          onChange={setDifficulty}
+          ariaLabel={`${collectionLabel} difficulty`}
+        />
+      </SoloOptionsReveal>
+      <SoloOptionsReveal
+        expanded={mode === 'solo' && collection === 'countries'}
+      >
+        <SegmentedChoiceControl
+          theme={theme}
+          ariaLabel="Country clue"
+          value={playProps.countryClue}
+          onChange={setCountryClue}
+          options={[
+            {
+              value: 'outline',
+              label: 'Show the outline',
+              icon: countryIcons.outline,
+            },
+            {
+              value: 'capital',
+              label: 'Show the capital',
+              icon: countryIcons.capital,
+            },
+          ]}
+        />
+        <SegmentedChoiceControl
+          theme={theme}
+          ariaLabel="Country answer"
+          className="country-answer-options"
+          value={playProps.countryAnswer}
+          onChange={setCountryAnswer}
+          options={[
+            { value: 'name', label: 'Guess by name', icon: countryIcons.name },
+            { value: 'flag', label: 'Guess by flag', icon: countryIcons.flag },
+            {
+              value: 'capital',
+              label: 'Guess by capital',
+              icon: countryIcons.capital,
+              disabled: playProps.countryClue !== 'outline',
+            },
+          ]}
+        />
+      </SoloOptionsReveal>
     </div>
   )
 

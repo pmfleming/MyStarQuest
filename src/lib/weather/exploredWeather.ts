@@ -1,5 +1,9 @@
 import type { WeatherConditions } from './weatherConditions'
-import { getWeatherWindLevel, type WeatherVisuals } from './weatherVisuals'
+import {
+  getWeatherWindLevel,
+  type WeatherLevel,
+  type WeatherVisuals,
+} from './weatherVisuals'
 
 export const skyStages = [
   'clear',
@@ -14,6 +18,7 @@ export type WeatherSettings = {
   temperature: number
   windSpeed: number
   sky: SkyStage
+  cloudLevel?: WeatherLevel
 }
 
 export function getSkyStage(visuals: WeatherVisuals): SkyStage {
@@ -34,19 +39,14 @@ const rainfall: Record<SkyStage, number> = {
   heavy: 8,
 }
 
-function explorerWeatherCode(
-  sky: SkyStage,
-  temperature: number,
-  wind: number,
-  coolNight: boolean
-) {
+function explorerWeatherCode(sky: SkyStage, temperature: number, wind: number) {
   switch (sky) {
     case 'clear':
       return 0
     case 'mist':
       return 45
     case 'cloudy':
-      return coolNight || wind === 0 ? 2 : 3
+      return wind === 0 ? 2 : 3
     case 'light':
       if (temperature <= -3) return 71
       return temperature <= 0 ? 56 : 51
@@ -59,20 +59,22 @@ function explorerWeatherCode(
   }
 }
 
-// These are explorer scene combinations. Live weather keeps the provider's sky and time of day.
-export function getExploredConditions({
-  temperature,
-  windSpeed,
-  sky,
-}: WeatherSettings): WeatherConditions {
+export function getExploredConditions(
+  { temperature, windSpeed, sky, cloudLevel }: WeatherSettings,
+  isDay: boolean
+): WeatherConditions {
   const wind = getWeatherWindLevel(windSpeed)
-  const coolNight = temperature > 5 && temperature <= 10 && wind <= 1
   const mixed = temperature > 0 && temperature <= 2
   return {
-    weatherCode: explorerWeatherCode(sky, temperature, wind, coolNight),
+    // WMO codes 0–3 describe dry sky cover. Keep the observed cover when
+    // the thermometer is the only control being adjusted.
+    weatherCode:
+      cloudLevel !== undefined && (sky === 'clear' || sky === 'cloudy')
+        ? cloudLevel
+        : explorerWeatherCode(sky, temperature, wind),
     temperature,
     windSpeed,
-    isDay: !(coolNight && (sky === 'clear' || sky === 'cloudy')),
+    isDay,
     rain: temperature > 0 ? rainfall[sky] : 0,
     showers: 0,
     snowfall: rainfall[sky] > 0 && mixed ? 0.1 : 0,

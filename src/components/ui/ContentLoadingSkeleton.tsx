@@ -16,7 +16,8 @@ export default function ContentLoadingSkeleton({
         {[0, 1, 2].map((row) => (
           <div
             key={row}
-            className="flex h-28 items-center gap-4 rounded-3xl border border-current/10 bg-current/5 p-4"
+            style={{ animationDelay: `${row * 150}ms` }}
+            className="flex h-28 animate-pulse items-center gap-4 rounded-3xl border border-current/10 bg-current/5 p-4 motion-reduce:animate-none"
           >
             <div className="size-16 shrink-0 rounded-2xl bg-current/10" />
             <div className="flex flex-1 flex-col gap-3">

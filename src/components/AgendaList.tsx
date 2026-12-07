@@ -1,3 +1,4 @@
+import ArtworkMotionSource from './ui/ArtworkMotionSource'
 import type { CSSProperties } from 'react'
 import type { Theme } from '../contexts/ThemeContext'
 import AgendaTime from './AgendaTime'
@@ -109,13 +110,16 @@ export default function AgendaList({
                 )}
                 <div className="day-agenda__details">
                   {image && (
-                    <img
-                      className="day-agenda__image"
-                      src={image}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <picture style={{ display: 'contents' }}>
+                      <ArtworkMotionSource src={image} />
+                      <img
+                        className="day-agenda__image"
+                        src={image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
                   )}
                   <AgendaTitle title={title} />
                   {subtitle && (

@@ -1,4 +1,4 @@
-import { ANIMAL_ASSETS } from './animalAssets'
+import { PICTURE_WORD_SETS } from './pictureWordSets'
 import { createAssetCatalog, type NamedAsset } from './assetCatalog'
 
 const teenieModules = import.meta.glob<string>(
@@ -10,11 +10,12 @@ const pokemonModules = import.meta.glob<string>(
   { eager: true, import: 'default' }
 )
 
-export type SpellingWordSetId = 'teenie' | 'animals' | 'pokemon'
+export type SpellingWordSetId =
+  'teenie' | 'pokemon' | keyof typeof PICTURE_WORD_SETS
 
 export const SPELLING_WORD_SETS: Record<SpellingWordSetId, NamedAsset[]> = {
   teenie: createAssetCatalog(teenieModules).assets,
-  animals: ANIMAL_ASSETS,
+  ...PICTURE_WORD_SETS,
   pokemon: createAssetCatalog(pokemonModules, (name) =>
     name.replace(/^grrowlithe$/i, 'growlithe')
   ).assets,

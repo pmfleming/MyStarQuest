@@ -64,7 +64,8 @@ const TimeExplorerPage = () => {
   const weather = useCurrentWeather(explorer.weatherCity)
   const exploration = useWeatherExploration(
     explorer.weatherCity.id,
-    weather.data
+    weather.data,
+    explorer.weatherPhase
   )
   const resetToNow = () => {
     explorer.resetToNow()

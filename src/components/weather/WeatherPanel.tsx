@@ -29,8 +29,8 @@ export default memo(function WeatherPanel({
   const { data, loading, error, stale } = weather
   const description = exploration.isExploring
     ? `Your weather: ${getExplorationDescription(exploration)}`
-    : data
-      ? getWeatherDescription(data)
+    : exploration.conditions
+      ? getWeatherDescription(exploration.conditions)
       : loading
         ? 'Finding today’s weather…'
         : 'Weather unavailable'
@@ -49,6 +49,7 @@ export default memo(function WeatherPanel({
       <WeatherScene
         themeId={theme.id}
         scene={exploration.scene}
+        phase={exploration.phase}
         visuals={exploration.visuals}
         label={`${theme.id === 'princess' ? 'Princess' : 'Heartsping'} outdoors: ${description}`}
       />

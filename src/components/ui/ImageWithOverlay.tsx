@@ -1,5 +1,6 @@
 import type { CSSProperties, ImgHTMLAttributes } from 'react'
 import { artworkSrcSet } from '../../ui/responsiveArtwork'
+import ArtworkMotionSource from './ArtworkMotionSource'
 
 type Props = ImgHTMLAttributes<HTMLImageElement> & {
   overlayImage?: string
@@ -28,13 +29,16 @@ export default function ImageWithOverlay({
         position: 'relative',
       }}
     >
-      <img
-        srcSet={artworkSrcSet(imageProps.src)}
-        sizes="100vw"
-        {...imageProps}
-        alt={alt}
-        style={imageStyle}
-      />
+      <picture style={{ display: 'contents' }}>
+        <ArtworkMotionSource src={imageProps.src} />
+        <img
+          srcSet={artworkSrcSet(imageProps.src)}
+          sizes="100vw"
+          {...imageProps}
+          alt={alt}
+          style={imageStyle}
+        />
+      </picture>
       {overlayImage && (
         <img
           src={overlayImage}

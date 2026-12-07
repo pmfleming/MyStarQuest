@@ -2,7 +2,10 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import ChoreCreationFlow from '../../src/pages/ChoreCreationFlow'
 import { ThemeContext, themes } from '../../src/contexts/ThemeContext'
-import { getChoreImage } from '../../src/assets/chores/assets'
+import {
+  getChoreImage,
+  getChoreImageOptions,
+} from '../../src/assets/chores/assets'
 import { getMealImage } from '../../src/ui/choreOverviewAssets'
 
 afterEach(() => {
@@ -59,9 +62,19 @@ it.each([
   { themeId: 'princess', title: 'Practice judo', imageKey: 'practiceJudo' },
   { themeId: 'teenie', title: 'Practice piano', imageKey: 'practicePiano' },
   { themeId: 'teenie', title: 'Practice judo', imageKey: 'practiceJudo' },
+  {
+    themeId: 'princess',
+    title: 'Do school homework',
+    imageKey: 'schoolHomework',
+  },
+  {
+    themeId: 'teenie',
+    title: 'Do school homework',
+    imageKey: 'schoolHomework',
+  },
 ] as const)(
-  'creates $title with the $themeId artwork and standard chore settings',
-  ({ themeId, title, imageKey }) => {
+  'selects $title as $themeId artwork inside a standard chore',
+  async ({ themeId, title, imageKey }) => {
     const onSave = vi.fn()
     const theme = themes[themeId]
     render(
@@ -76,18 +89,28 @@ it.each([
         />
       </ThemeContext.Provider>
     )
-    const choice = screen.getByRole('button', { name: title, exact: true })
-    expect(choice.querySelector('img')).toHaveAttribute(
-      'src',
-      getChoreImage(imageKey, themeId)
+    expect(
+      screen.queryByRole('button', { name: title, exact: true })
+    ).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Standard Chore' }))
+    const choreName = 'After school'
+    fireEvent.change(screen.getByRole('textbox', { name: 'Chore name' }), {
+      target: { value: choreName },
+    })
+    const index = getChoreImageOptions(themeId).findIndex(
+      (option) => option.id === imageKey
     )
-    fireEvent.click(choice)
-    expect(screen.getByRole('textbox', { name: 'Chore name' })).toHaveValue(
-      title
-    )
+    for (let step = 0; step < index; step++) {
+      await act(async () =>
+        fireEvent.click(screen.getByRole('button', { name: /^Next: / }))
+      )
+    }
+    expect(
+      screen.getByLabelText(`Selected: ${title}`).querySelector('img')
+    ).toHaveAttribute('src', getChoreImage(imageKey, themeId))
     fireEvent.click(screen.getByRole('button', { name: 'Save', exact: true }))
     expect(onSave).toHaveBeenCalledExactlyOnceWith('standard', {
-      title,
+      title: choreName,
       imageKey,
       starValue: 1,
       schoolDayEnabled: true,

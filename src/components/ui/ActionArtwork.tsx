@@ -1,16 +1,22 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { uiTokens } from '../../tokens'
+import ArtworkMotionSource from './ArtworkMotionSource'
 import './actionArtwork.css'
 
-export const ActionImage = ({ src }: { src: string | undefined }) => (
-  <img
-    src={src}
-    alt=""
-    aria-hidden="true"
-    decoding="async"
-    className="h-6 w-6 object-contain"
-  />
-)
+export const ActionImage = ({ src }: { src: string | undefined }) => {
+  return (
+    <picture style={{ display: 'contents' }}>
+      <ArtworkMotionSource src={src} />
+      <img
+        src={src}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className="h-6 w-6 object-contain"
+      />
+    </picture>
+  )
+}
 
 export const ActionArtwork = ({
   children,
