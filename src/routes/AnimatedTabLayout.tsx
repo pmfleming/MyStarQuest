@@ -22,7 +22,7 @@ type TabTransitionStyle = CSSProperties & {
 const AnimatedTabLayout = () => {
   const { theme } = useTheme()
   const location = useLocation()
-  const { isNativePlatform, browserFrameHeight } = useDeviceFrame()
+  const { layout, browserFrameHeight } = useDeviceFrame()
   const activeTabId = getTabIdForPath(location.pathname)
   const outlet = useOutlet()
   const resetChores = useRef<(() => Promise<void>) | null>(null)
@@ -48,7 +48,7 @@ const AnimatedTabLayout = () => {
     <ResetChoresContext value={resetChores}>
       <AppDeviceFrame
         theme={theme}
-        isNativePlatform={isNativePlatform}
+        layout={layout}
         browserFrameHeight={browserFrameHeight}
       >
         <div className="relative min-h-0 flex-1 overflow-hidden">

@@ -124,7 +124,7 @@ function Demo() {
       <div className="demo-phone">
         <AppDeviceFrame
           theme={theme}
-          isNativePlatform={false}
+          layout="framed"
           browserFrameHeight={Math.max(580, window.innerHeight - 180)}
           contentStyle={{ overflowY: 'auto' }}
         >

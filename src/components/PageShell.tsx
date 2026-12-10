@@ -46,7 +46,7 @@ const PageShell = ({
 }: PageShellProps) => {
   const navigate = useNavigate()
   const navigation = useAsyncAction<'navigate'>()
-  const { isNativePlatform, browserFrameHeight } = useDeviceFrame()
+  const { layout, browserFrameHeight } = useDeviceFrame()
   const touchStartRef = useRef<{ x: number; y: number } | null>(null)
   const { headerRef, progress, onScroll } = useScrollHeader(
     uiTokens.floatingNavHeight
@@ -90,7 +90,7 @@ const PageShell = ({
   return (
     <AppDeviceFrame
       theme={theme}
-      isNativePlatform={isNativePlatform}
+      layout={layout}
       browserFrameHeight={browserFrameHeight}
     >
       {title && (
