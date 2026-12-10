@@ -20,6 +20,8 @@ type StarInfoBoxProps = {
 // Animation timing constants
 const PHASE_DURATION = 1800 // ms for both swarm out AND gather back
 const PAUSE_DURATION = 500 // ms pause between swarm and gather
+const SPAWN_INTERVAL = 35 // ms between one mini star appearing and the next
+const SWARM_STAGGER = 12 // extra ms before each successive star flies out
 
 type StarState = 'hidden' | 'swarming' | 'swarmed' | 'gathering' | 'gathered'
 type HeroState = 'hidden' | 'growing' | 'pulsing'
@@ -85,6 +87,10 @@ const MiniStar = ({
   index: number
 }) => {
   const transition = STAR_TRANSITIONS[starState]
+  // While swarming, each star appears SPAWN_INTERVAL after the previous one
+  // (an instant opacity transition with a delay) and then flies out. CSS
+  // staggers this, so React renders the swarm once instead of every 35 ms.
+  const swarming = starState === 'swarming'
 
   return (
     <span
@@ -99,11 +105,19 @@ const MiniStar = ({
         transform:
           transition.transform ??
           `translate(${targetPos.x}px, ${targetPos.y}px) rotate(${targetPos.rot}deg) scale(1)`,
-        transitionProperty: transition.property,
-        transitionDuration: transition.duration,
-        transitionTimingFunction: transition.timingFunction,
+        transitionProperty: swarming
+          ? `${transition.property}, opacity`
+          : transition.property,
+        transitionDuration: swarming
+          ? `${transition.duration}, 0s`
+          : transition.duration,
+        transitionTimingFunction: swarming
+          ? `${transition.timingFunction}, linear`
+          : transition.timingFunction,
         opacity: transition.opacity,
-        transitionDelay: starState === 'swarming' ? `${index * 12}ms` : '0ms',
+        transitionDelay: swarming
+          ? `${index * (SPAWN_INTERVAL + SWARM_STAGGER)}ms, ${index * SPAWN_INTERVAL}ms`
+          : '0ms',
         zIndex: 20,
       }}
     >
@@ -117,7 +131,7 @@ const MiniStar = ({
   )
 }
 
-type Animation = { phase: StarState; spawned: number; count: number }
+type Animation = { phase: StarState; count: number }
 
 const starPositions = Array.from({ length: 50 }, (_, i) => {
   const goldenAngle = 137.508
@@ -138,13 +152,10 @@ const starPositions = Array.from({ length: 50 }, (_, i) => {
 function useStarAnimation(totalStars: number) {
   const [animation, setAnimation] = useState<Animation>({
     phase: 'hidden',
-    spawned: 0,
     count: totalStars,
   })
-  const spawnTimer = useRef<ReturnType<typeof setInterval>>(undefined)
   const phaseTimers = useRef(new Set<ReturnType<typeof setTimeout>>())
   const cancel = useCallback(() => {
-    clearInterval(spawnTimer.current)
     phaseTimers.current.forEach(clearTimeout)
     phaseTimers.current.clear()
   }, [])
@@ -152,31 +163,26 @@ function useStarAnimation(totalStars: number) {
   const replay = useCallback(() => {
     cancel()
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      setAnimation({ phase: 'gathered', spawned: 0, count: totalStars })
+      setAnimation({ phase: 'gathered', count: totalStars })
       return
     }
     const visualCount = Math.max(1, Math.min(totalStars, 50))
-    setAnimation({ phase: 'hidden', spawned: 0, count: totalStars })
-    let spawned = 0
-    spawnTimer.current = setInterval(() => {
-      spawned += 1
-      setAnimation({ phase: 'swarming', spawned, count: totalStars })
-      if (spawned < visualCount) return
-      clearInterval(spawnTimer.current)
-      // All deadlines share the end of spawning; no nested phase callbacks.
-      const phases: [StarState, number][] = [
-        ['swarmed', PHASE_DURATION],
-        ['gathering', PHASE_DURATION + PAUSE_DURATION],
-        ['gathered', 2 * PHASE_DURATION + PAUSE_DURATION + 100],
-      ]
-      for (const [phase, delay] of phases) {
-        const timer = setTimeout(() => {
-          phaseTimers.current.delete(timer)
-          setAnimation({ phase, spawned, count: totalStars })
-        }, delay)
-        phaseTimers.current.add(timer)
-      }
-    }, 35)
+    setAnimation({ phase: 'hidden', count: totalStars })
+    // The last star appears at spawnEnd; later phases share that deadline.
+    const spawnEnd = visualCount * SPAWN_INTERVAL
+    const phases: [StarState, number][] = [
+      ['swarming', SPAWN_INTERVAL],
+      ['swarmed', spawnEnd + PHASE_DURATION],
+      ['gathering', spawnEnd + PHASE_DURATION + PAUSE_DURATION],
+      ['gathered', spawnEnd + 2 * PHASE_DURATION + PAUSE_DURATION + 100],
+    ]
+    for (const [phase, delay] of phases) {
+      const timer = setTimeout(() => {
+        phaseTimers.current.delete(timer)
+        setAnimation({ phase, count: totalStars })
+      }, delay)
+      phaseTimers.current.add(timer)
+    }
   }, [totalStars, cancel])
 
   useEffect(() => {
@@ -196,7 +202,7 @@ const StarInfoBox = ({
   childName,
   avatarControl,
 }: StarInfoBoxProps) => {
-  const { phase, spawned, count, replay } = useStarAnimation(totalStars)
+  const { phase, count, replay } = useStarAnimation(totalStars)
   const heroState = STAR_TRANSITIONS[phase].hero
   const visualCount = Math.max(1, Math.min(count, 50))
   const countReady = phase === 'gathered' && count === totalStars
@@ -260,7 +266,7 @@ const StarInfoBox = ({
               key={i}
               index={i}
               targetPos={position}
-              starState={i < spawned ? phase : 'hidden'}
+              starState={phase}
             />
           ))}
           <span
