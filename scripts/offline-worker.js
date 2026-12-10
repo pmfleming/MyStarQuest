@@ -5,10 +5,7 @@ const shellName = `msq-shell-${version}`
 const mediaName = 'msq-media-v1'
 const staticPath = (url) =>
   url.origin === self.location.origin &&
-  (/^\/assets\/[^/]+\.(js|css|woff2?|png|webp|svg|jpg|jpeg)$/.test(
-    url.pathname
-  ) ||
-    url.pathname === '/data/world-50m-2024.json')
+  /^\/assets\/[^/]+\.(js|css|woff2?|png|webp|svg|jpg|jpeg)$/.test(url.pathname)
 const corePaths = new Set(core)
 
 // Precaching buffers bodies so the deadline also covers stalled downloads.

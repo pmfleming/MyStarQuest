@@ -141,8 +141,11 @@ test('production app reopens offline, retains code/fonts, and restores sign-in w
   expect(cached).toContain('/index.html')
   expect(cached.some((path) => path.includes('TimeExplorerPage'))).toBe(true)
   expect(cached.some((path) => /\.woff2$/.test(path))).toBe(true)
-  // Only code/fonts are precached; hundreds of MB of artwork stay demand-loaded.
-  expect(cached.some((path) => /\.(png|webp)$/.test(path))).toBe(false)
+  // Only code, fonts and the globe texture are precached; hundreds of MB of
+  // artwork stay demand-loaded.
+  expect(cached.filter((path) => /\.(png|webp)$/.test(path))).toEqual([
+    expect.stringMatching(/^\/assets\/earth-texture-[\w-]+\.webp$/),
+  ])
   await context.setOffline(true)
   await page.evaluate(() => localStorage.setItem('test-offline', 'yes'))
   await page.reload()

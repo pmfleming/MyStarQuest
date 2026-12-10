@@ -1,15 +1,16 @@
 import { drawFeatureCollection } from './worldMapCanvas'
 import { parseWorldFeatureCollections } from './worldTopology'
 
-export const EARTH_TEXTURE_WIDTH = 2048
-export const EARTH_TEXTURE_HEIGHT = 1024
-export const EARTH_OCEAN_COLOR = '#1e3799'
+import { EARTH_OCEAN_COLOR } from './earthTextureSize'
+
+export {
+  EARTH_OCEAN_COLOR,
+  EARTH_TEXTURE_HEIGHT,
+  EARTH_TEXTURE_WIDTH,
+} from './earthTextureSize'
 
 type EarthTextureContext =
   CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D
-
-export type EarthTextureWorkerResponse =
-  { type: 'ready'; pixels: ArrayBuffer } | { type: 'error'; message: string }
 
 export const renderEarthTexture = (
   context: EarthTextureContext,

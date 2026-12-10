@@ -1,58 +1,64 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const renderEarthTexture = vi.hoisted(() => vi.fn())
-vi.mock('../../../src/features/dayNightExplorer/earthTextureRenderer', () => ({
-  EARTH_TEXTURE_WIDTH: 2048,
-  EARTH_TEXTURE_HEIGHT: 1024,
-  renderEarthTexture,
-}))
+const getImageData = vi.fn(() => ({ data: new Uint8ClampedArray(16) }))
+const drawImage = vi.fn()
+const close = vi.fn()
 
-class TextureWorker {
-  static instances: TextureWorker[] = []
-  onmessage: ((event: MessageEvent) => void) | null = null
-  onerror: (() => void) | null = null
-  terminate = vi.fn()
-
-  constructor() {
-    TextureWorker.instances.push(this)
+class TextureCanvas {
+  constructor(
+    public width: number,
+    public height: number
+  ) {}
+  getContext() {
+    return { drawImage, getImageData }
   }
 }
 
 describe('Earth texture session cache', () => {
   beforeEach(() => {
     vi.resetModules()
-    vi.useFakeTimers()
-    TextureWorker.instances = []
-    renderEarthTexture.mockClear()
-    vi.stubGlobal('Worker', TextureWorker)
-    vi.stubGlobal('OffscreenCanvas', class {})
+    getImageData.mockClear()
+    drawImage.mockClear()
+    close.mockClear()
+    vi.stubGlobal('OffscreenCanvas', TextureCanvas)
+    vi.stubGlobal(
+      'createImageBitmap',
+      vi.fn(async () => ({ close }))
+    )
   })
 
   afterEach(() => {
-    vi.restoreAllMocks()
     vi.unstubAllGlobals()
-    vi.useRealTimers()
   })
 
-  it('terminates a failed worker and allows a later visit to retry a failed load', async () => {
-    const fetchMap = vi.fn().mockRejectedValue(new Error('Offline'))
-    vi.stubGlobal('fetch', fetchMap)
+  it('decodes the baked texture once and shares it across visits', async () => {
+    const fetchTexture = vi.fn(async () => new Response(new Blob(['webp'])))
+    vi.stubGlobal('fetch', fetchTexture)
     const { loadEarthTexturePixels } =
       await import('../../../src/features/dayNightExplorer/earthTextureCache')
-    const first = loadEarthTexturePixels()
-    const rejection = expect(first).rejects.toThrow('Offline')
-    TextureWorker.instances[0]!.onerror!()
-    await rejection
-    expect(TextureWorker.instances[0]!.terminate).toHaveBeenCalledOnce()
 
-    const retry = loadEarthTexturePixels()
-    expect(TextureWorker.instances).toHaveLength(2)
-    TextureWorker.instances[1]!.onmessage!(
-      new MessageEvent('message', {
-        data: { type: 'ready', pixels: new ArrayBuffer(16) },
-      })
-    )
-    expect((await retry).pixels).toBeInstanceOf(Uint8Array)
-    expect(vi.getTimerCount()).toBe(0)
+    const first = await loadEarthTexturePixels()
+    expect(first.pixels).toBeInstanceOf(Uint8Array)
+    expect(first.generateMipmaps).toBe(false)
+    expect(drawImage).toHaveBeenCalledWith(expect.anything(), 0, 0, 2048, 1024)
+    expect(close).toHaveBeenCalledOnce()
+    expect(await loadEarthTexturePixels()).toBe(first)
+    expect(fetchTexture).toHaveBeenCalledOnce()
+  })
+
+  it('allows a later visit to retry a failed load', async () => {
+    const fetchTexture = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('Offline'))
+      .mockResolvedValue(new Response(new Blob(['webp'])))
+    vi.stubGlobal('fetch', fetchTexture)
+    const { loadEarthTexturePixels } =
+      await import('../../../src/features/dayNightExplorer/earthTextureCache')
+
+    await expect(loadEarthTexturePixels()).rejects.toThrow('Offline')
+    await expect(loadEarthTexturePixels()).resolves.toMatchObject({
+      generateMipmaps: false,
+    })
+    expect(fetchTexture).toHaveBeenCalledTimes(2)
   })
 })

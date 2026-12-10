@@ -11,7 +11,7 @@ import {
   EARTH_OCEAN_COLOR,
   EARTH_TEXTURE_HEIGHT,
   EARTH_TEXTURE_WIDTH,
-} from './earthTextureRenderer'
+} from './earthTextureSize'
 import { loadEarthTexturePixels } from './earthTextureCache'
 import {
   buildOrbitLine,

@@ -10,10 +10,14 @@ export function offlinePlugin(): Plugin {
     enforce: 'post',
     generateBundle(_options, bundle) {
       const names = Object.keys(bundle).sort()
+      // Code, fonts and the globe texture, so the Time Explorer works offline.
       const core = names
-        .filter((name) => /\.(js|css|woff2?)$/.test(name))
+        .filter(
+          (name) =>
+            /\.(js|css|woff2?)$/.test(name) ||
+            /^assets\/earth-texture-[\w-]+\.webp$/.test(name)
+        )
         .map((name) => `/${name}`)
-      core.push('/data/world-50m-2024.json')
       const template = readFileSync(
         new URL('./offline-worker.js', import.meta.url),
         'utf8'
@@ -21,11 +25,6 @@ export function offlinePlugin(): Plugin {
       const version = createHash('sha256')
         .update(names.join('\n'))
         .update(template)
-        .update(
-          readFileSync(
-            new URL('../public/data/world-50m-2024.json', import.meta.url)
-          )
-        )
         .update(
           bundle['index.html']?.type === 'asset'
             ? bundle['index.html'].source

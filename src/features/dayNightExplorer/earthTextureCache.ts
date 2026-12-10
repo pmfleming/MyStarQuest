@@ -1,9 +1,5 @@
-import {
-  EARTH_TEXTURE_HEIGHT,
-  EARTH_TEXTURE_WIDTH,
-  renderEarthTexture,
-  type EarthTextureWorkerResponse,
-} from './earthTextureRenderer'
+import earthTextureUrl from '../../assets/global/earth-texture.webp?url'
+import { EARTH_TEXTURE_HEIGHT, EARTH_TEXTURE_WIDTH } from './earthTextureSize'
 
 const TEXTURE_LOAD_TIMEOUT_MS = 15000
 
@@ -12,8 +8,10 @@ export type CachedEarthTexture = {
   generateMipmaps: boolean
 }
 
-// One 8 MiB pixel buffer (and one in-flight build) per application session.
-// A new app bundle/session invalidates it along with the versioned map source.
+// The texture is baked ahead of time (scripts/bake-earth-texture.mjs), so a
+// visit only downloads and decodes one image instead of fetching 1.3 MB of map
+// data and rasterising every country.
+// One 8 MiB pixel buffer (and one in-flight load) per application session.
 // Consumers may upload these pixels, but must not mutate or transfer the buffer.
 let pixelsPromise: Promise<CachedEarthTexture> | undefined
 
@@ -27,86 +25,66 @@ export const loadEarthTexturePixels = (): Promise<CachedEarthTexture> => {
   return pixelsPromise
 }
 
-const buildEarthTexturePixels = async () => {
-  if (typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined') {
-    try {
-      return { pixels: await buildInWorker(), generateMipmaps: false }
-    } catch {
-      // WebViews may expose the APIs but reject worker or canvas creation.
-    }
-  }
-  // Preserve the previous CanvasTexture fallback's linear/mipmap sampling.
-  return { pixels: await buildOnMainThread(), generateMipmaps: true }
-}
-
-const buildInWorker = () =>
-  new Promise<Uint8Array>((resolve, reject) => {
-    const worker = new Worker(
-      new URL('./earthTexture.worker.ts', import.meta.url),
-      { type: 'module' }
-    )
-    const finish = () => {
-      clearTimeout(timeout)
-      worker.onmessage = null
-      worker.onerror = null
-      worker.terminate()
-    }
-    const timeout = setTimeout(() => {
-      finish()
-      reject(new Error('Earth texture worker timed out'))
-    }, TEXTURE_LOAD_TIMEOUT_MS)
-
-    worker.onmessage = (event: MessageEvent<EarthTextureWorkerResponse>) => {
-      finish()
-      if (event.data.type === 'error') {
-        reject(new Error(event.data.message))
-      } else {
-        resolve(new Uint8Array(event.data.pixels))
-      }
-    }
-    worker.onerror = () => {
-      finish()
-      reject(new Error('Earth texture worker failed'))
-    }
-  })
-
-const waitForIdle = () =>
-  new Promise<void>((resolve) => {
-    if (typeof window.requestIdleCallback === 'function') {
-      window.requestIdleCallback(() => resolve(), { timeout: 1500 })
-    } else {
-      setTimeout(resolve, 0)
-    }
-  })
-
-const buildOnMainThread = async () => {
+const downloadTexture = async () => {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), TEXTURE_LOAD_TIMEOUT_MS)
-  let worldData: unknown
   try {
-    const response = await fetch('/data/world-50m-2024.json', {
-      signal: controller.signal,
-    })
+    const response = await fetch(earthTextureUrl, { signal: controller.signal })
     if (!response.ok) {
-      throw new Error(`Map data request failed with ${response.status}`)
+      throw new Error(`Earth texture request failed with ${response.status}`)
     }
-    worldData = await response.json()
+    return await response.blob()
   } finally {
     clearTimeout(timeout)
   }
+}
 
-  await waitForIdle()
+const decode = async (blob: Blob): Promise<CanvasImageSource> => {
+  if (typeof createImageBitmap === 'function') {
+    // Decodes off the main thread; the texture is opaque sRGB.
+    return createImageBitmap(blob, {
+      colorSpaceConversion: 'none',
+      premultiplyAlpha: 'none',
+    })
+  }
+  const image = new Image()
+  const url = URL.createObjectURL(blob)
+  try {
+    image.src = url
+    await image.decode()
+    return image
+  } finally {
+    URL.revokeObjectURL(url)
+  }
+}
+
+const createCanvas = () => {
+  if (typeof OffscreenCanvas !== 'undefined')
+    return new OffscreenCanvas(EARTH_TEXTURE_WIDTH, EARTH_TEXTURE_HEIGHT)
   const canvas = document.createElement('canvas')
   canvas.width = EARTH_TEXTURE_WIDTH
   canvas.height = EARTH_TEXTURE_HEIGHT
-  const context = canvas.getContext('2d')
-  if (!context) throw new Error('2D canvas is unavailable')
+  return canvas
+}
 
+const buildEarthTexturePixels = async (): Promise<CachedEarthTexture> => {
+  const source = await decode(await downloadTexture())
+  const canvas = createCanvas()
   try {
-    renderEarthTexture(context, canvas.width, canvas.height, worldData)
-    const { data } = context.getImageData(0, 0, canvas.width, canvas.height)
-    return new Uint8Array(data.buffer)
+    const context = canvas.getContext('2d', { willReadFrequently: true }) as
+      CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null
+    if (!context) throw new Error('2D canvas is unavailable')
+    context.drawImage(source, 0, 0, EARTH_TEXTURE_WIDTH, EARTH_TEXTURE_HEIGHT)
+    const { data } = context.getImageData(
+      0,
+      0,
+      EARTH_TEXTURE_WIDTH,
+      EARTH_TEXTURE_HEIGHT
+    )
+    // Same sampling as the previous worker-built texture.
+    return { pixels: new Uint8Array(data.buffer), generateMipmaps: false }
   } finally {
+    if ('close' in source) source.close()
     // Release the temporary canvas backing store; only the pixel cache remains.
     canvas.width = 0
     canvas.height = 0

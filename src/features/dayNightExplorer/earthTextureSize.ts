@@ -1,0 +1,3 @@
+export const EARTH_TEXTURE_WIDTH = 2048
+export const EARTH_TEXTURE_HEIGHT = 1024
+export const EARTH_OCEAN_COLOR = '#1e3799'
