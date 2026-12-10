@@ -65,7 +65,15 @@ export function buildDinosaurFlightBridge(
       for (const start of startRiders) {
         const end = target.querySelector<HTMLElement>(
           `[data-rider="${start.dataset.rider}"]`
-        )!
+        )
+        const oldSprite = start.firstElementChild
+        const newSprite = end?.firstElementChild
+        if (
+          !end ||
+          !(oldSprite instanceof HTMLElement) ||
+          !(newSprite instanceof HTMLElement)
+        )
+          throw new Error(`Rider ${start.dataset.rider} is missing a sprite`)
         const startStyle = getComputedStyle(start)
         const endStyle = getComputedStyle(end)
         const startPose = {
@@ -88,8 +96,6 @@ export function buildDinosaurFlightBridge(
         carrier.dataset.rider = start.dataset.rider
         carrier.style.zIndex = start.dataset.rider === 'odette' ? '5' : '3'
         Object.assign(carrier.style, startPose)
-        const oldSprite = start.firstElementChild as HTMLElement
-        const newSprite = end.firstElementChild as HTMLElement
         const oldTransform = getComputedStyle(oldSprite).transform
         carrier.append(newSprite, oldSprite)
         newSprite.style.position = 'absolute'

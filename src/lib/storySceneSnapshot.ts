@@ -10,7 +10,8 @@ export function snapshotStoryScene(surface: HTMLElement) {
   const copies = [snapshot, ...snapshot.querySelectorAll<HTMLElement>('*')]
   originals.forEach((element, index) => {
     const style = getComputedStyle(element)
-    const copy = copies[index]!
+    const copy = copies[index]
+    if (!copy) return
     // Capture animated geometry as well as transforms (including a half-finished takeoff).
     for (const property of [
       'transform',

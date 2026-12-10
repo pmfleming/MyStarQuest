@@ -1,4 +1,4 @@
-import { storyImage } from './storyLayerScene'
+import { bundledLayer, storyImage } from './storyLayerScene'
 import './storyDinosaurDepth.css'
 
 const assets = import.meta.glob<string>(
@@ -10,9 +10,8 @@ const assets = import.meta.glob<string>(
   }
 )
 
-export function dinosaurDepthAsset(name: string) {
-  return assets[`../assets/comic/layers/dinosaur-depth/${name}.webp`]!
-}
+const dinosaurDepthAsset = (name: string) =>
+  bundledLayer(assets, `../assets/comic/layers/dinosaur-depth/${name}.webp`)
 
 /** Real alpha scenery plates surround the actor planes, including during page turns. */
 export function createDinosaurDepth(habitat: string) {

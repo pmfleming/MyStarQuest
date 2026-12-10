@@ -1,7 +1,8 @@
 import layout from '../data/stories/dinosaurFlightLayout.json'
+import { bundledLayer } from './storyLayerScene'
 
 export type FlightPlacement = { x: number; bottom: number; width: number }
-export type FlightVisitor = FlightPlacement & {
+type FlightVisitor = FlightPlacement & {
   id: string
   motion: 'browse' | 'walk' | 'slither' | 'float' | 'swim' | 'fly'
   flip?: boolean
@@ -24,11 +25,16 @@ const layers = import.meta.glob<string>(
 )
 
 export function dinosaurFlightAsset(name: string) {
-  return layers[`../assets/comic/layers/rainbowasaurus-flight/${name}.webp`]!
+  return bundledLayer(
+    layers,
+    `../assets/comic/layers/rainbowasaurus-flight/${name}.webp`
+  )
 }
 
 export function dinosaurFlightLayoutFor(id: string) {
-  return dinosaurFlightLayouts.find((scene) => scene.id === id)
+  const scene = dinosaurFlightLayouts.find((entry) => entry.id === id)
+  if (!scene) throw new Error(`No dinosaur flight layout for ${id}`)
+  return scene
 }
 
 export function placeFlightActor(element: HTMLElement, place: FlightPlacement) {

@@ -9,6 +9,13 @@ export function storyImage(src: string, className: string) {
   return image
 }
 
+/** A URL from an eager import.meta.glob; a missing file is a build mistake. */
+export function bundledLayer(assets: Record<string, string>, path: string) {
+  const url = assets[path]
+  if (!url) throw new Error(`Missing story layer ${path}`)
+  return url
+}
+
 export function decodeStoryImages(container: Element) {
   return Promise.all(
     Array.from(container.querySelectorAll('img'), (image) => image.decode())

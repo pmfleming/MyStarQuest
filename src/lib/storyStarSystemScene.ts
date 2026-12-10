@@ -1,4 +1,8 @@
-import { createStoryLayerScene, storyImage as image } from './storyLayerScene'
+import {
+  bundledLayer,
+  createStoryLayerScene,
+  storyImage as image,
+} from './storyLayerScene'
 import background from '../assets/comic/layers/star-system/background.webp'
 import './storyStarSystemScene.css'
 import { createStoryScenery } from './storySceneryDepth'
@@ -53,7 +57,10 @@ export function createStarSystemScene(host: HTMLElement) {
         )
         anchor.append(
           image(
-            assets[`../assets/comic/layers/star-system/${name}.webp`]!,
+            bundledLayer(
+              assets,
+              `../assets/comic/layers/star-system/${name}.webp`
+            ),
             'star-system-spinner'
           )
         )

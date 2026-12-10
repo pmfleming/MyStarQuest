@@ -434,7 +434,8 @@ export function createStorySparkles(host: HTMLElement) {
   function show(id: string) {
     layer.replaceChildren()
     layer.dataset.panelId = id
-    const key = id === 'cover' ? id : id.split('-')[0]!
+    const [prefix = id] = id.split('-')
+    const key = id === 'cover' ? id : prefix
     const quiet = /^(26|27|28|29|30|31)$/.test(key)
     layer.classList.toggle('quiet', quiet)
     const cool = [

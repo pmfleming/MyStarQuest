@@ -51,7 +51,8 @@ export function useStoryPresentation({
   }, [onClose, openingFrame])
 
   useEffect(() => {
-    const dialog = dialogRef.current!
+    const dialog = dialogRef.current
+    if (!dialog) return
     const previousFocus = document.activeElement
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'

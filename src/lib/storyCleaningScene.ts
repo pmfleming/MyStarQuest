@@ -41,8 +41,9 @@ export function createCleaningScene(host: HTMLElement) {
     return node
   }
   function animate(motions: Animation[]) {
-    const duster = stage.querySelector<HTMLElement>('.cleaner-yellow')!
-    const mop = stage.querySelector<HTMLElement>('.cleaner-mint')!
+    const duster = stage.querySelector<HTMLElement>('.cleaner-yellow')
+    const mop = stage.querySelector<HTMLElement>('.cleaner-mint')
+    if (!duster || !mop) throw new Error('The cleaning scene has no cleaners')
     motions.push(
       duster.animate(
         [

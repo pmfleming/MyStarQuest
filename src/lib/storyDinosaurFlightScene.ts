@@ -19,7 +19,7 @@ export function createDinosaurFlightScene(host: HTMLElement) {
 
 /** The page and its transition use the very same scenery, lighting and actors. */
 export function buildDinosaurFlightStage(stage: HTMLElement, id: string) {
-  const scene = dinosaurFlightLayoutFor(id)!
+  const scene = dinosaurFlightLayoutFor(id)
   stage.dataset.mode = scene.mode
   stage.dataset.habitat = scene.background
   const depth = createDinosaurDepth(scene.background)
@@ -56,7 +56,8 @@ export function buildDinosaurFlightStage(stage: HTMLElement, id: string) {
   const mist = document.createElement('div')
   mist.className = 'dinosaur-flight-mist'
   stage.append(mist)
-  const launch = dinosaurFlightLayouts[0]!
+  const [launch] = dinosaurFlightLayouts
+  if (!launch) throw new Error('The dinosaur flight has no launch layout')
   const party = [
     ...scene.companions.map((companion) => ({
       ...companion,
@@ -88,7 +89,8 @@ export function buildDinosaurFlightStage(stage: HTMLElement, id: string) {
     const start =
       member.id === 'odette'
         ? launch.rider
-        : launch.companions.find((c) => c.id === member.id)!
+        : launch.companions.find((c) => c.id === member.id)
+    if (!start) throw new Error(`No launch place for ${member.id}`)
     if (scene.mode !== 'tour') {
       const shadow = document.createElement('div')
       shadow.className = 'dinosaur-flight-launch-shadow'

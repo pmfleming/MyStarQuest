@@ -1,4 +1,8 @@
-import { createStoryLayerScene, storyImage } from './storyLayerScene'
+import {
+  bundledLayer,
+  createStoryLayerScene,
+  storyImage,
+} from './storyLayerScene'
 import sizes from '../assets/comic/layers/air/sizes.json'
 import './storyAirScenes.css'
 import { createStoryScenery } from './storySceneryDepth'
@@ -9,8 +13,13 @@ const assets = import.meta.glob<string>('../assets/comic/layers/air/*.webp', {
   import: 'default',
 })
 const asset = (name: string) =>
-  assets[`../assets/comic/layers/air/${name}.webp`]!
+  bundledLayer(assets, `../assets/comic/layers/air/${name}.webp`)
 const dimensions: Record<string, { width: number; height: number }> = sizes
+const layerSize = (name: string) => {
+  const size = dimensions[name]
+  if (!size) throw new Error(`Missing air layer size for ${name}`)
+  return size
+}
 type Pose = {
   x: number
   y: number
@@ -47,7 +56,7 @@ export function createAirScenes(host: HTMLElement) {
     className: 'air-scene',
     panelIds: [...builders.keys()],
     build(stage, id) {
-      const size = dimensions[id]!
+      const size = layerSize(id)
       width = size.width
       height = size.height
       stage.append(image(id, 'air-background'))
@@ -95,7 +104,7 @@ export function createAirScenes(host: HTMLElement) {
     const box = document.createElement('div')
     box.className = 'air-actor'
     box.dataset.actor = name
-    const size = dimensions[name]!
+    const size = layerSize(name)
     box.style.width = `${((h * size.width) / size.height / width) * 100}%`
     box.style.aspectRatio = String(size.width / size.height)
     Object.assign(box.style, pose(rest))
