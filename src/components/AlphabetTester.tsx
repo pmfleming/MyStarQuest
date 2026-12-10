@@ -57,22 +57,19 @@ const choiceStyle = (
   }
 }
 
+/** A setting's current value and its setter, as useState returns them. */
+type Setting<T> = [T, (value: T) => void]
+
 function AlphabetSetupOptions({
   theme,
-  position,
-  onPositionChange,
-  pictureSet,
-  onPictureSetChange,
-  letterCase,
-  onLetterCaseChange,
+  position: [position, onPositionChange],
+  pictureSet: [pictureSet, onPictureSetChange],
+  letterCase: [letterCase, onLetterCaseChange],
 }: {
   theme: Theme
-  position: LetterPosition
-  onPositionChange: (position: LetterPosition) => void
-  pictureSet: AlphabetPictureSet
-  onPictureSetChange: (pictureSet: AlphabetPictureSet) => void
-  letterCase: LetterCase
-  onLetterCaseChange: (letterCase: LetterCase) => void
+  position: Setting<LetterPosition>
+  pictureSet: Setting<AlphabetPictureSet>
+  letterCase: Setting<LetterCase>
 }) {
   return (
     <div className="flex w-full flex-col gap-2">
@@ -240,12 +237,9 @@ const AlphabetTester = (props: ActivityChoreProps) => {
         beforeProblemControl={
           <AlphabetSetupOptions
             theme={theme}
-            position={position}
-            onPositionChange={setPosition}
-            pictureSet={pictureSet}
-            onPictureSetChange={setPictureSet}
-            letterCase={letterCase}
-            onLetterCaseChange={setLetterCase}
+            position={[position, setPosition]}
+            pictureSet={[pictureSet, setPictureSet]}
+            letterCase={[letterCase, setLetterCase]}
           />
         }
         starMax={10}
