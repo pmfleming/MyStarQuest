@@ -256,7 +256,18 @@ export default function SchoolCalendar({ theme }: SchoolCalendarProps) {
                       />
                     )}
                     <img
-                      {...responsiveImage(icon, '80px')}
+                      {...responsiveImage(
+                        icon,
+                        // The surface is at most 380 px wide; a week gives the
+                        // selected day 9 of 21 shares and the others 2.
+                        calendarPeriod === 'day'
+                          ? '380px'
+                          : calendarPeriod === 'week'
+                            ? isSelected
+                              ? '170px'
+                              : '48px'
+                            : '80px'
+                      )}
                       src={icon}
                       alt={
                         illustrated?.titleEn ??
