@@ -7,7 +7,7 @@ import tangySweet from '../assets/comic/layers/underwater/tangy-sweet.webp'
 import eclipseDiana from '../assets/comic/layers/underwater/eclipse-diana.webp'
 import hopDoremi from '../assets/comic/layers/underwater/hop-doremi.webp'
 import './storyUnderwater.css'
-import { storyImage as image } from './storyLayerScene'
+import { decodeStoryImages, storyImage as image } from './storyLayerScene'
 import { createStoryScenery } from './storySceneryDepth'
 
 const scenes: Record<string, { background: string; friends: string }> = {
@@ -17,6 +17,10 @@ const scenes: Record<string, { background: string; friends: string }> = {
   '08-eclipse-diana': { background: palace, friends: eclipseDiana },
   '09-hop-doremi': { background: palace, friends: hopDoremi },
 }
+
+// Retained layers that already painted need no second decode.
+const decodeUnlessPainted = (layer: HTMLImageElement) =>
+  layer.complete && layer.naturalWidth > 0 ? undefined : layer.decode()
 
 /** Keep one Odette node while the decoded scenery and companion layers change. */
 export function createUnderwaterScene(host: HTMLElement) {
@@ -77,17 +81,11 @@ export function createUnderwaterScene(host: HTMLElement) {
     const friends = image(scene.friends, 'underwater-friends')
     try {
       await Promise.all([
-        odette.complete && odette.naturalWidth > 0
-          ? Promise.resolve()
-          : odette.decode(),
-        background.complete && background.naturalWidth > 0
-          ? Promise.resolve()
-          : background.decode(),
+        decodeUnlessPainted(odette),
+        decodeUnlessPainted(background),
         friends.decode(),
-        ...[
-          ...depth.midground.querySelectorAll('img'),
-          ...depth.foreground.querySelectorAll('img'),
-        ].map((image) => image.decode()),
+        decodeStoryImages(depth.midground),
+        decodeStoryImages(depth.foreground),
       ])
     } catch {
       if (run === generation) stop()

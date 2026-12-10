@@ -151,19 +151,12 @@ function phoneSnapshot(dialog: HTMLDialogElement, frame: StoryOpeningFrame) {
   return { host, copy }
 }
 
-export function animateStorySurface(
+function surfaceFrames(
   dialog: HTMLDialogElement,
   frame: StoryOpeningFrame,
   direction: 'open' | 'close',
   current?: StorySurfaceBounds
-): StorySurfaceTransition | null {
-  if (
-    !dialog.animate ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-    return null
-  const bezel = '0 0 0 12px #1a1a2e, 0 0 0 14px #333'
-  const noBezel = '0 0 0 0px #1a1a2e00, 0 0 0 0px #3330'
+) {
   const book = {
     left: 0,
     top: 0,
@@ -175,56 +168,71 @@ export function animateStorySurface(
     ...phoneGeometry,
     opacity: 0,
     snapshotOpacity: 1,
-    shadow: bezel,
+    shadow: '0 0 0 12px #1a1a2e, 0 0 0 14px #333',
     stageScale: Math.min(
       phoneGeometry.width / book.width,
       phoneGeometry.height / book.height
     ),
   }
-  const expanded = {
-    ...book,
-    opacity: 1,
-    snapshotOpacity: 0,
-    shadow: noBezel,
-    stageScale: 1,
-  }
-  const start =
-    direction === 'open'
-      ? phone
-      : {
-          ...(current ?? book),
-          opacity: current?.opacity ?? 1,
-          snapshotOpacity: current?.snapshotOpacity ?? 0,
-          shadow: current?.shadow ?? getComputedStyle(dialog).boxShadow,
-          stageScale: current?.stageScale ?? 1,
-        }
-  const end = direction === 'open' ? expanded : phone
-  const frames = [start, end]
+  if (direction === 'open')
+    return [
+      phone,
+      {
+        ...book,
+        opacity: 1,
+        snapshotOpacity: 0,
+        shadow: '0 0 0 0px #1a1a2e00, 0 0 0 0px #3330',
+        stageScale: 1,
+      },
+    ]
+  return [
+    {
+      ...(current ?? book),
+      opacity: current?.opacity ?? 1,
+      snapshotOpacity: current?.snapshotOpacity ?? 0,
+      shadow: current?.shadow ?? getComputedStyle(dialog).boxShadow,
+      stageScale: current?.stageScale ?? 1,
+    },
+    phone,
+  ]
+}
+
+// Lay out the book once at full resolution. Resizing the outer shell must not
+// reflow its container queries, paper, controls and illustrations every frame.
+function pinStoryStage(stage: HTMLElement) {
+  const layout = getComputedStyle(stage)
+  const width = layout.width
+  const height = layout.height
+  const rotation =
+    layout.getPropertyValue('--story-rotated').trim() === '1'
+      ? ' rotate(90deg)'
+      : ''
+  Object.assign(stage.style, {
+    position: 'absolute',
+    width,
+    height,
+    left: '50%',
+    top: '50%',
+    willChange: 'transform, opacity',
+  })
+  return (scale: number) => `translate(-50%, -50%)${rotation} scale(${scale})`
+}
+
+export function animateStorySurface(
+  dialog: HTMLDialogElement,
+  frame: StoryOpeningFrame,
+  direction: 'open' | 'close',
+  current?: StorySurfaceBounds
+): StorySurfaceTransition | null {
+  if (
+    !dialog.animate ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+    return null
+  const frames = surfaceFrames(dialog, frame, direction, current)
   const stage = dialog.querySelector<HTMLElement>('.story-stage')
   const stageStyle = stage?.getAttribute('style') ?? null
-  let stageTransform = (scale: number) =>
-    `translate(-50%, -50%) scale(${scale})`
-  if (stage) {
-    // Lay out the book once at full resolution. Resizing the outer shell must not
-    // reflow its container queries, paper, controls and illustrations every frame.
-    const layout = getComputedStyle(stage)
-    const width = layout.width
-    const height = layout.height
-    const rotation =
-      layout.getPropertyValue('--story-rotated').trim() === '1'
-        ? ' rotate(90deg)'
-        : ''
-    stageTransform = (scale) =>
-      `translate(-50%, -50%)${rotation} scale(${scale})`
-    Object.assign(stage.style, {
-      position: 'absolute',
-      width,
-      height,
-      left: '50%',
-      top: '50%',
-      willChange: 'transform, opacity',
-    })
-  }
+  const stageTransform = stage && pinStoryStage(stage)
   // Build the app copy before starting any animation, so clone/layout work cannot
   // consume the first frames of an already-running morph.
   const snapshot = phoneSnapshot(dialog, frame)
@@ -246,7 +254,7 @@ export function animateStorySurface(
   )
   surface.id = `story-book-${direction}`
   const animations = [surface]
-  if (stage)
+  if (stage && stageTransform)
     animations.push(
       stage.animate(
         frames.map((bounds) => ({
