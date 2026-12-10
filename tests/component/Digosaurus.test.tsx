@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import AnimalTester from '../../src/components/AnimalTester'
 import dinosaurs from '../../src/data/creatureCollections/dinosaurs'
 import { themes } from '../../src/contexts/ThemeContext'
+import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
 vi.mock('../../src/lib/shuffle', () => ({
@@ -15,15 +16,12 @@ vi.mock('../../src/lib/shuffle', () => ({
 
 afterEach(() => vi.useRealTimers())
 
-const props = (theme: keyof typeof themes = 'princess') => ({
-  theme: themes[theme],
-  totalProblems: 1,
-  starReward: 3,
-  isRunning: true,
-  onAdjustProblems: vi.fn(),
-  onStarsChange: vi.fn(),
-  onComplete: vi.fn(),
-})
+const props = (theme: keyof typeof themes = 'princess') =>
+  activityProps({
+    theme: themes[theme],
+    starReward: 3,
+    isRunning: true,
+  })
 
 it.each(['princess', 'teenie'] as const)(
   'switches Digosaurus portraits and both ability illustrations in %s',

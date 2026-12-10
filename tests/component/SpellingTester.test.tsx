@@ -1,8 +1,8 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import SpellingTester from '../../src/components/SpellingTester'
-import { themes } from '../../src/contexts/ThemeContext'
 import { PICTURE_WORD_SETS } from '../../src/data/pictureWordSets'
+import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
 
@@ -19,15 +19,7 @@ it.each([
   'spells a name from %s with spaces supplied',
   async (label, set, name) => {
     vi.useFakeTimers()
-    const props = {
-      theme: themes.princess,
-      totalProblems: 1,
-      starReward: 1,
-      isRunning: false,
-      onAdjustProblems: vi.fn(),
-      onStarsChange: vi.fn(),
-      onComplete: vi.fn(),
-    }
+    const props = activityProps({})
     const view = render(<SpellingTester {...props} />)
     fireEvent.click(screen.getByRole('radio', { name: label }))
     const words = PICTURE_WORD_SETS[set]

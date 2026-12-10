@@ -1,7 +1,7 @@
 import { act, cleanup, renderHook } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { useAnimalSession } from '../../src/components/animalTester/useAnimalSession'
-import { themes } from '../../src/contexts/ThemeContext'
+import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
 afterEach(() => {
@@ -11,15 +11,9 @@ afterEach(() => {
 
 it('cancels a pending animal completion on reset and on unmount', () => {
   vi.useFakeTimers()
-  const props = {
-    theme: themes.princess,
-    totalProblems: 1,
-    starReward: 1,
+  const props = activityProps({
     isRunning: true,
-    onAdjustProblems: vi.fn(),
-    onStarsChange: vi.fn(),
-    onComplete: vi.fn(),
-  }
+  })
   const { result, rerender, unmount } = renderHook(
     (current) => useAnimalSession(current),
     { initialProps: props }
@@ -39,16 +33,10 @@ it('cancels a pending animal completion on reset and on unmount', () => {
 
 it('cancels solo feedback when changing mode or externally completing the session', () => {
   vi.useFakeTimers()
-  const props = {
-    theme: themes.princess,
-    totalProblems: 1,
-    starReward: 1,
+  const props = activityProps({
     isRunning: true,
     isCompleted: false,
-    onAdjustProblems: vi.fn(),
-    onStarsChange: vi.fn(),
-    onComplete: vi.fn(),
-  }
+  })
   const { result, rerender } = renderHook(
     (current) => useAnimalSession(current),
     { initialProps: props }

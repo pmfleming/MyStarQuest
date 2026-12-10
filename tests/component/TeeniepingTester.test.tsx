@@ -3,19 +3,15 @@ import { describe, expect, it, vi } from 'vitest'
 import AnimalTester from '../../src/components/AnimalTester'
 import { themes } from '../../src/contexts/ThemeContext'
 import { TEENIEPING_KNOWLEDGE } from '../../src/data/teeniepingKnowledge'
+import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
 
-const props = () => ({
-  theme: themes.princess,
-  totalProblems: 1,
-  starReward: 3,
-  isRunning: false,
-  onAdjustProblems: vi.fn(),
-  onStarsChange: vi.fn(),
-  onComplete: vi.fn(),
-  onExit: vi.fn(),
-})
+const props = () =>
+  activityProps({
+    starReward: 3,
+    onExit: vi.fn(),
+  })
 const selectTeeniepings = async () => {
   await act(async () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Teeniepings' }))

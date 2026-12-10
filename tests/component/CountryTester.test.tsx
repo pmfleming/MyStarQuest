@@ -8,8 +8,8 @@ import {
 } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
 import AnimalTester from '../../src/components/AnimalTester'
-import { themes } from '../../src/contexts/ThemeContext'
 import countries from '../../src/data/creatureCollections/countries'
+import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/shuffle', () => ({
   shuffle: <T,>(values: T[]) => [...values],
@@ -66,16 +66,9 @@ it.each([
 )
 
 async function setupCountries() {
-  const props = {
-    theme: themes.princess,
-    totalProblems: 1,
-    starReward: 1,
-    isRunning: false,
-    onAdjustProblems: vi.fn(),
-    onStarsChange: vi.fn(),
-    onComplete: vi.fn(),
+  const props = activityProps({
     onExit: vi.fn(),
-  }
+  })
   const view = render(<AnimalTester {...props} />)
   await act(async () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Countries' }))

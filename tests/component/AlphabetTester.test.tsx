@@ -5,6 +5,7 @@ import { PICTURE_WORD_SETS } from '../../src/data/pictureWordSets'
 import { themes } from '../../src/contexts/ThemeContext'
 import heartping from '../../src/assets/teenie/heart.webp'
 import crown from '../../src/assets/themes/princess/story-progress-crown.svg'
+import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
 
@@ -15,16 +16,13 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-const props = () => ({
-  theme: themes.princess,
-  totalProblems: 2,
-  starReward: 3,
-  isRunning: true,
-  onAdjustProblems: vi.fn(),
-  onStarsChange: vi.fn(),
-  onComplete: vi.fn(),
-  onFail: vi.fn(),
-})
+const props = () =>
+  activityProps({
+    totalProblems: 2,
+    starReward: 3,
+    isRunning: true,
+    onFail: vi.fn(),
+  })
 
 function answer(correct = true) {
   const image = screen.getByAltText('Identify the first letter')

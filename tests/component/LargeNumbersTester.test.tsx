@@ -10,6 +10,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import LargeNumbersTester from '../../src/components/LargeNumbersTester'
 import { themes } from '../../src/contexts/ThemeContext'
 import * as problems from '../../src/lib/largeNumbersProblems'
+import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
 
@@ -80,16 +81,9 @@ it.each([
       b,
       operation,
     })
-    const props = {
-      theme: themes.princess,
-      totalProblems: 1,
-      starReward: 1,
-      isRunning: false,
+    const props = activityProps({
       checkTrigger: 0,
-      onComplete: vi.fn(),
-      onAdjustProblems: vi.fn(),
-      onStarsChange: vi.fn(),
-    }
+    })
     const view = render(<LargeNumbersTester {...props} />)
     expect(
       within(
@@ -142,16 +136,10 @@ it('clears all digits and advances the progressive problem index after a correct
     .spyOn(problems, 'generateLargeNumbersProblem')
     .mockReturnValueOnce({ a: 999, b: 1, operation: '+' })
     .mockReturnValue({ a: 2000, b: 2, operation: '+' })
-  const props = {
-    theme: themes.princess,
+  const props = activityProps({
     totalProblems: 2,
-    starReward: 1,
-    isRunning: false,
     checkTrigger: 0,
-    onComplete: vi.fn(),
-    onAdjustProblems: vi.fn(),
-    onStarsChange: vi.fn(),
-  }
+  })
   const view = render(<LargeNumbersTester {...props} />)
   fireEvent.click(screen.getByRole('radio', { name: 'Three crowns: 1–9,999' }))
   view.rerender(<LargeNumbersTester {...props} isRunning />)

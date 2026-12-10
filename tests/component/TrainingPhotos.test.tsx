@@ -1,19 +1,15 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import AnimalTester from '../../src/components/AnimalTester'
-import { themes } from '../../src/contexts/ThemeContext'
+import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
-const props = () => ({
-  theme: themes.princess,
-  totalProblems: 1,
-  starReward: 3,
-  isRunning: true,
-  onAdjustProblems: vi.fn(),
-  onStarsChange: vi.fn(),
-  onComplete: vi.fn(),
-  onExit: vi.fn(),
-})
+const props = () =>
+  activityProps({
+    starReward: 3,
+    isRunning: true,
+    onExit: vi.fn(),
+  })
 
 describe('Who am I training photos', () => {
   it('browses training with the keyboard and recovers from photo loading errors', () => {

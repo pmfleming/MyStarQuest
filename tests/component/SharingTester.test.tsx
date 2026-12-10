@@ -5,6 +5,7 @@ import { themes } from '../../src/contexts/ThemeContext'
 import * as friends from '../../src/data/sharingFriends'
 import * as problems from '../../src/lib/sharingProblems'
 import { getThemeAsset } from '../../src/ui/themeAssets'
+import { activityProps } from '../helpers/activityProps'
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -26,17 +27,13 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-const makeProps = () => ({
-  theme: themes.princess,
-  totalProblems: 1,
-  starReward: 3,
-  isRunning: true,
-  checkTrigger: 0,
-  onComplete: vi.fn(),
-  onFail: vi.fn(),
-  onAdjustProblems: vi.fn(),
-  onStarsChange: vi.fn(),
-})
+const makeProps = () =>
+  activityProps({
+    starReward: 3,
+    isRunning: true,
+    checkTrigger: 0,
+    onFail: vi.fn(),
+  })
 const name = (container: number, theme = 'princess') =>
   (theme === 'teenie' ? ['Heartsping', 'Happying'] : ['Rosa', 'Lily'])[
     container - 1

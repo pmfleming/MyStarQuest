@@ -1,8 +1,8 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import PositionalNotation from '../../src/components/PositionalNotation'
-import { themes } from '../../src/contexts/ThemeContext'
 import * as problems from '../../src/lib/positionalNotationProblems'
+import { activityProps } from '../helpers/activityProps'
 
 afterEach(() => {
   cleanup()
@@ -21,16 +21,9 @@ it.each([
       problems,
       'generateProgressivePositionalNotationProblem'
     ).mockReturnValue({ target })
-    const props = {
-      theme: themes.princess,
-      totalProblems: 1,
-      starReward: 1,
-      isRunning: false,
+    const props = activityProps({
       checkTrigger: 0,
-      onComplete: vi.fn(),
-      onAdjustProblems: vi.fn(),
-      onStarsChange: vi.fn(),
-    }
+    })
     const view = render(<PositionalNotation {...props} />)
     expect(screen.getAllByRole('radio')).toHaveLength(4)
     fireEvent.click(screen.getByRole('radio', { name: label }))

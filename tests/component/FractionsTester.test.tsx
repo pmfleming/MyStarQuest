@@ -11,7 +11,7 @@ import FractionsTester, {
   type FractionsTesterProps,
 } from '../../src/components/FractionsTester'
 import { celebrateSuccess } from '../../src/lib/celebrate'
-import { themes } from '../../src/contexts/ThemeContext'
+import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
 
@@ -25,18 +25,14 @@ afterEach(() => {
 })
 
 function mountActivity(overrides: Partial<FractionsTesterProps> = {}) {
-  let props: FractionsTesterProps = {
-    theme: themes.princess,
+  let props: FractionsTesterProps = activityProps({
     totalProblems: 5,
     starReward: 3,
     isRunning: true,
-    onComplete: vi.fn(),
     onFail: vi.fn(),
-    onAdjustProblems: vi.fn(),
-    onStarsChange: vi.fn(),
     checkTrigger: 0,
     ...overrides,
-  }
+  })
   const view = render(<FractionsTester {...props} />)
   const update = (patch: Partial<FractionsTesterProps>) => {
     props = { ...props, ...patch }

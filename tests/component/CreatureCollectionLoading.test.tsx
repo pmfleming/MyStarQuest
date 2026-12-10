@@ -5,7 +5,7 @@ import animals from '../../src/data/creatureCollections/animals'
 import insects from '../../src/data/creatureCollections/insects'
 import teeniepings from '../../src/data/creatureCollections/teeniepings'
 import type { CreatureCollectionData } from '../../src/data/creatureCollections/types'
-import { themes } from '../../src/contexts/ThemeContext'
+import { activityProps } from '../helpers/activityProps'
 
 const loadCollection = vi.hoisted(() => vi.fn())
 vi.mock('../../src/data/creatureCollections/loadCollection', () => ({
@@ -14,15 +14,12 @@ vi.mock('../../src/data/creatureCollections/loadCollection', () => ({
 }))
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
 
-const props = () => ({
-  theme: themes.princess,
-  totalProblems: 2,
-  starReward: 3,
-  isRunning: true,
-  onAdjustProblems: vi.fn(),
-  onStarsChange: vi.fn(),
-  onComplete: vi.fn(),
-})
+const props = () =>
+  activityProps({
+    totalProblems: 2,
+    starReward: 3,
+    isRunning: true,
+  })
 
 const deferred = () => {
   let resolve!: (value: CreatureCollectionData) => void

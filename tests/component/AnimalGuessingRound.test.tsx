@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import AnimalTester from '../../src/components/AnimalTester'
 import { themes } from '../../src/contexts/ThemeContext'
 import animals from '../../src/data/creatureCollections/animals'
+import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/shuffle', () => ({
   shuffle: <T,>(items: T[]) => [...items],
@@ -11,17 +12,12 @@ vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
 afterEach(() => vi.useRealTimers())
 
 function start(mode: '1 Player' | '2 Players', theme: keyof typeof themes) {
-  const props = {
+  const props = activityProps({
     theme: themes[theme],
     totalProblems: 2,
-    starReward: 1,
-    isRunning: false,
-    onAdjustProblems: vi.fn(),
-    onStarsChange: vi.fn(),
-    onComplete: vi.fn(),
     onExit: vi.fn(),
     failureModeEnabled: false,
-  }
+  })
   const view = render(<AnimalTester {...props} />)
   fireEvent.click(screen.getByRole('radio', { name: mode }))
   view.rerender(<AnimalTester {...props} isRunning />)
