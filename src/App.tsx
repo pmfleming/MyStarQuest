@@ -22,6 +22,10 @@ const RewardsPage = lazy(routeModules.rewards)
 const TimeExplorerPage = lazy(routeModules.timeExplorer)
 const ManageChildrenPage = lazy(routeModules.manageChildren)
 const ProtectedDataRoute = lazy(routeModules.protectedData)
+// Tab preloading is a hint: navigation never waits for it.
+const preloadTab = (path: string) => {
+  void preloadRoute(path)
+}
 
 const App = () => {
   return (
@@ -52,7 +56,7 @@ const App = () => {
                     <Route path="/login" element={<LoginPage />} />
                     <Route
                       element={
-                        <TabPreloadContext value={preloadRoute}>
+                        <TabPreloadContext value={preloadTab}>
                           <ProtectedRoute />
                         </TabPreloadContext>
                       }
