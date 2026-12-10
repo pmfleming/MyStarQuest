@@ -6,6 +6,14 @@ import { isOfflineEnabled } from './platform'
 import { markStartup } from '../lib/startupPerformance'
 import { useConnectivity } from '../hooks/useConnectivity'
 
+const reload = () => window.location.reload()
+
+function deviceSyncMessage(pending: number, syncing: boolean, online: boolean) {
+  if (pending)
+    return `${pending} ${pending === 1 ? 'change' : 'changes'} saved on this device${syncing ? ' · syncing' : ' · waiting to sync'}`
+  return online ? null : 'Offline · Showing saved data'
+}
+
 function AccountOfflineBoundary({
   userId,
   children,
@@ -33,11 +41,7 @@ function AccountOfflineBoundary({
       <div role="status" className="p-6">
         {error ?? 'Opening saved data…'}
         {error && (
-          <button
-            type="button"
-            className="ml-3 underline"
-            onClick={() => window.location.reload()}
-          >
+          <button type="button" className="ml-3 underline" onClick={reload}>
             Retry
           </button>
         )}
@@ -47,24 +51,16 @@ function AccountOfflineBoundary({
     return (
       <div role="alert" className="p-6">
         Access to this child has ended. Choose another child after refreshing.
-        <button
-          className="ml-3 underline"
-          onClick={() => window.location.reload()}
-        >
+        <button className="ml-3 underline" onClick={reload}>
           Refresh
         </button>
       </div>
     )
-  const pending = state.pending.length
   const message =
     error ??
     status.message ??
     state.rejected?.at(-1)?.message ??
-    (pending
-      ? `${pending} ${pending === 1 ? 'change' : 'changes'} saved on this device${status.state === 'syncing' ? ' · syncing' : ' · waiting to sync'}`
-      : !online
-        ? 'Offline · Showing saved data'
-        : null)
+    deviceSyncMessage(state.pending.length, status.state === 'syncing', online)
   return (
     <>
       {children}

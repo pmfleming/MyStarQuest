@@ -3,6 +3,8 @@ import {
   onSnapshot,
   query,
   where,
+  type DocumentChangeType,
+  type DocumentData,
   type QueryConstraint,
 } from 'firebase/firestore'
 import { db } from '../firebaseDb'
@@ -11,6 +13,33 @@ import { localDocument } from './firebaseTransport'
 import type { HistoryCollection, LocalDocument } from './model'
 import type { HistoryWindow } from './historyRetention'
 import { sameValue } from './changes'
+
+/** Server documents by id, with the local key each one is merged under. */
+export type KeyedDocuments = Map<string, [string, LocalDocument]>
+export type DocumentKey = (id: string, data: LocalDocument) => string
+type ServerDocument = { id: string; data: () => DocumentData }
+
+const keyedEntry = (
+  doc: ServerDocument,
+  key: DocumentKey
+): [string, [string, LocalDocument]] => {
+  const data = localDocument(doc.data())
+  return [doc.id, [key(doc.id, data), data]]
+}
+
+export const keyedDocuments = (docs: ServerDocument[], key: DocumentKey) =>
+  new Map(docs.map((doc) => keyedEntry(doc, key)))
+
+export function applyDocumentChanges(
+  known: KeyedDocuments,
+  changes: { type: DocumentChangeType; doc: ServerDocument }[],
+  key: DocumentKey
+) {
+  for (const { type, doc } of changes) {
+    if (type === 'removed') known.delete(doc.id)
+    else known.set(...keyedEntry(doc, key))
+  }
+}
 
 export function historySources(
   userId: string,
@@ -57,7 +86,7 @@ export function subscribeHistoryWindow(
   childId?: string
 ) {
   const stops: (() => void)[] = []
-  const sources = new Map<string, Map<string, [string, LocalDocument]>>()
+  const sources = new Map<string, KeyedDocuments>()
   const authoritative = new Set<string>()
   const querySources = historySources(userId, name, childId)
   const ranges: [string, number | string | Date, number | string | Date][] = [
@@ -104,26 +133,15 @@ export function subscribeHistoryWindow(
             query(source, ...constraints),
             { includeMetadataChanges: true },
             (snapshot) => {
-              let known = sources.get(sourceKey)
+              const known = sources.get(sourceKey)
               const changes = known ? snapshot.docChanges() : undefined
               const wasAuthoritative = authoritative.has(sourceKey)
               if (snapshot.metadata.fromCache) authoritative.delete(sourceKey)
               else authoritative.add(sourceKey)
               if (!known) {
-                known = new Map()
-                sources.set(sourceKey, known)
-                for (const doc of snapshot.docs) {
-                  const data = localDocument(doc.data())
-                  known.set(doc.id, [key(doc.id, data), data])
-                }
+                sources.set(sourceKey, keyedDocuments(snapshot.docs, key))
               } else {
-                for (const { type, doc } of changes ?? []) {
-                  if (type === 'removed') known.delete(doc.id)
-                  else {
-                    const data = localDocument(doc.data())
-                    known.set(doc.id, [key(doc.id, data), data])
-                  }
-                }
+                applyDocumentChanges(known, changes ?? [], key)
                 if (
                   !changes?.length &&
                   wasAuthoritative === !snapshot.metadata.fromCache

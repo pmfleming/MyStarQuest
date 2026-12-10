@@ -32,6 +32,32 @@ type UseUserCollectionArgs<T> = {
   historyWindow?: HistoryWindow
 }
 
+function userCollectionQuery(
+  userId: string,
+  collectionName: ReadCollection,
+  {
+    whereEqualToField,
+    whereEqualToValue,
+    orderByField,
+    orderDirection,
+  }: Pick<
+    UseUserCollectionArgs<unknown>,
+    'whereEqualToField' | 'whereEqualToValue' | 'orderByField'
+  > & { orderDirection: OrderByDirection }
+) {
+  const baseCollection = collection(db, 'users', userId, collectionName)
+  const constraints = []
+  if (whereEqualToField && whereEqualToValue !== undefined) {
+    constraints.push(where(whereEqualToField, '==', whereEqualToValue))
+  }
+  if (orderByField) {
+    constraints.push(orderBy(orderByField, orderDirection))
+  }
+  return constraints.length > 0
+    ? query(baseCollection, ...constraints)
+    : baseCollection
+}
+
 export const useUserCollection = <T>({
   userId,
   collectionName,
@@ -76,26 +102,26 @@ export const useUserCollection = <T>({
       setItems(nextItems)
       if (ready) onItems?.(nextItems)
     }
+    const reportError = (error: unknown) => {
+      onError?.(error)
+      console.error(errorMessage, error)
+    }
     if (!userId) {
       onClear?.()
       return
     }
+    const range =
+      historyStart !== undefined && historyEnd !== undefined
+        ? { start: historyStart, end: historyEnd }
+        : undefined
+    const childId =
+      typeof whereEqualToValue === 'string' ? whereEqualToValue : undefined
 
     if (isOfflineEnabled() || parseChildScope(userId)) {
       return subscribeOfflineCollection({
         userId,
         collectionName,
-        historyWindow:
-          historyStart !== undefined && historyEnd !== undefined
-            ? {
-                start: historyStart,
-                end: historyEnd,
-                childId:
-                  typeof whereEqualToValue === 'string'
-                    ? whereEqualToValue
-                    : undefined,
-              }
-            : undefined,
+        historyWindow: range && { ...range, childId },
         receive: (documents, ready) =>
           publishDocuments(
             documents.filter(
@@ -110,49 +136,36 @@ export const useUserCollection = <T>({
     }
 
     if (
-      historyStart !== undefined &&
-      historyEnd !== undefined &&
+      range &&
       (collectionName === 'starEvents' || collectionName === 'redemptions')
     ) {
       return subscribeHistoryWindow(
         userId,
         collectionName,
-        { start: historyStart, end: historyEnd },
+        range,
         (documents) =>
           publishDocuments(
             Object.entries(documents).map(([id, data]) => ({ id, data }))
           ),
-        (error) => {
-          onError?.(error)
-          console.error(errorMessage, error)
-        },
-        typeof whereEqualToValue === 'string' ? whereEqualToValue : undefined
+        reportError,
+        childId
       )
     }
 
-    const baseCollection = collection(db, 'users', userId, collectionName)
-    const constraints = []
-    if (whereEqualToField && whereEqualToValue !== undefined) {
-      constraints.push(where(whereEqualToField, '==', whereEqualToValue))
-    }
-    if (orderByField) {
-      constraints.push(orderBy(orderByField, orderDirection))
-    }
-    const source =
-      constraints.length > 0
-        ? query(baseCollection, ...constraints)
-        : baseCollection
-
     return onSnapshot(
-      source,
+      userCollectionQuery(userId, collectionName, {
+        whereEqualToField,
+        whereEqualToValue,
+        orderByField,
+        orderDirection,
+      }),
       (snapshot) => {
         publishDocuments(
           snapshot.docs.map((doc) => ({ id: doc.id, data: doc.data() }))
         )
       },
       (error) => {
-        onError?.(error)
-        console.error(errorMessage, error)
+        reportError(error)
         setItems([])
         onClear?.()
       }

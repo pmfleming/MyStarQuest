@@ -11,14 +11,20 @@ import { Capacitor } from '@capacitor/core'
 import { db } from '../firebaseDb'
 import { getDateKeyInTimeZone } from '../lib/today'
 import { createReadModel } from './readModel'
-import { historySources } from './historyQueries'
+import {
+  applyDocumentChanges,
+  historySources,
+  keyedDocuments,
+  type DocumentKey,
+  type KeyedDocuments,
+} from './historyQueries'
 import { collections, type LocalDocument } from './model'
 import { IndexedDbPersistence } from './persistence'
 import { OfflineStore } from './store'
 import { OfflineSync } from './sync'
 import { localDocument, sendToFirebase } from './firebaseTransport'
 import { snapshotStore } from '../lib/snapshotStore'
-import { parseChildScope } from '../sharing/scope'
+import { parseChildScope, type ChildScope } from '../sharing/scope'
 import type { OfflinePersistence } from './persistence'
 import { emptyState } from './model'
 
@@ -29,6 +35,77 @@ const connectedRuntimes = new Map<string, Runtime>()
 const collectedRuntimes = new FinalizationRegistry<string>((userId) => {
   if (!runtimes.get(userId)?.deref()) runtimes.delete(userId)
 })
+
+type MergeDocuments = (
+  documents: Record<string, LocalDocument>
+) => Promise<unknown>
+
+// Query caches can be incomplete; retain durable data until a server result.
+function watchServerDocuments(
+  source: Query,
+  merge: MergeDocuments,
+  keyForDocument: DocumentKey,
+  onError: (error: FirestoreError) => void,
+  report: (error: unknown) => void
+) {
+  let known: KeyedDocuments | undefined
+  return onSnapshot(
+    source,
+    { includeMetadataChanges: true },
+    (snapshot) => {
+      if (snapshot.metadata.fromCache) return
+      const changes = known ? snapshot.docChanges?.() : undefined
+      if (changes?.length === 0) return
+      if (!known || !changes)
+        known = keyedDocuments(snapshot.docs, keyForDocument)
+      else applyDocumentChanges(known, changes, keyForDocument)
+      void merge(Object.fromEntries(known.values())).catch(report)
+    },
+    onError
+  )
+}
+
+// A shared child reads its own rewards and only its entries in the owner's lists.
+function accountCollectionSource(
+  userId: string,
+  scope: ChildScope | null,
+  name: (typeof collections)[number]
+): Query {
+  if (!scope) return collection(db, 'users', userId, name)
+  if (name === 'rewards')
+    return collection(
+      db,
+      `users/${scope.ownerUid}/children/${scope.childId}/rewards`
+    )
+  return query(
+    collection(db, 'users', scope.ownerUid, name),
+    where('childId', '==', scope.childId)
+  )
+}
+
+function permissionErrorHandler(
+  scoped: boolean,
+  store: OfflineStore,
+  report: (error: unknown) => void
+) {
+  return (error: FirestoreError) => {
+    const denied = error.code === 'permission-denied'
+    if (!scoped) {
+      if (denied)
+        report(
+          new Error(
+            'Cloud access was denied. Local data is still available; check account access.'
+          )
+        )
+      return
+    }
+    if (!denied) return report(error)
+    void store
+      .revoke()
+      .then(() => report(new Error('Access to this child was removed.')))
+      .catch(report)
+  }
+}
 
 function createRuntime(userId: string) {
   const connections = new Set<symbol>()
@@ -114,64 +191,19 @@ function createRuntime(userId: string) {
           const childPath = scope
             ? `users/${scope.ownerUid}/children/${scope.childId}`
             : ''
-          const denied = (error: FirestoreError) => {
-            if (scope) {
-              if (error.code === 'permission-denied')
-                void store
-                  .revoke()
-                  .then(() =>
-                    report(new Error('Access to this child was removed.'))
-                  )
-                  .catch(report)
-              else report(error)
-            } else if (error.code === 'permission-denied')
-              report(
-                new Error(
-                  'Cloud access was denied. Local data is still available; check account access.'
-                )
-              )
-          }
-          // Query caches can be incomplete; retain durable data until a server result.
+          const denied = permissionErrorHandler(Boolean(scope), store, report)
           const watch = (
             source: Query,
-            merge: (
-              documents: Record<string, LocalDocument>
-            ) => Promise<unknown>,
-            keyForDocument: (id: string, data: LocalDocument) => string = (
-              id
-            ) => id,
+            merge: MergeDocuments,
+            keyForDocument: DocumentKey = (id) => id,
             register = true
           ) => {
-            let known: Map<string, [string, LocalDocument]> | undefined
-            const stop = onSnapshot(
+            const stop = watchServerDocuments(
               source,
-              { includeMetadataChanges: true },
-              (snapshot) => {
-                if (snapshot.metadata.fromCache) return
-                const changes = known ? snapshot.docChanges?.() : undefined
-                if (changes?.length === 0) return
-                if (!known || !changes) {
-                  known = new Map(
-                    snapshot.docs.map((doc) => {
-                      const data = localDocument(doc.data())
-                      return [doc.id, [keyForDocument(doc.id, data), data]]
-                    })
-                  )
-                } else {
-                  for (const change of changes) {
-                    if (change.type === 'removed') known.delete(change.doc.id)
-                    else {
-                      const data = localDocument(change.doc.data())
-                      known.set(change.doc.id, [
-                        keyForDocument(change.doc.id, data),
-                        data,
-                      ])
-                    }
-                  }
-                }
-                void merge(Object.fromEntries(known.values())).catch(report)
-              },
-              denied
+              merge,
+              keyForDocument,
+              denied,
+              report
             )
             if (register) cleanup.push(stop)
             return stop
@@ -264,14 +296,8 @@ function createRuntime(userId: string) {
           }
           for (const name of collections) {
             if (scope && name === 'children') continue
-            const source =
-              scope && name === 'rewards'
-                ? collection(db, `${childPath}/rewards`)
-                : collection(db, 'users', scope?.ownerUid ?? userId, name)
             watch(
-              scope && name !== 'rewards'
-                ? query(source, where('childId', '==', scope.childId))
-                : source,
+              accountCollectionSource(userId, scope, name),
               async (documents) => {
                 await store.mergeCollection(
                   name,
