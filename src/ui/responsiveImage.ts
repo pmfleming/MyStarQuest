@@ -21,7 +21,7 @@ const isVariantManifest = (value: unknown): value is ImageVariantManifest =>
       widths.every((width) => typeof width === 'number')
   )
 
-export const readImageVariants = (): ImageVariantManifest => {
+const readImageVariants = (): ImageVariantManifest => {
   if (builtVariants) return builtVariants
   const json =
     typeof document === 'undefined'
