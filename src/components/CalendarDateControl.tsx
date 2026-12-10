@@ -165,7 +165,6 @@ export default function CalendarDateControl({
                 </>
               )}
             </span>
-            <span>{value.charAt(0).toUpperCase() + value.slice(1)}</span>
           </button>
         ))}
       </div>
