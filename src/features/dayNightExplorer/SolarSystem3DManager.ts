@@ -179,17 +179,13 @@ export default class SolarSystem3DManager {
     this.renderer.setPixelRatio(this.rendererPixelRatio)
 
     this.ambientLight = new THREE.AmbientLight('#7aa2ff', 0.5)
-    this.scene.add(this.ambientLight)
 
     this.sunLight = new THREE.PointLight('#fff2c0', 22, 0, 2)
-    this.scene.add(this.sunLight)
 
-    const sunMaterial = new THREE.MeshBasicMaterial({ color: '#ffd76a' })
     this.sunMesh = new THREE.Mesh(
       new THREE.SphereGeometry(0.34, 48, 48),
-      sunMaterial
+      new THREE.MeshBasicMaterial({ color: '#ffd76a' })
     )
-    this.scene.add(this.sunMesh)
 
     this.orbitLine = new THREE.LineLoop(
       buildOrbitLine(EARTH_ORBIT_X, EARTH_ORBIT_Y),
@@ -199,18 +195,14 @@ export default class SolarSystem3DManager {
         opacity: 0.22,
       })
     )
-    this.scene.add(this.orbitLine)
 
     this.monthTickGroup = this.createMonthTicks()
-    this.scene.add(this.monthTickGroup)
 
     this.monthLabelGroup = this.createMonthLabels(
       initialState.monthLabelFontFamily
     )
-    this.scene.add(this.monthLabelGroup)
 
     this.earthOrbitAnchor = new THREE.Group()
-    this.scene.add(this.earthOrbitAnchor)
 
     this.earthTiltGroup = new THREE.Group()
     this.earthTiltGroup.rotation.z = THREE.MathUtils.degToRad(AXIAL_TILT_DEG)
@@ -243,7 +235,16 @@ export default class SolarSystem3DManager {
     this.earthMesh.add(this.cityMarkerGroup)
 
     this.starField = this.createStarField()
-    this.scene.add(this.starField)
+    this.scene.add(
+      this.ambientLight,
+      this.sunLight,
+      this.sunMesh,
+      this.orbitLine,
+      this.monthTickGroup,
+      this.monthLabelGroup,
+      this.earthOrbitAnchor,
+      this.starField
+    )
 
     this.updateSceneTargets(initialState)
     this.rebuildCityMarkers(initialState)

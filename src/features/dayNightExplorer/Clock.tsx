@@ -18,13 +18,71 @@ type HandConfig = {
   ref: RefObject<SVGGElement | null>
   angle: number
   image: string
-  width: number
-  height: number
-  baseRotation: number
   hitWidth: number
   hitStartY: number
-  hitEndY: number
 }
+
+/** The twelve numbers on one ring of the clock face. */
+type FaceRing = {
+  step: number
+  inset: number
+  radiusInset: number
+  lerp: number
+  fontSize: number
+  opacity?: number
+}
+const faceRings: FaceRing[] = [
+  {
+    step: 1,
+    inset: clockGeometry.numberInset,
+    radiusInset: clockGeometry.numberRadiusInset,
+    lerp: explorerUi.clockNumberLerp,
+    fontSize: clockGeometry.numberFontSize,
+  },
+  {
+    step: 5,
+    inset: clockGeometry.edgeInset,
+    radiusInset: clockGeometry.faceRadiusInset,
+    lerp: 0.04,
+    fontSize: clockGeometry.numberFontSize * 0.56,
+    opacity: 0.88,
+  },
+]
+
+const faceLabels = (ring: FaceRing, color: string, fontFamily: string) =>
+  Array.from({ length: 12 }, (_, index) => {
+    const label = (index + 1) * ring.step
+    const position = lerpPoint(
+      roundedRectPerimeterPoint(
+        (index + 1) / 12,
+        explorerUi.clockFaceWidth - ring.inset,
+        clockGeometry.faceHeight - ring.inset,
+        explorerUi.clockFaceRadius - ring.radiusInset
+      ),
+      { x: clockGeometry.cx, y: clockGeometry.cy },
+      ring.lerp
+    )
+    return (
+      <text
+        key={label}
+        x={position.x}
+        y={position.y}
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontSize={ring.fontSize}
+        fontWeight="bold"
+        fill={color}
+        fontFamily={fontFamily}
+        style={{
+          pointerEvents: 'none',
+          opacity: ring.opacity,
+          textShadow: '0 1px 2px rgba(255,255,255,0.65)',
+        }}
+      >
+        {label}
+      </text>
+    )
+  })
 
 export type ClockViewModel = ReturnType<typeof useExplorerClock>['view'] & {
   activityImage: string | null
@@ -74,83 +132,30 @@ const Clock = memo(({ theme, clock }: ClockProps) => {
     clock.overlayOpacity
   )
 
-  const hourNumbers = useMemo(
+  const [hourNumbers, outerMinuteLabels] = useMemo(
     () =>
-      Array.from({ length: 12 }, (_, index) => {
-        const hour = index + 1
-        const position = lerpPoint(
-          roundedRectPerimeterPoint(
-            hour / 12,
-            explorerUi.clockFaceWidth - clockGeometry.numberInset,
-            clockGeometry.faceHeight - clockGeometry.numberInset,
-            explorerUi.clockFaceRadius - clockGeometry.numberRadiusInset
-          ),
-          { x: clockGeometry.cx, y: clockGeometry.cy },
-          explorerUi.clockNumberLerp
-        )
-
-        return (
-          <text
-            key={hour}
-            x={position.x}
-            y={position.y}
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontSize={clockGeometry.numberFontSize}
-            fontWeight="bold"
-            fill={theme.colors.text}
-            fontFamily={theme.fonts.heading}
-            style={{
-              pointerEvents: 'none',
-              textShadow: '0 1px 2px rgba(255,255,255,0.65)',
-            }}
-          >
-            {hour}
-          </text>
-        )
-      }),
+      faceRings.map((ring) =>
+        faceLabels(ring, theme.colors.text, theme.fonts.heading)
+      ),
     [theme.colors.text, theme.fonts.heading]
   )
-
-  const outerMinuteLabels = useMemo(
-    () =>
-      Array.from({ length: 12 }, (_, index) => {
-        const labelValue = (index + 1) * 5
-        const label = labelValue === 60 ? '60' : String(labelValue)
-        const position = lerpPoint(
-          roundedRectPerimeterPoint(
-            (index + 1) / 12,
-            explorerUi.clockFaceWidth - clockGeometry.edgeInset,
-            clockGeometry.faceHeight - clockGeometry.edgeInset,
-            explorerUi.clockFaceRadius - clockGeometry.faceRadiusInset
-          ),
-          { x: clockGeometry.cx, y: clockGeometry.cy },
-          0.04
-        )
-
-        return (
-          <text
-            key={label}
-            x={position.x}
-            y={position.y}
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontSize={clockGeometry.numberFontSize * 0.56}
-            fontWeight="bold"
-            fill={theme.colors.text}
-            fontFamily={theme.fonts.heading}
-            style={{
-              pointerEvents: 'none',
-              opacity: 0.88,
-              textShadow: '0 1px 2px rgba(255,255,255,0.65)',
-            }}
-          >
-            {label}
-          </text>
-        )
-      }),
-    [theme.colors.text, theme.fonts.heading]
-  )
+  const topLayer: CSSProperties = {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: controlHeight,
+  }
+  const centeredTopLayer: CSSProperties = {
+    ...topLayer,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  }
+  const topCorners = {
+    borderTopLeftRadius: explorerUi.clockFaceRadius,
+    borderTopRightRadius: explorerUi.clockFaceRadius,
+  }
 
   const handConfigs: HandConfig[] = [
     {
@@ -158,36 +163,24 @@ const Clock = memo(({ theme, clock }: ClockProps) => {
       ref: clock.hourHandRef,
       angle: clock.hourAngle,
       image: hourHandSvg,
-      width: clockGeometry.hourHandWidth,
-      height: clockGeometry.hourHandHeight,
-      baseRotation: clockGeometry.hourHandBaseRotation,
       hitWidth: clockGeometry.handHitHour,
       hitStartY: clockGeometry.cy,
-      hitEndY: clockGeometry.cy - clockGeometry.hourHandHeight,
     },
     {
       id: 'minute',
       ref: clock.minuteHandRef,
       angle: clock.minuteAngle,
       image: minuteHandSvg,
-      width: clockGeometry.minuteHandWidth,
-      height: clockGeometry.minuteHandHeight,
-      baseRotation: clockGeometry.minuteHandBaseRotation,
       hitWidth: clockGeometry.handHitMinute,
       hitStartY: clockGeometry.cy,
-      hitEndY: clockGeometry.cy - clockGeometry.minuteHandHeight,
     },
     {
       id: 'second',
       ref: clock.secondHandRef,
       angle: clock.secondAngle,
       image: secondHandSvg,
-      width: clockGeometry.secondHandWidth,
-      height: clockGeometry.secondHandHeight,
-      baseRotation: clockGeometry.secondHandBaseRotation,
       hitWidth: clockGeometry.handHitSecond,
       hitStartY: clockGeometry.cy + clockGeometry.secondHandBaseOffset,
-      hitEndY: clockGeometry.cy - clockGeometry.secondHandHeight,
     },
   ]
 
@@ -227,13 +220,8 @@ const Clock = memo(({ theme, clock }: ClockProps) => {
 
         <div
           style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: controlHeight,
-            borderTopLeftRadius: explorerUi.clockFaceRadius,
-            borderTopRightRadius: explorerUi.clockFaceRadius,
+            ...topLayer,
+            ...topCorners,
             background: clock.explorerBackdropColor,
             zIndex: 2,
             pointerEvents: 'none',
@@ -244,14 +232,7 @@ const Clock = memo(({ theme, clock }: ClockProps) => {
           <div
             key={layer.key}
             style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: controlHeight,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+              ...centeredTopLayer,
               zIndex: layer.zIndex,
               pointerEvents: 'none',
             }}
@@ -265,8 +246,7 @@ const Clock = memo(({ theme, clock }: ClockProps) => {
                 height: controlHeight,
                 objectFit: 'cover',
                 objectPosition: 'center center',
-                borderTopLeftRadius: explorerUi.clockFaceRadius,
-                borderTopRightRadius: explorerUi.clockFaceRadius,
+                ...topCorners,
                 opacity: layer.opacity,
               }}
             />
@@ -275,14 +255,7 @@ const Clock = memo(({ theme, clock }: ClockProps) => {
 
         <div
           style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: controlHeight,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            ...centeredTopLayer,
             zIndex: 5,
             pointerEvents: 'none',
           }}
@@ -337,39 +310,44 @@ const Clock = memo(({ theme, clock }: ClockProps) => {
               overflow: 'visible',
             }}
           >
-            {handConfigs.map((hand) => (
-              <g
-                key={hand.id}
-                ref={hand.ref}
-                className="dne-clock-hand"
-                onPointerDown={(event) => clock.onPointerDown(event, hand.id)}
-                style={{
-                  transformOrigin: `${clockGeometry.cx}px ${clockGeometry.cy}px`,
-                  transform: `rotate(${hand.angle}deg)`,
-                  transition: clock.handTransition,
-                  filter: clock.isDragging ? 'none' : clockGeometry.handShadow,
-                }}
-              >
-                <image
-                  href={hand.image}
-                  x={clockGeometry.cx}
-                  y={clockGeometry.cy - hand.height}
-                  width={hand.width}
-                  height={hand.height}
-                  preserveAspectRatio="xMidYMid meet"
-                  transform={`rotate(${hand.baseRotation} ${clockGeometry.cx} ${clockGeometry.cy})`}
-                />
-                <line
-                  x1={clockGeometry.cx}
-                  y1={hand.hitStartY}
-                  x2={clockGeometry.cx}
-                  y2={hand.hitEndY}
-                  stroke="transparent"
-                  strokeWidth={hand.hitWidth}
-                  strokeLinecap="round"
-                />
-              </g>
-            ))}
+            {handConfigs.map((hand) => {
+              const height = clockGeometry[`${hand.id}HandHeight`]
+              return (
+                <g
+                  key={hand.id}
+                  ref={hand.ref}
+                  className="dne-clock-hand"
+                  onPointerDown={(event) => clock.onPointerDown(event, hand.id)}
+                  style={{
+                    transformOrigin: `${clockGeometry.cx}px ${clockGeometry.cy}px`,
+                    transform: `rotate(${hand.angle}deg)`,
+                    transition: clock.handTransition,
+                    filter: clock.isDragging
+                      ? 'none'
+                      : clockGeometry.handShadow,
+                  }}
+                >
+                  <image
+                    href={hand.image}
+                    x={clockGeometry.cx}
+                    y={clockGeometry.cy - height}
+                    width={clockGeometry[`${hand.id}HandWidth`]}
+                    height={height}
+                    preserveAspectRatio="xMidYMid meet"
+                    transform={`rotate(${clockGeometry[`${hand.id}HandBaseRotation`]} ${clockGeometry.cx} ${clockGeometry.cy})`}
+                  />
+                  <line
+                    x1={clockGeometry.cx}
+                    y1={hand.hitStartY}
+                    x2={clockGeometry.cx}
+                    y2={clockGeometry.cy - height}
+                    stroke="transparent"
+                    strokeWidth={hand.hitWidth}
+                    strokeLinecap="round"
+                  />
+                </g>
+              )
+            })}
 
             <image
               href={pivotSvg}
