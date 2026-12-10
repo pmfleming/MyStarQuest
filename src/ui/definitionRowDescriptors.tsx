@@ -15,6 +15,7 @@ import type { Theme } from '../contexts/ThemeContext'
 import type { ChildProfile, RewardRecord } from '../data/types'
 import { uiTokens } from '../tokens'
 import type { ListRowDescriptor } from '../components/ui/standardActionListTypes'
+import { responsiveImage } from './responsiveImage'
 
 type ThemeOption = {
   id: ThemeId
@@ -225,6 +226,10 @@ export const createRewardDefinitionListRowDescriptor = (
         <ActionImage src={getThemeAsset(deps.theme.id, 'buyRewardIcon')} />
       ) : (
         <img
+          {...responsiveImage(
+            getThemeAsset(deps.theme.id, 'lockedRewardIcon'),
+            '22px'
+          )}
           src={getThemeAsset(deps.theme.id, 'lockedRewardIcon')}
           alt=""
           aria-hidden="true"

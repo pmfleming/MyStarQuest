@@ -9,6 +9,7 @@ import { useDinnerCountdownState } from '../hooks/useDinnerCountdownState'
 import { MAX_DINNER_SLICES, MIN_DINNER_SLICES } from '../data/taskLimits'
 import MealPlateReveal from './MealPlateReveal'
 import { getThemeAsset, hasIllustratedTheme } from '../ui/themeAssets'
+import { responsiveImage } from '../ui/responsiveImage'
 
 /* ------------------------------------------------------------------ */
 /*  Constants                                                          */
@@ -559,6 +560,7 @@ const renderCountdownPlateDisplay = ({
             >
               {biteIcon && !hasPlateReveal && (
                 <img
+                  {...responsiveImage(biteIcon, '64px')}
                   src={biteIcon}
                   alt="Chewing..."
                   className="animate-bounce"

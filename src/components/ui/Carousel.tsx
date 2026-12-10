@@ -3,6 +3,7 @@ import { ActionFeedback } from './ActionFeedback'
 import type { CSSProperties, ReactNode } from 'react'
 import { useMemo, useState } from 'react'
 import { useTheme } from '../../contexts/ThemeContext'
+import { responsiveImage } from '../../ui/responsiveImage'
 
 type CarouselItem = {
   id: string | number
@@ -37,6 +38,7 @@ const getRequiredItem = (items: CarouselItem[], index: number) => {
 const CarouselIcon = ({ item }: { item: CarouselItem }) =>
   item.image ? (
     <img
+      {...responsiveImage(item.image, '70px')}
       src={item.image}
       alt={item.label}
       loading="lazy"

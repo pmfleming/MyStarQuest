@@ -9,6 +9,7 @@ import { useTheme } from '../contexts/ThemeContext'
 import { getSchoolEventImage } from '../ui/schoolEventAssets'
 import { PARENT_SHARING_ENABLED } from './availability'
 import SharingInDevelopment from './SharingInDevelopment'
+import { responsiveImage } from '../ui/responsiveImage'
 export default function ParentAccessPanel({ child }: { child: ChildProfile }) {
   const { canAdmin } = useDataScope()
   if (!canAdmin) return null
@@ -80,6 +81,10 @@ function ActiveParentAccessPanel({ child }: { child: ChildProfile }) {
       aria-label={`Parents for ${child.displayName}`}
     >
       <img
+        {...responsiveImage(
+          getSchoolEventImage(theme.id, 'parent-meeting'),
+          '96px'
+        )}
         src={getSchoolEventImage(theme.id, 'parent-meeting')}
         alt="Parents"
         width={96}

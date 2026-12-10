@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { uiTokens } from '../../tokens'
 import ArtworkMotionSource from './ArtworkMotionSource'
+import { responsiveImage } from '../../ui/responsiveImage'
 import './actionArtwork.css'
 
 export const ActionImage = ({ src }: { src: string | undefined }) => {
@@ -8,6 +9,7 @@ export const ActionImage = ({ src }: { src: string | undefined }) => {
     <picture style={{ display: 'contents' }}>
       <ArtworkMotionSource src={src} />
       <img
+        {...responsiveImage(src, '24px')}
         src={src}
         alt=""
         aria-hidden="true"

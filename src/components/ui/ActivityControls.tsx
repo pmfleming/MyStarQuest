@@ -7,6 +7,7 @@ import StarDisplay from './StarDisplay'
 import StepperButton from './StepperButton'
 
 import type { ActivityResult } from '../../lib/activityOutcome'
+import { responsiveImage } from '../../ui/responsiveImage'
 
 export type ActivityChoreProps = {
   theme: Theme
@@ -149,6 +150,10 @@ const ActivityResultBar = ({
         return (
           <img
             key={`result-${index}`}
+            {...responsiveImage(
+              result === 'correct' ? correctIcon : incorrectIcon,
+              `${statusIconSize}px`
+            )}
             src={result === 'correct' ? correctIcon : incorrectIcon}
             alt={hideAlt ? '' : result === 'correct' ? 'Correct' : 'Incorrect'}
             style={{

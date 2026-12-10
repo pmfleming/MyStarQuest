@@ -5,6 +5,7 @@ import {
   getChildAvatar,
 } from '../ui/avatarOptions'
 import Carousel from './ui/Carousel'
+import { responsiveImage } from '../ui/responsiveImage'
 
 export default function ChildAvatar({
   child,
@@ -15,6 +16,7 @@ export default function ChildAvatar({
 }) {
   return (
     <img
+      {...responsiveImage(getChildAvatar(child).image, `${size}px`)}
       src={getChildAvatar(child).image}
       alt=""
       width={size}

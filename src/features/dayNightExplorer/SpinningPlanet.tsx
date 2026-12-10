@@ -6,6 +6,7 @@ import type {
   ExplorerFocusId,
   ExplorerFocusOption,
 } from './dayNightExplorerOptions'
+import { responsiveImage } from '../../ui/responsiveImage'
 
 type SpinningPlanetProps = {
   theme: Theme
@@ -72,6 +73,10 @@ const SpinningPlanet = memo(
                     onClick={() => onSelect(option.id)}
                   >
                     <img
+                      {...responsiveImage(
+                        option.icon,
+                        `${explorerUi.locationButtonSize}px`
+                      )}
                       src={option.icon}
                       alt=""
                       aria-hidden="true"

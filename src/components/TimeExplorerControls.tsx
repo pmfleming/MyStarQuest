@@ -15,6 +15,7 @@ import {
   WEATHER_LABELS,
   type WeatherScene,
 } from '../lib/weather/weatherConditions'
+import { responsiveImage } from '../ui/responsiveImage'
 type HeaderIconKind = 'clock' | 'calendar' | 'thermometer' | 'globe'
 
 type Props = {
@@ -65,12 +66,17 @@ export default function TimeExplorerControls({
       return (
         <span className="relative block h-16 w-16 max-w-full shrink-0">
           <img
+            {...responsiveImage(
+              theme.id === 'teenie' ? teenieGlobeIcon : globeIcon,
+              '64px'
+            )}
             src={theme.id === 'teenie' ? teenieGlobeIcon : globeIcon}
             alt=""
             aria-hidden="true"
             className="h-full w-full object-contain"
           />
           <img
+            {...responsiveImage(currentCity.icon, '20px')}
             src={currentCity.icon}
             alt=""
             aria-hidden="true"
@@ -182,6 +188,7 @@ export default function TimeExplorerControls({
           }}
         >
           <img
+            {...responsiveImage(getThemeAsset(theme.id, 'nowIcon'), '56px')}
             src={getThemeAsset(theme.id, 'nowIcon')}
             alt=""
             aria-hidden="true"

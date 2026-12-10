@@ -44,6 +44,7 @@ import SegmentedChoiceControl, {
   type SegmentedChoiceOption,
 } from './ui/SegmentedChoiceControl'
 import { getChoiceFeedbackAnimationStyles } from './ui/activityAnimationStyles'
+import { responsiveImage } from '../ui/responsiveImage'
 
 const MODE_OPTIONS: SegmentedChoiceOption<AnimalMode>[] = [
   {
@@ -413,6 +414,7 @@ function SoloAnswerChoices({
             >
               {content.image && (
                 <img
+                  {...responsiveImage(content.image, '120px')}
                   src={content.image}
                   decoding="async"
                   alt=""

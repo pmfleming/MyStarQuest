@@ -22,6 +22,7 @@ import { getThemeActionIcon } from '../ui/themeActionAssets'
 import { AsyncButton } from './ui/AsyncButton'
 import './AppMenu.css'
 import ChildAvatar from './ChildAvatar'
+import { responsiveImage } from '../ui/responsiveImage'
 type AppMenuProps = {
   theme: Theme
   onResetToday?: () => Promise<void>
@@ -72,7 +73,13 @@ const ResetButton = ({
     onClick={() => runReset(onReset)}
   >
     {icon ? (
-      <img src={icon} alt="" width={36} height={36} />
+      <img
+        {...responsiveImage(icon, '36px')}
+        src={icon}
+        alt=""
+        width={36}
+        height={36}
+      />
     ) : (
       <span aria-hidden="true">↻</span>
     )}
@@ -230,6 +237,10 @@ const MenuSheet = ({
           >
             {getThemeAsset(theme.id, 'childrenIcon') ? (
               <img
+                {...responsiveImage(
+                  getThemeAsset(theme.id, 'childrenIcon'),
+                  '36px'
+                )}
                 src={getThemeAsset(theme.id, 'childrenIcon')}
                 alt=""
                 width={36}
@@ -257,6 +268,7 @@ const MenuSheet = ({
         >
           {getThemeAsset(theme.id, 'exitIcon') ? (
             <img
+              {...responsiveImage(getThemeAsset(theme.id, 'exitIcon'), '36px')}
               src={getThemeAsset(theme.id, 'exitIcon')}
               alt=""
               width={36}

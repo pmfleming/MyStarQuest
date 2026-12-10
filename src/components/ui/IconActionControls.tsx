@@ -11,6 +11,7 @@ import {
   getStandardUtilityActionStyle,
   type StandardActionVariant,
 } from './standardActionStyles'
+import { responsiveImage } from '../../ui/responsiveImage'
 
 type IconFit = 'contain' | 'cover'
 
@@ -36,6 +37,10 @@ export const StandardIconImage = ({
   <picture style={{ display: 'contents' }}>
     <ArtworkMotionSource src={src} />
     <img
+      {...responsiveImage(
+        src,
+        typeof width === 'number' ? `${width}px` : '96px'
+      )}
       src={src}
       alt=""
       aria-hidden="true"

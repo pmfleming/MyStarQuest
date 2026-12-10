@@ -2,6 +2,7 @@ import { AsyncButton } from './AsyncButton'
 import { getThemeAsset } from '../../ui/themeAssets'
 import type { Theme } from '../../contexts/ThemeContext'
 import { uiTokens } from '../../tokens'
+import { responsiveImage } from '../../ui/responsiveImage'
 
 export type CrownDifficultyOption<T extends string> = {
   value: T
@@ -77,6 +78,10 @@ const CrownDifficultyControl = <T extends string>({
             {Array.from({ length: option.crowns }, (_, index) => (
               <img
                 key={`${option.value}-${index}`}
+                {...responsiveImage(
+                  getThemeAsset(theme.id, 'difficultyIcon'),
+                  `${crownSize}px`
+                )}
                 src={getThemeAsset(theme.id, 'difficultyIcon')}
                 alt=""
                 decoding="async"

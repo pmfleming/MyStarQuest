@@ -2,10 +2,11 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { configDefaults, defineConfig } from 'vitest/config'
 import { offlinePlugin } from './scripts/offlinePlugin.ts'
+import { imageVariantsPlugin } from './scripts/imageVariantsPlugin.ts'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), offlinePlugin()],
+  plugins: [react(), tailwindcss(), imageVariantsPlugin(), offlinePlugin()],
   optimizeDeps: {
     entries: ['index.html', 'tests/fixtures/*.html'],
   },

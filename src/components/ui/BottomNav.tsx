@@ -11,6 +11,7 @@ import {
   getTabIndex,
   type AppTabId,
 } from '../../lib/tabNavigation'
+import { responsiveImage } from '../../ui/responsiveImage'
 
 interface BottomNavProps {
   theme: Theme
@@ -72,6 +73,10 @@ const BottomNav = ({ theme, activeTabId }: BottomNavProps) => {
             <picture style={{ display: 'contents' }}>
               <ArtworkMotionSource src={getTabIcon(tab.id, theme.id)} />
               <img
+                {...responsiveImage(
+                  getTabIcon(tab.id, theme.id),
+                  `${uiTokens.topIconSize}px`
+                )}
                 src={getTabIcon(tab.id, theme.id)}
                 alt=""
                 aria-hidden="true"

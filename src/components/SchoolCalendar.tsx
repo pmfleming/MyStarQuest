@@ -32,6 +32,7 @@ import { uiTokens } from '../tokens'
 
 import CalendarWeekdays from './CalendarWeekdays'
 import { calendarWeekdays } from '../ui/calendarWeekdayAssets'
+import { responsiveImage } from '../ui/responsiveImage'
 import './SchoolCalendar.css'
 
 const getMondayFirstOffset = (date: Date) => (date.getDay() + 6) % 7
@@ -254,6 +255,7 @@ export default function SchoolCalendar({ theme }: SchoolCalendarProps) {
                       />
                     )}
                     <img
+                      {...responsiveImage(icon, '80px')}
                       src={icon}
                       alt={
                         illustrated?.titleEn ??

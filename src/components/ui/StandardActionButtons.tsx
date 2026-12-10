@@ -23,6 +23,7 @@ import type {
   ActionVariant,
   CardUtilityPresentation,
 } from './standardActionListTypes'
+import { responsiveImage } from '../../ui/responsiveImage'
 
 export const DefaultActionIcon = ({
   theme,
@@ -38,6 +39,7 @@ export const DefaultActionIcon = ({
 
   return (
     <img
+      {...responsiveImage(artwork, '64px')}
       src={artwork}
       alt=""
       aria-hidden="true"
@@ -207,6 +209,10 @@ export const StandardActionButtons = <T,>({
           ariaLabel: utility.confirmLabel,
           icon: (
             <img
+              {...responsiveImage(
+                getThemeAsset(theme.id, 'confirmExitImage'),
+                '200px'
+              )}
               src={getThemeAsset(theme.id, 'confirmExitImage')}
               alt=""
               className="h-full w-full object-contain"
@@ -221,6 +227,10 @@ export const StandardActionButtons = <T,>({
           ariaLabel: utility.cancelLabel,
           icon: (
             <img
+              {...responsiveImage(
+                getThemeAsset(theme.id, 'continueActivityImage'),
+                '200px'
+              )}
               src={getThemeAsset(theme.id, 'continueActivityImage')}
               alt=""
               className="h-full w-full object-contain"

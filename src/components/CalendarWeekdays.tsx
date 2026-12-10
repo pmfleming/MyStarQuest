@@ -3,6 +3,7 @@ import type { Theme } from '../contexts/ThemeContext'
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { calendarWeekdays as weekdays } from '../ui/calendarWeekdayAssets'
+import { responsiveImage } from '../ui/responsiveImage'
 import './CalendarWeekdays.css'
 
 export default function CalendarWeekdays({
@@ -50,6 +51,7 @@ export default function CalendarWeekdays({
         }}
       >
         <img
+          {...responsiveImage(teenie ? weekday.ping : weekday.symbol, '72px')}
           src={teenie ? weekday.ping : weekday.symbol}
           alt=""
           aria-hidden="true"

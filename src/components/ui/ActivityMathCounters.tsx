@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { responsiveImage } from '../../ui/responsiveImage'
 
 const popInAnimation = (name: string, delay: number) =>
   `${name} 0.3s cubic-bezier(0.175,0.885,0.32,1.275) ${delay}s both`
@@ -24,6 +25,7 @@ export function MathCounter({
 }: MathCounterProps) {
   const counter = (
     <img
+      {...responsiveImage(src, `${size}px`)}
       src={src}
       alt={alt}
       style={{
@@ -140,6 +142,7 @@ export function TenRod({
       {Array.from({ length: 10 }).map((_, index) => (
         <img
           key={index}
+          {...responsiveImage(src, `${counterSize}px`)}
           src={src}
           alt=""
           style={{
