@@ -12,6 +12,15 @@ const BUILT_RASTER = /^\/assets\/([^/?#]+\.(?:webp|png|jpe?g))$/
 
 let builtVariants: ImageVariantManifest | undefined
 
+const isVariantManifest = (value: unknown): value is ImageVariantManifest =>
+  typeof value === 'object' &&
+  value !== null &&
+  Object.values(value).every(
+    (widths) =>
+      Array.isArray(widths) &&
+      widths.every((width) => typeof width === 'number')
+  )
+
 export const readImageVariants = (): ImageVariantManifest => {
   if (builtVariants) return builtVariants
   const json =
@@ -19,7 +28,8 @@ export const readImageVariants = (): ImageVariantManifest => {
       ? undefined
       : document.getElementById(IMAGE_VARIANTS_ELEMENT_ID)?.textContent
   try {
-    builtVariants = json ? (JSON.parse(json) as ImageVariantManifest) : {}
+    const parsed: unknown = json ? JSON.parse(json) : {}
+    builtVariants = isVariantManifest(parsed) ? parsed : {}
   } catch {
     builtVariants = {}
   }

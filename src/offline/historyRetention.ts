@@ -1,4 +1,4 @@
-import type { HistoryCollection, LocalDocument, OfflineState } from './model'
+import type { LocalDocument, OfflineState } from './model'
 import { historyRange, type HistoryPeriod } from '../lib/calendarHistory'
 
 const DAY_MS = 86_400_000
@@ -58,8 +58,9 @@ export function rememberRedemptions(
 }
 export function pruneHistory(state: OfflineState, now = Date.now()) {
   let changed = rememberRedemptions(state, state.history?.redemptions ?? {})
-  for (const [name, documents] of Object.entries(state.history ?? {})) {
-    const window = state.historyWindows?.[name as HistoryCollection]
+  for (const name of ['starEvents', 'redemptions'] as const) {
+    const documents = state.history?.[name] ?? {}
+    const window = state.historyWindows?.[name]
     for (const [id, data] of Object.entries(documents)) {
       // Unrecognised legacy dates are retained rather than silently discarded.
       if (retainHistoryDocument(data, window, now)) continue

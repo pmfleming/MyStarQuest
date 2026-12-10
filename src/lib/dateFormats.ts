@@ -26,7 +26,8 @@ export function dateFormats(timeZone: string) {
   let formats = cache.get(timeZone)
   if (!formats) {
     formats = createFormats(timeZone)
-    if (cache.size === 16) cache.delete(cache.keys().next().value!)
+    const oldest = cache.keys().next()
+    if (cache.size === 16 && !oldest.done) cache.delete(oldest.value)
     cache.set(timeZone, formats)
   }
   return formats

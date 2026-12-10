@@ -89,7 +89,11 @@ function selectOutfit(
       layers: ['snowsuit'],
     }
   }
-  if (!wet) return outfits[band]!
+  if (!wet) {
+    const outfit = outfits[band]
+    if (!outfit) throw new RangeError(`No outfit for temperature band ${band}`)
+    return outfit
+  }
   if (band === outfits.length - 1) {
     return {
       description:
