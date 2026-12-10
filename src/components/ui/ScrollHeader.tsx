@@ -12,18 +12,17 @@ export default function ScrollHeader({
   height: number
   ref: Ref<HTMLDivElement>
 }) {
+  const style: CSSProperties & Record<'--scroll-header-progress', number> = {
+    height: height + 24,
+    '--scroll-header-progress': progress,
+  }
   return (
     <div
       ref={ref}
       className="scroll-header"
       data-hidden={progress === 1}
       inert={progress === 1}
-      style={
-        {
-          height: height + 24,
-          '--scroll-header-progress': progress,
-        } as CSSProperties
-      }
+      style={style}
     >
       {children}
     </div>

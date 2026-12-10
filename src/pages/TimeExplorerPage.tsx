@@ -73,6 +73,12 @@ const TimeExplorerPage = () => {
     return weather.retry()
   }
   const weatherLabel = `Show weather: ${explorer.weatherCity.label}${exploration.isExploring ? `, Your weather, ${getExplorationDescription(exploration)}` : weather.data ? `, ${getWeatherDescription(weather.data)}, ${formatTemperature(weather.data.temperature)}` : ''}`
+  const panelStackStyle: CSSProperties &
+    Record<'--explorer-panel-gap', string> = {
+    ...getSurfaceWidthConstraints(),
+    '--explorer-panel-gap': `${uiTokens.singleVerticalSpace}px`,
+    paddingBottom: '96px',
+  }
 
   return (
     <TabContent
@@ -96,16 +102,7 @@ const TimeExplorerPage = () => {
         </header>
       }
     >
-      <div
-        className="mx-auto flex w-full flex-col"
-        style={
-          {
-            ...getSurfaceWidthConstraints(),
-            '--explorer-panel-gap': `${uiTokens.singleVerticalSpace}px`,
-            paddingBottom: '96px',
-          } as CSSProperties
-        }
-      >
+      <div className="mx-auto flex w-full flex-col" style={panelStackStyle}>
         {globeVisible && (
           <WhimsicalViewTransition
             animateOnMount={animatePanelMounts}

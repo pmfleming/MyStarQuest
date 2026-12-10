@@ -207,22 +207,21 @@ const StarInfoBox = ({
   const heroState = STAR_TRANSITIONS[phase].hero
   const visualCount = Math.max(1, Math.min(count, 50))
   const countReady = phase === 'gathered' && count === totalStars
+  const style: CSSProperties & Record<`--star-${string}`, string> = {
+    '--star-primary': theme.colors.primary,
+    '--star-secondary': theme.colors.secondary,
+    '--star-accent': theme.colors.accent,
+    '--star-surface': theme.colors.surface,
+    '--star-heading-font': theme.fonts.heading,
+    color: theme.colors.text,
+    fontFamily: theme.fonts.body,
+  }
 
   return (
     <header
       className="star-info"
       aria-label={childName ? `${childName}'s stars` : 'Stars'}
-      style={
-        {
-          '--star-primary': theme.colors.primary,
-          '--star-secondary': theme.colors.secondary,
-          '--star-accent': theme.colors.accent,
-          '--star-surface': theme.colors.surface,
-          '--star-heading-font': theme.fonts.heading,
-          color: theme.colors.text,
-          fontFamily: theme.fonts.body,
-        } as CSSProperties
-      }
+      style={style}
     >
       {avatarControl}
       <div className="star-info__identity" data-visible={countReady}>

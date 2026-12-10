@@ -36,6 +36,12 @@ const DIFFICULTIES = [
   { value: 'mixed' as const, label: 'Mixed: 2, 3 or 4 friends', crowns: 3 },
 ]
 
+const bowlStyle = (
+  count: number
+): CSSProperties & Record<'--sharing-rows', number> => ({
+  '--sharing-rows': Math.max(1, Math.ceil(count / 5)),
+})
+
 export default function SharingTester(props: SharingTesterProps) {
   const { theme, isRunning, difficulty = 'easy', onDifficultyChange } = props
   const [problem, setProblem] = useState(EMPTY_PROBLEM)
@@ -109,6 +115,13 @@ export default function SharingTester(props: SharingTesterProps) {
     Array.from({ length: count }, (_, index) => (
       <SharingToken key={index} treat={treat} dropped />
     ))
+  const boardStyle: CSSProperties & Record<`--sharing-${string}`, string> = {
+    '--sharing-primary': theme.colors.primary,
+    '--sharing-accent': theme.colors.accent,
+    '--sharing-surface': theme.colors.surface,
+    color: theme.colors.text,
+    fontFamily: theme.fonts.heading,
+  }
 
   return (
     <MathActivityShell
@@ -141,15 +154,7 @@ export default function SharingTester(props: SharingTesterProps) {
             data-friends={problem.containers}
             role="group"
             aria-label={`Share ${problem.total} ${symbolName} equally between ${problem.containers} friends`}
-            style={
-              {
-                '--sharing-primary': theme.colors.primary,
-                '--sharing-accent': theme.colors.accent,
-                '--sharing-surface': theme.colors.surface,
-                color: theme.colors.text,
-                fontFamily: theme.fonts.heading,
-              } as CSSProperties
-            }
+            style={boardStyle}
           >
             <div
               className="sharing-pool"
@@ -178,7 +183,8 @@ export default function SharingTester(props: SharingTesterProps) {
             </div>
             <div className="sharing-containers">
               {counts.map((count, index) => {
-                const friend = friends[index]!
+                const friend = friends[index]
+                if (!friend) return null
                 const mood = moodFor(count)
                 const speech = speechFor(count)
                 return (
@@ -199,14 +205,7 @@ export default function SharingTester(props: SharingTesterProps) {
                       <div className="sharing-bowl" aria-hidden="true">
                         <div
                           className="sharing-counters"
-                          style={
-                            {
-                              '--sharing-rows': Math.max(
-                                1,
-                                Math.ceil(count / 5)
-                              ),
-                            } as CSSProperties
-                          }
+                          style={bowlStyle(count)}
                         >
                           {counters(count)}
                         </div>
