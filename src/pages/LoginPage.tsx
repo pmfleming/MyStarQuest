@@ -88,6 +88,7 @@ const LoginPage = () => {
           }
           icon={
             <img
+              decoding="async"
               src={googleIcon}
               alt="Google"
               style={{

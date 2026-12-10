@@ -73,6 +73,7 @@ const SpinningPlanet = memo(
                     onClick={() => onSelect(option.id)}
                   >
                     <img
+                      decoding="async"
                       {...responsiveImage(
                         option.icon,
                         `${explorerUi.locationButtonSize}px`

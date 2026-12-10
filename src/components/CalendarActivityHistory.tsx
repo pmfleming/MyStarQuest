@@ -49,7 +49,7 @@ function HistoryCount({
 }) {
   return (
     <span className="calendar-history__count" role="img" aria-label={label}>
-      <img src={image} alt="" />
+      <img decoding="async" src={image} alt="" />
       <strong aria-hidden="true">{value}</strong>
     </span>
   )
@@ -229,7 +229,7 @@ export default function CalendarActivityHistory({
               color: view === value ? '#fff' : theme.colors.text,
             }}
           >
-            <img src={historyIcon(theme, value)} alt="" />
+            <img decoding="async" src={historyIcon(theme, value)} alt="" />
             {count !== undefined && childId && !loading && !error && (
               <strong aria-hidden="true">{count}</strong>
             )}
@@ -243,7 +243,11 @@ export default function CalendarActivityHistory({
           role="status"
           aria-label="Select a child to see their history"
         >
-          <img src={getThemeAsset(theme.id, 'childrenIcon')} alt="" />
+          <img
+            decoding="async"
+            src={getThemeAsset(theme.id, 'childrenIcon')}
+            alt=""
+          />
           <span aria-hidden="true">?</span>
         </div>
       ) : loading ? (
@@ -263,7 +267,11 @@ export default function CalendarActivityHistory({
               role="alert"
               aria-label="History could not be loaded. Reopen the calendar to try again."
             >
-              <img src={getThemeAsset(theme.id, 'quizIncorrectImage')} alt="" />
+              <img
+                decoding="async"
+                src={getThemeAsset(theme.id, 'quizIncorrectImage')}
+                alt=""
+              />
               <span aria-hidden="true">Unavailable</span>
             </div>
           )}
@@ -288,6 +296,7 @@ export default function CalendarActivityHistory({
                 <div className="calendar-history__day-clip">
                   <h4 className="calendar-history__day">
                     <img
+                      decoding="async"
                       src={getThemeAsset(theme.id, 'storyProgressIcon')}
                       alt=""
                       aria-hidden="true"

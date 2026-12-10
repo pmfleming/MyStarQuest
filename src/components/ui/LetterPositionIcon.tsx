@@ -21,7 +21,11 @@ export default function LetterPositionIcon({
       {['A', 'B', 'C'].map((letter, index) =>
         index === (anywhere ? 1 : 0) ? (
           <span key={letter} className="letter-position-gap">
-            <img src={themeId === 'teenie' ? heartping : crown} alt="" />
+            <img
+              decoding="async"
+              src={themeId === 'teenie' ? heartping : crown}
+              alt=""
+            />
             {anywhere && <span className="letter-position-arrows">↔</span>}
           </span>
         ) : (

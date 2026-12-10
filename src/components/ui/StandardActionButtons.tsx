@@ -209,6 +209,7 @@ export const StandardActionButtons = <T,>({
           ariaLabel: utility.confirmLabel,
           icon: (
             <img
+              decoding="async"
               {...responsiveImage(
                 getThemeAsset(theme.id, 'confirmExitImage'),
                 '200px'
@@ -227,6 +228,7 @@ export const StandardActionButtons = <T,>({
           ariaLabel: utility.cancelLabel,
           icon: (
             <img
+              decoding="async"
               {...responsiveImage(
                 getThemeAsset(theme.id, 'continueActivityImage'),
                 '200px'

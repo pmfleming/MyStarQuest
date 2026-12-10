@@ -88,6 +88,7 @@ const WaterToiletMonitor = ({
           >
             {image ? (
               <img
+                decoding="async"
                 src={image}
                 alt={label}
                 style={{

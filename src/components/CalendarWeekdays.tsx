@@ -51,6 +51,7 @@ export default function CalendarWeekdays({
         }}
       >
         <img
+          decoding="async"
           {...responsiveImage(teenie ? weekday.ping : weekday.symbol, '72px')}
           src={teenie ? weekday.ping : weekday.symbol}
           alt=""
@@ -78,6 +79,7 @@ export default function CalendarWeekdays({
               }}
             >
               <img
+                decoding="async"
                 src={teenie ? weekday.ping : weekday.symbol}
                 alt={`${weekday.day} enlarged`}
               />

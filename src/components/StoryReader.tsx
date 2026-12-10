@@ -162,6 +162,7 @@ export default function StoryReader({
             onClick={() => turn(step)}
           >
             <img
+              decoding="async"
               src={getThemeAsset(theme.id, 'storyPageIcon')}
               alt=""
               aria-hidden="true"
@@ -202,6 +203,7 @@ export default function StoryReader({
                     alt=""
                     aria-hidden="true"
                     draggable={false}
+                    loading="lazy"
                     decoding="async"
                     fetchPriority="low"
                   />
@@ -217,6 +219,7 @@ export default function StoryReader({
             title="Return to tests"
           >
             <img
+              decoding="async"
               src={getThemeAsset(theme.id, 'storyReturnIcon')}
               alt=""
               aria-hidden="true"
@@ -241,6 +244,7 @@ export default function StoryReader({
             aria-label={`Page ${displayedPage + 1} of ${story.panels.length}`}
           >
             <img
+              decoding="async"
               src={getThemeAsset(theme.id, 'storyProgressIcon')}
               alt=""
               aria-hidden="true"

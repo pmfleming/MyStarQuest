@@ -120,6 +120,7 @@ const CounterCollection = ({
         }}
       >
         <img
+          decoding="async"
           src={getThemeAsset(theme.id, 'placeValueCounter')}
           alt=""
           style={{

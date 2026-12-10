@@ -66,6 +66,7 @@ export default function TimeExplorerControls({
       return (
         <span className="relative block h-16 w-16 max-w-full shrink-0">
           <img
+            decoding="async"
             {...responsiveImage(
               theme.id === 'teenie' ? teenieGlobeIcon : globeIcon,
               '64px'
@@ -76,6 +77,7 @@ export default function TimeExplorerControls({
             className="h-full w-full object-contain"
           />
           <img
+            decoding="async"
             {...responsiveImage(currentCity.icon, '20px')}
             src={currentCity.icon}
             alt=""
@@ -188,6 +190,7 @@ export default function TimeExplorerControls({
           }}
         >
           <img
+            decoding="async"
             {...responsiveImage(getThemeAsset(theme.id, 'nowIcon'), '56px')}
             src={getThemeAsset(theme.id, 'nowIcon')}
             alt=""

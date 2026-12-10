@@ -81,6 +81,7 @@ function ActiveParentAccessPanel({ child }: { child: ChildProfile }) {
       aria-label={`Parents for ${child.displayName}`}
     >
       <img
+        decoding="async"
         {...responsiveImage(
           getSchoolEventImage(theme.id, 'parent-meeting'),
           '96px'

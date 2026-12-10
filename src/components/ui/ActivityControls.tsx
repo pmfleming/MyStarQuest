@@ -149,6 +149,7 @@ const ActivityResultBar = ({
 
         return (
           <img
+            decoding="async"
             key={`result-${index}`}
             {...responsiveImage(
               result === 'correct' ? correctIcon : incorrectIcon,

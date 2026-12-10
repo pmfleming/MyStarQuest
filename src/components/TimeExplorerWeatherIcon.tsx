@@ -38,6 +38,7 @@ export default function TimeExplorerWeatherIcon({
       className="relative block h-16 w-16 max-w-full shrink-0"
     >
       <img
+        decoding="async"
         src={themeId === 'teenie' ? teenie : princess}
         alt=""
         className="h-full w-full object-contain"

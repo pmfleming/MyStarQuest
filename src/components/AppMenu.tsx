@@ -74,6 +74,7 @@ const ResetButton = ({
   >
     {icon ? (
       <img
+        decoding="async"
         {...responsiveImage(icon, '36px')}
         src={icon}
         alt=""
@@ -237,6 +238,7 @@ const MenuSheet = ({
           >
             {getThemeAsset(theme.id, 'childrenIcon') ? (
               <img
+                decoding="async"
                 {...responsiveImage(
                   getThemeAsset(theme.id, 'childrenIcon'),
                   '36px'
@@ -268,6 +270,7 @@ const MenuSheet = ({
         >
           {getThemeAsset(theme.id, 'exitIcon') ? (
             <img
+              decoding="async"
               {...responsiveImage(getThemeAsset(theme.id, 'exitIcon'), '36px')}
               src={getThemeAsset(theme.id, 'exitIcon')}
               alt=""

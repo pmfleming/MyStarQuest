@@ -112,9 +112,15 @@ export default function WeatherOptionImage({
       data-option-theme={themeId}
     >
       {kind === 'wind' ? (
-        <img className="weather-option-effects" src={windsocks[level]} alt="" />
+        <img
+          decoding="async"
+          className="weather-option-effects"
+          src={windsocks[level]}
+          alt=""
+        />
       ) : sky === 'clear' || sky === 'mist' ? (
         <img
+          decoding="async"
           className="weather-sky-symbol"
           src={getSkyControlImage(
             themeId,

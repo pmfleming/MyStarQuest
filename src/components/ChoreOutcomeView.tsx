@@ -38,6 +38,7 @@ const ChoreOutcomeView = ({
       aria-label={announcement}
     >
       <img
+        decoding="async"
         src={
           imageSrc ??
           (outcome === 'success'

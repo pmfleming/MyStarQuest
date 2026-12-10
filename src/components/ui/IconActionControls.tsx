@@ -37,6 +37,7 @@ export const StandardIconImage = ({
   <picture style={{ display: 'contents' }}>
     <ArtworkMotionSource src={src} />
     <img
+      decoding="async"
       {...responsiveImage(
         src,
         typeof width === 'number' ? `${width}px` : '96px'

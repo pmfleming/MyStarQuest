@@ -114,6 +114,7 @@ const StarIcon = ({
 
   return (
     <img
+      decoding="async"
       src={assetUrl}
       alt=""
       className={className}

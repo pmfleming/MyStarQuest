@@ -25,6 +25,7 @@ export function MathCounter({
 }: MathCounterProps) {
   const counter = (
     <img
+      decoding="async"
       {...responsiveImage(src, `${size}px`)}
       src={src}
       alt={alt}
@@ -141,6 +142,7 @@ export function TenRod({
     >
       {Array.from({ length: 10 }).map((_, index) => (
         <img
+          decoding="async"
           key={index}
           {...responsiveImage(src, `${counterSize}px`)}
           src={src}

@@ -125,14 +125,14 @@ export default function CalendarDateControl({
               aria-hidden="true"
             >
               {value === 'day' ? (
-                <img src={badge(weekday)} alt="" />
+                <img decoding="async" src={badge(weekday)} alt="" />
               ) : value === 'week' ? (
                 calendarWeekdays.map((day) => (
-                  <img key={day.day} src={badge(day)} alt="" />
+                  <img decoding="async" key={day.day} src={badge(day)} alt="" />
                 ))
               ) : (
                 <>
-                  <img src={portrait} alt="" />
+                  <img decoding="async" src={portrait} alt="" />
                   <span className="character-calendar__mini-month">
                     {Array.from({ length: monthOffset }, (_, i) => (
                       <i key={`empty-${i}`} />
@@ -166,6 +166,7 @@ export default function CalendarDateControl({
               <CalendarSparkles />
             </strong>
             <img
+              decoding="async"
               className="character-calendar__portrait"
               src={portrait}
               alt=""

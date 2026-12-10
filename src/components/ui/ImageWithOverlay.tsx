@@ -33,6 +33,7 @@ export default function ImageWithOverlay({
       <picture style={{ display: 'contents' }}>
         <ArtworkMotionSource src={imageProps.src} />
         <img
+          decoding="async"
           srcSet={
             artworkSrcSet(imageProps.src) ?? responsiveSrcSet(imageProps.src)
           }

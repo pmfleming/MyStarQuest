@@ -560,6 +560,7 @@ const renderCountdownPlateDisplay = ({
             >
               {biteIcon && !hasPlateReveal && (
                 <img
+                  decoding="async"
                   {...responsiveImage(biteIcon, '64px')}
                   src={biteIcon}
                   alt="Chewing..."

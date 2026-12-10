@@ -39,8 +39,10 @@ export default function StoryLibrary({ theme }: { theme: Theme }) {
           renderItem={(story) => (
             <div style={{ height: uiTokens.cardOutcomeBodyHeight }}>
               <img
+                decoding="async"
                 src={story.panels[0]?.image}
                 alt={`${story.title} story cover`}
+                loading="lazy"
                 style={{
                   position: 'absolute',
                   inset: 0,

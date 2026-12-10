@@ -9,6 +9,7 @@ export default function SharingToken({
 }) {
   return (
     <img
+      decoding="async"
       className={
         dropped ? 'sharing-token sharing-token-dropped' : 'sharing-token'
       }

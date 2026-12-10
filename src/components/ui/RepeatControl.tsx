@@ -55,7 +55,12 @@ const RepeatControl = ({
       >
         {character ? (
           <ActionArtwork scale={2}>
-            <img src={repeatCharacter} alt="" aria-hidden="true" />
+            <img
+              decoding="async"
+              src={repeatCharacter}
+              alt=""
+              aria-hidden="true"
+            />
           </ActionArtwork>
         ) : (
           <svg viewBox="0 0 24 24" className="repeat-icon" aria-hidden="true">

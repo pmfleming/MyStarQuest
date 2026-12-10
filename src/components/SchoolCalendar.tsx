@@ -246,6 +246,7 @@ export default function SchoolCalendar({ theme }: SchoolCalendarProps) {
                   >
                     {calendarPeriod === 'week' && (
                       <img
+                        decoding="async"
                         className="calendar-date-weekday"
                         src={
                           theme.id === 'teenie' ? weekday.ping : weekday.symbol
@@ -281,6 +282,7 @@ export default function SchoolCalendar({ theme }: SchoolCalendarProps) {
                           ...new Set(dayHistory.map((entry) => entry.kind)),
                         ].map((kind) => (
                           <img
+                            decoding="async"
                             key={kind}
                             src={historyIcon(theme, kind)}
                             alt=""
@@ -296,6 +298,7 @@ export default function SchoolCalendar({ theme }: SchoolCalendarProps) {
                         style={{ background: theme.colors.surface }}
                       >
                         <img
+                          decoding="async"
                           src={getThemeAsset(theme.id, 'calendarMoreIcon')}
                           alt=""
                           className="h-full w-full object-contain"

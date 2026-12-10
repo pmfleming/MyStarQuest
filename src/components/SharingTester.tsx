@@ -272,6 +272,7 @@ function FriendPortrait({
           </span>
         )}
         <img
+          decoding="async"
           className="sharing-friend-art"
           src={friend.src}
           alt=""

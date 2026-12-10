@@ -73,6 +73,7 @@ const BottomNav = ({ theme, activeTabId }: BottomNavProps) => {
             <picture style={{ display: 'contents' }}>
               <ArtworkMotionSource src={getTabIcon(tab.id, theme.id)} />
               <img
+                decoding="async"
                 {...responsiveImage(
                   getTabIcon(tab.id, theme.id),
                   `${uiTokens.topIconSize}px`
