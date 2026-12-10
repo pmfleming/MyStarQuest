@@ -18,6 +18,11 @@ export default defineConfig({
     },
   },
   build: {
+    // Raster pictures stay separate files: inlined as base64 they bloat and
+    // delay the JS chunks that list them (the country flags added ~100 KB), and
+    // they cannot use the size variants. Small SVG icons still inline.
+    assetsInlineLimit: (filePath) =>
+      /\.(webp|png|jpe?g|gif|avif)$/i.test(filePath) ? false : undefined,
     rolldownOptions: {
       output: {
         codeSplitting: {
