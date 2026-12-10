@@ -18,6 +18,14 @@ import full8 from '../assets/rewards/cardboard-model-princess.webp'
 import small8 from '../assets/rewards/cardboard-model-princess-256.webp'
 import full9 from '../assets/rewards/cardboard-model-teenie.webp'
 import small9 from '../assets/rewards/cardboard-model-teenie-256.webp'
+import princessBinder from '../assets/rewards/stationery-princess.webp'
+import princessBinderSmall from '../assets/rewards/stationery-princess-256.webp'
+import teenieBinder from '../assets/rewards/stationery-teenie.webp'
+import teenieBinderSmall from '../assets/rewards/stationery-teenie-256.webp'
+import princessLego from '../assets/rewards/lego-princess.webp'
+import princessLegoSmall from '../assets/rewards/lego-princess-256.webp'
+import teenieLego from '../assets/rewards/lego-teenie.webp'
+import teenieLegoSmall from '../assets/rewards/lego-teenie-256.webp'
 import princessHomework from '../assets/themes/princess/school-homework.webp'
 import princessHomeworkSmall from '../assets/themes/princess/school-homework-256.webp'
 import teenieHomework from '../assets/themes/teenie/school-homework.webp'
@@ -34,6 +42,10 @@ const variants = new Map([
   [full7, `${small7} 256w, ${full7} 768w`],
   [full8, `${small8} 256w, ${full8} 768w`],
   [full9, `${small9} 256w, ${full9} 768w`],
+  [princessBinder, `${princessBinderSmall} 256w, ${princessBinder} 768w`],
+  [teenieBinder, `${teenieBinderSmall} 256w, ${teenieBinder} 768w`],
+  [princessLego, `${princessLegoSmall} 256w, ${princessLego} 768w`],
+  [teenieLego, `${teenieLegoSmall} 256w, ${teenieLego} 768w`],
   [princessHomework, `${princessHomeworkSmall} 256w, ${princessHomework} 768w`],
   [teenieHomework, `${teenieHomeworkSmall} 256w, ${teenieHomework} 768w`],
 ])

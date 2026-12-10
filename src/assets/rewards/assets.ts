@@ -9,6 +9,10 @@ import magazinesTeenieImage from './magazines-teenie.webp'
 import magazinesPrincessImage from './magazines-princess.webp'
 import cardboardModelTeenieImage from './cardboard-model-teenie.webp'
 import cardboardModelPrincessImage from './cardboard-model-princess.webp'
+import stationeryPrincessImage from './stationery-princess.webp'
+import stationeryTeenieImage from './stationery-teenie.webp'
+import legoPrincessImage from './lego-princess.webp'
+import legoTeenieImage from './lego-teenie.webp'
 import stickerBookImage from '../teenie/prop/sticker.webp'
 import { getSpellingImage } from '../../data/spellingAssets'
 import type { ThemeId } from '../../ui/themeOptions'
@@ -32,6 +36,12 @@ const rewardImageOptions = [
     image: cardboardModelPrincessImage,
   },
   { id: 'stickerBook', label: 'Sticker book', image: stickerBookImage },
+  {
+    id: 'stationery',
+    label: 'Stationery binder',
+    image: stationeryPrincessImage,
+  },
+  { id: 'lego', label: 'LEGO', image: legoPrincessImage },
 ]
 
 const rewardImages = new Map(
@@ -43,6 +53,8 @@ const teenieRewardImages = new Map([
   ['clawGame', clawGameTeenieImage],
   ['magazines', magazinesTeenieImage],
   ['cardboardModel', cardboardModelTeenieImage],
+  ['stationery', stationeryTeenieImage],
+  ['lego', legoTeenieImage],
 ])
 
 export const getRewardImage = (imageKey = '', themeId: ThemeId = 'princess') =>

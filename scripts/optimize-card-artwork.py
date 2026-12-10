@@ -6,9 +6,7 @@ from PIL import Image
 root = Path(__file__).resolve().parent.parent
 sources = [
     *root.glob("src/assets/themes/*/practice-*.png"),
-    *root.glob("src/assets/rewards/claw-game-*.png"),
-    *root.glob("src/assets/rewards/magazines-*.png"),
-    *root.glob("src/assets/rewards/cardboard-model-*.png"),
+    *root.glob("src/assets/rewards/*.png"),
 ]
 for source in sources:
     with Image.open(source) as image:
