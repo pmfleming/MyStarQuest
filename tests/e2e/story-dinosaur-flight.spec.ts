@@ -1,13 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 import layout from '../../src/data/stories/dinosaurFlightLayout.json' with { type: 'json' }
+import { openStoryReader } from '../helpers/storyReader'
 
 async function openFlight(page: Page, offset = 0) {
-  await page.goto('/tests/fixtures/story-reader.html')
-  const reader = page.getByRole('dialog')
-  await page.getByRole('button', { name: 'Read Sea friends' }).click()
-  await expect(reader).toHaveAttribute('data-story-opening', 'false')
-  const show = page.getByRole('button', { name: 'Show story controls' })
-  if (await show.isVisible()) await show.click()
+  const reader = await openStoryReader(page, { showControls: true })
   const slider = page.getByRole('slider', { name: 'Story progress' })
   await slider.fill(
     String(
@@ -288,12 +284,7 @@ test('missing flight layers keep the complete illustration and fast navigation c
   await page.route('**/rainbowasaurus-flight/diana-riding.webp', (route) =>
     route.abort()
   )
-  await page.goto('/tests/fixtures/story-reader.html')
-  await page.getByRole('button', { name: 'Read Sea friends' }).click()
-  await expect(page.getByRole('dialog')).toHaveAttribute(
-    'data-story-opening',
-    'false'
-  )
+  await openStoryReader(page)
   const slider = page.getByRole('slider', { name: 'Story progress' })
   await slider.fill((await slider.getAttribute('max'))!)
   await expect(page.locator('.story-page-current')).toHaveAttribute(

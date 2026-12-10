@@ -1,15 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 import flightLayout from '../../src/data/stories/dinosaurFlightLayout.json' with { type: 'json' }
+import { openStoryReader } from '../helpers/storyReader'
 
 async function openArrival(page: Page) {
-  await page.goto('/tests/fixtures/story-reader.html')
-  await page.getByRole('button', { name: 'Read Sea friends' }).click()
-  await expect(page.getByRole('dialog')).toHaveAttribute(
-    'data-story-opening',
-    'false'
-  )
-  const handle = page.getByRole('button', { name: 'Show story controls' })
-  if (await handle.isVisible()) await handle.click()
+  await openStoryReader(page, { showControls: true })
   const slider = page.getByRole('slider', { name: 'Story progress' })
   await slider.fill(
     String(Number(await slider.getAttribute('max')) - flightLayout.length)

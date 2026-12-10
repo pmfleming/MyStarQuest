@@ -1,15 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-
-async function open(page: Page) {
-  await page.goto('/tests/fixtures/story-reader.html')
-  await page.getByRole('button', { name: 'Read Sea friends' }).click()
-  await expect(page.getByRole('dialog')).toHaveAttribute(
-    'data-story-opening',
-    'false'
-  )
-  const controls = page.getByRole('button', { name: 'Show story controls' })
-  if (await controls.isVisible()) await controls.click()
-}
+import { openStoryReader } from '../helpers/storyReader'
 
 async function jump(page: Page, index: number) {
   await page.getByRole('slider').fill(String(index))
@@ -38,7 +28,7 @@ for (const width of [1280, 390]) {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await page.setViewportSize({ width, height: width === 390 ? 844 : 800 })
-    await open(page)
+    await openStoryReader(page, { showControls: true })
     for (const [index, name, actor, count] of additions) {
       await jump(page, index)
       const scene = page.locator(`.${name}.ready`)
@@ -93,7 +83,7 @@ for (const width of [1280, 390]) {
 test('sparkles respect quiet pages and reduced motion; slow zoom moves the paper with the art', async ({
   page,
 }) => {
-  await open(page)
+  await openStoryReader(page, { showControls: true })
   for (const [index, count] of [
     [0, 5],
     [54, 0],
@@ -145,7 +135,7 @@ test('missing new layers preserve the original page and later navigation still w
         : route.continue()
   )
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await open(page)
+  await openStoryReader(page, { showControls: true })
   for (const [index, name] of additions) {
     await jump(page, index)
     await expect(page.locator(`.${name}.ready`)).toHaveCount(0)

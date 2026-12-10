@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { pauseStorySurfaceAnimations } from '../helpers/pauseStorySurfaceAnimations'
 import photoLayout from '../../src/assets/comic/references/birthday/polaroid-layout.json' with { type: 'json' }
 import flightLayout from '../../src/data/stories/dinosaurFlightLayout.json' with { type: 'json' }
+import { openStoryReader } from '../helpers/storyReader'
 
 const newPanels = [
   '52-dark-castle-entry',
@@ -80,10 +81,7 @@ for (const theme of ['princess', 'teenie']) {
 test('includes every new scene in reading order with the corrected artwork', async ({
   page,
 }) => {
-  await page.goto('/tests/fixtures/story-reader.html')
-  await page.getByRole('button', { name: 'Read Sea friends' }).click()
-  const reader = page.getByRole('dialog')
-  await expect(reader).toHaveAttribute('data-story-opening', 'false')
+  const reader = await openStoryReader(page)
   const slider = reader.getByRole('slider')
   const firstNewPage =
     Number(await slider.getAttribute('max')) - newPanels.length + 1
@@ -105,10 +103,7 @@ test('plays the birthday photo animation in the app, replays it, and cleans up o
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.setViewportSize({ width: 1280, height: 800 })
-  await page.goto('/tests/fixtures/story-reader.html')
-  await page.getByRole('button', { name: 'Read Sea friends' }).click()
-  const reader = page.getByRole('dialog')
-  await expect(reader).toHaveAttribute('data-story-opening', 'false')
+  const reader = await openStoryReader(page)
   const slider = reader.getByRole('slider')
   const photoPage =
     Number(await slider.getAttribute('max')) -

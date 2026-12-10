@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { openStoryReader } from '../helpers/storyReader'
 
 for (const width of [1280, 390]) {
   test(`page turns retain complete layered scenes and frozen poses (${width})`, async ({
@@ -6,14 +7,7 @@ for (const width of [1280, 390]) {
   }) => {
     test.setTimeout(90000)
     await page.setViewportSize({ width, height: width === 390 ? 844 : 800 })
-    await page.goto('/tests/fixtures/story-reader.html')
-    await page.getByRole('button', { name: 'Read Sea friends' }).click()
-    await expect(page.getByRole('dialog')).toHaveAttribute(
-      'data-story-opening',
-      'false'
-    )
-    const controls = page.getByRole('button', { name: 'Show story controls' })
-    if (await controls.isVisible()) await controls.click()
+    await openStoryReader(page, { showControls: true })
     for (const index of [9, 14, 15, 17, 41, 46, 49, 51]) {
       await page.getByRole('slider').fill(String(index))
       await expect(page.locator('.story-artwork')).toHaveAttribute(

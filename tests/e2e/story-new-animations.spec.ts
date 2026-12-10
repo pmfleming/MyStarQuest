@@ -1,15 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-
-async function openReader(page: Page) {
-  await page.goto('/tests/fixtures/story-reader.html')
-  await page.getByRole('button', { name: 'Read Sea friends' }).click()
-  await expect(page.getByRole('dialog')).toHaveAttribute(
-    'data-story-opening',
-    'false'
-  )
-  const handle = page.getByRole('button', { name: 'Show story controls' })
-  if (await handle.isVisible()) await handle.click()
-}
+import { openStoryReader } from '../helpers/storyReader'
 
 async function jump(page: Page, index: number) {
   await page.getByRole('slider', { name: 'Story progress' }).fill(String(index))
@@ -37,7 +27,7 @@ for (const width of [1280, 390]) {
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 800 })
-    await openReader(page)
+    await openStoryReader(page, { showControls: true })
     await jump(page, 17)
     const scene = page.locator('.tidying-scene.ready')
     await expect(scene).toHaveCount(1)
@@ -78,7 +68,7 @@ for (const width of [1280, 390]) {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await page.setViewportSize({ width, height: width === 390 ? 844 : 800 })
-    await openReader(page)
+    await openStoryReader(page, { showControls: true })
     for (const [index, kind, destination] of transitions) {
       // Jump back from the final panel to avoid starting another forward effect.
       await jump(page, 63)
@@ -142,7 +132,7 @@ for (const width of [1280, 390]) {
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 800 })
-    await openReader(page)
+    await openStoryReader(page, { showControls: true })
     await jump(page, 15)
     const cleaners = page.locator('.cleaning-scene.ready')
     await expect(cleaners.locator('.cleaner')).toHaveCount(2)
@@ -196,7 +186,7 @@ for (const width of [1280, 390]) {
 test('navigation, closing and reduced motion dispose the new effects', async ({
   page,
 }) => {
-  await openReader(page)
+  await openStoryReader(page, { showControls: true })
   await jump(page, 34)
   await page.keyboard.press('ArrowRight')
   await expect(page.locator('.story-transition')).toHaveAttribute(
@@ -253,7 +243,7 @@ test('missing new animation layers retain the original illustration', async ({
         ? route.abort()
         : route.continue()
   )
-  await openReader(page)
+  await openStoryReader(page, { showControls: true })
   for (const index of [15, 17, 32, 39]) {
     await jump(page, index)
     await page

@@ -1,14 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
+import { openStoryReader } from '../helpers/storyReader'
 
 async function openUnderwater(page: Page) {
-  await page.goto('/tests/fixtures/story-reader.html')
-  await page.getByRole('button', { name: 'Read Sea friends' }).click()
-  await expect(page.getByRole('dialog')).toHaveAttribute(
-    'data-story-opening',
-    'false'
-  )
-  const controls = page.getByRole('button', { name: 'Show story controls' })
-  if (await controls.isVisible()) await controls.click()
+  await openStoryReader(page, { showControls: true })
   await page.getByRole('button', { name: 'Sea', exact: true }).click()
   await expect(page.locator('.story-page-current')).toHaveAttribute(
     'src',

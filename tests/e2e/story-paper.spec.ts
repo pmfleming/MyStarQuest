@@ -1,17 +1,13 @@
 import { expect, test } from '@playwright/test'
 import { checkNormalStoryTransition } from '../helpers/storyNormalTransition'
+import { openStoryReader } from '../helpers/storyReader'
 
 for (const width of [1280, 390]) {
   test(`normal page turns cover the destination before fading it in (${width})`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 800 })
-    await page.goto('/tests/fixtures/story-reader.html')
-    await page.getByRole('button', { name: 'Read Sea friends' }).click()
-    await expect(page.getByRole('dialog')).toHaveAttribute(
-      'data-story-opening',
-      'false'
-    )
+    await openStoryReader(page)
     for (const key of [
       'ArrowRight',
       'ArrowRight',
