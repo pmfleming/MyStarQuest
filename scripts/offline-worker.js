@@ -11,7 +11,9 @@ const staticPath = (url) =>
     url.pathname === '/data/world-50m-2024.json')
 const corePaths = new Set(core)
 
-async function download(request) {
+// Precaching buffers bodies so the deadline also covers stalled downloads.
+// Page requests stream instead, so pictures render while they arrive.
+async function download(request, { stream = false } = {}) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 20_000)
   try {
@@ -27,6 +29,7 @@ async function download(request) {
       response.headers.get('Content-Type')?.includes('text/html')
     )
       throw new Error('Unexpected HTML response')
+    if (stream) return response
     // Keep the deadline active through the body, including stalled downloads.
     const body = await response.arrayBuffer()
     const headers = new Headers(response.headers)
@@ -87,13 +90,17 @@ self.addEventListener('activate', (event) => {
 })
 
 let mediaWrites = Promise.resolve()
+let writesSinceTrim = 0
 function saveMedia(request, response) {
-  // Serialize writes/eviction across tabs and keep at most 128 visited resources.
+  // Serialize writes and keep about 128 visited resources. Listing the cache is
+  // costly, so eviction runs once every 16 writes rather than after each one.
   mediaWrites = mediaWrites
     .catch(() => {})
     .then(async () => {
       const cache = await caches.open(mediaName)
       await cache.put(request, response)
+      if (++writesSinceTrim < 16) return
+      writesSinceTrim = 0
       const keys = await cache.keys()
       for (const key of keys.slice(0, Math.max(0, keys.length - 128)))
         await cache.delete(key)
@@ -116,7 +123,7 @@ async function asset(request, event) {
   } catch {
     /* A cache failure must not prevent a working network request. */
   }
-  const response = await download(request)
+  const response = await download(request, { stream: true })
   if (!corePaths.has(url.pathname))
     event.waitUntil(saveMedia(request, response.clone()))
   return response

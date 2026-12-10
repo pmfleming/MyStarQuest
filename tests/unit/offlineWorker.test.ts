@@ -151,3 +151,38 @@ it('preserves the working cache after a broken deployment, then installs and ser
     expect(sw.event('fetch', request).respondWith).not.toHaveBeenCalled()
   }
 })
+
+// Media writes finish after respondWith, inside a later waitUntil.
+const settled = () => new Promise((resolve) => setTimeout(resolve, 20))
+
+it('streams visited pictures to the page and trims the media cache in batches', async () => {
+  const sw = worker()
+  sw.fetch.mockImplementation(
+    async () =>
+      new Response('picture', { headers: { 'Content-Type': 'image/webp' } })
+  )
+  const media = await sw.caches.open('msq-media-v1')
+  for (let index = 0; index < 140; index++)
+    await media.put(`/assets/old-${index}.webp`, new Response('old'))
+
+  const first = sw.event(
+    'fetch',
+    new Request('https://app.test/assets/cat-1.w256.webp')
+  )
+  const [response] = (await first.done) as Response[]
+  expect(response.headers.get('Content-Type')).toBe('image/webp')
+  expect(await response.text()).toBe('picture')
+  await settled()
+  // One write does not list and trim the cache.
+  expect((await media.keys()).length).toBe(141)
+
+  for (let index = 2; index <= 16; index++)
+    await sw.event(
+      'fetch',
+      new Request(`https://app.test/assets/cat-${index}.webp`)
+    ).done
+  await settled()
+  const keys = (await media.keys()).map((request) => request.url)
+  expect(keys).toHaveLength(128)
+  expect(keys).toContain('https://app.test/assets/cat-16.webp')
+})
