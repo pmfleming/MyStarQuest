@@ -86,3 +86,12 @@ export const calendarWeekdays = [
     link: 'sunshine',
   },
 ] as const
+
+export type CalendarWeekday = (typeof calendarWeekdays)[number]
+
+/** The Monday-first weekday artwork for a date. */
+export const calendarWeekdayOf = (date: Date): CalendarWeekday => {
+  const weekday = calendarWeekdays[(date.getDay() + 6) % 7]
+  if (!weekday) throw new RangeError(`Invalid date: ${String(date)}`)
+  return weekday
+}

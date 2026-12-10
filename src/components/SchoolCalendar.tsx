@@ -4,6 +4,7 @@ import { useCalendarHistory } from '../hooks/useCalendarHistory'
 import {
   historyRange,
   selectCalendarHistory,
+  type CalendarHistoryEntry,
   type HistoryPeriod,
   type HistoryView,
 } from '../lib/calendarHistory'
@@ -26,12 +27,15 @@ import SchoolEvents from './SchoolEvents'
 import TheatreEvents from './TheatreEvents'
 import { getTheatreEvents } from '../lib/theatreEvents'
 import { getTheatreEventImage } from '../ui/theatreEventAssets'
-import { getSchoolEvents } from '../lib/schoolCalendarData'
+import {
+  getSchoolEvents,
+  type SchoolCalendarDay,
+} from '../lib/schoolCalendarData'
 import { getSchoolEventImage } from '../ui/schoolEventAssets'
 import { uiTokens } from '../tokens'
 
 import CalendarWeekdays from './CalendarWeekdays'
-import { calendarWeekdays } from '../ui/calendarWeekdayAssets'
+import { calendarWeekdayOf } from '../ui/calendarWeekdayAssets'
 import { responsiveImage } from '../ui/responsiveImage'
 import './SchoolCalendar.css'
 
@@ -44,6 +48,173 @@ const calendarColors = (
   '--calendar-number-secondary': theme.colors.secondary,
   '--calendar-number-accent': theme.colors.accent,
 })
+
+type CalendarPeriod = Exclude<HistoryPeriod, 'year'>
+type SchoolEvent = ReturnType<typeof getSchoolEvents>[number]
+type TheatreEvent = ReturnType<typeof getTheatreEvents>[number]
+
+// The surface is at most 380 px wide; a week gives the selected day 9 of 21
+// shares and the others 2.
+const dateArtworkSizes = (period: CalendarPeriod, isSelected: boolean) => {
+  if (period === 'day') return '380px'
+  if (period === 'week') return isSelected ? '170px' : '48px'
+  return '80px'
+}
+
+function dateArtwork(
+  theme: Theme,
+  date: Date,
+  isSchool: boolean,
+  schoolEvents: SchoolEvent[],
+  theatreEvents: TheatreEvent[]
+) {
+  const illustrated = schoolEvents.find(({ artwork }) => artwork)
+  if (illustrated?.artwork)
+    return {
+      icon: getSchoolEventImage(theme.id, illustrated.artwork),
+      alt: illustrated.titleEn,
+      illustrated: true,
+    }
+  const [theatre] = theatreEvents
+  if (theatre)
+    return {
+      icon: getTheatreEventImage(theatre.id),
+      alt: theatre.title,
+      illustrated: true,
+    }
+  const icon = isSchool
+    ? getThemeAsset(theme.id, 'schoolDayImage')
+    : getNonSchoolDayImages(theme.id)[getSeasonForDate(date)]
+  return { icon, alt: isSchool ? 'School' : 'Home', illustrated: false }
+}
+
+const dateHighlight = (theme: Theme, isSelected: boolean, isToday: boolean) => {
+  if (isSelected)
+    return { color: theme.colors.accent, glow: `${theme.colors.accent}44` }
+  if (isToday)
+    return {
+      color: theme.colors.secondary,
+      glow: `${theme.colors.secondary}88`,
+    }
+  return { color: 'transparent', glow: undefined }
+}
+
+type CalendarDateCellProps = {
+  theme: Theme
+  period: CalendarPeriod
+  date: Date
+  day: SchoolCalendarDay | undefined
+  isSchool: boolean
+  isSelected: boolean
+  isToday: boolean
+  dayHistory: CalendarHistoryEntry[]
+  onSelect: () => void
+}
+
+function CalendarDateCell({
+  theme,
+  period,
+  date,
+  day,
+  isSchool,
+  isSelected,
+  isToday,
+  dayHistory,
+  onSelect,
+}: CalendarDateCellProps) {
+  const dateKey = buildDateKey(date)
+  const weekday = calendarWeekdayOf(date)
+  const schoolEvents = getSchoolEvents(day)
+  const theatreEvents = getTheatreEvents(dateKey)
+  const { icon, alt, illustrated } = dateArtwork(
+    theme,
+    date,
+    isSchool,
+    schoolEvents,
+    theatreEvents
+  )
+  const description = [
+    isSchool ? 'School day' : 'Day off',
+    ...schoolEvents.map(({ titleEn }) => titleEn),
+    ...theatreEvents.map(({ title }) => title),
+    ...dayHistory.map(
+      (entry) =>
+        `${entry.title}: ${entry.kind === 'rewards' ? 'reward granted' : 'completed'}`
+    ),
+  ].join(' · ')
+  const highlight = dateHighlight(theme, isSelected, isToday)
+
+  return (
+    <button
+      type="button"
+      onClick={onSelect}
+      aria-pressed={isSelected}
+      aria-label={`Select ${dateKey}`}
+      aria-description={description}
+      title={description}
+      className="calendar-date relative min-h-0 min-w-0 cursor-pointer overflow-hidden border-[3px] border-solid p-0"
+      data-illustrated={illustrated}
+      style={{
+        background: isSchool ? `${theme.colors.primary}18` : '#ffffff',
+        borderColor: highlight.color,
+        boxShadow: highlight.glow && `0 0 0 2px ${highlight.glow}`,
+        color: theme.colors.text,
+      }}
+    >
+      {period === 'week' && (
+        <img
+          decoding="async"
+          className="calendar-date-weekday"
+          src={theme.id === 'teenie' ? weekday.ping : weekday.symbol}
+          alt=""
+          aria-hidden="true"
+        />
+      )}
+      <img
+        {...responsiveImage(icon, dateArtworkSizes(period, isSelected))}
+        src={icon}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className="calendar-date-artwork absolute inset-0 h-full w-full object-contain"
+      />
+      <span className="calendar-date-number absolute inset-0 flex items-center justify-center leading-none font-black">
+        <span className="calendar-date-number-sticker">{date.getDate()}</span>
+      </span>
+      {dayHistory.length > 0 && (
+        <span
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 flex max-w-[70%] rounded-tr-[6px]"
+          style={{ background: theme.colors.surface }}
+        >
+          {[...new Set(dayHistory.map((entry) => entry.kind))].map((kind) => (
+            <img
+              decoding="async"
+              key={kind}
+              src={historyIcon(theme, kind)}
+              alt=""
+              className="h-[14px] w-[14px] object-contain"
+            />
+          ))}
+        </span>
+      )}
+      {schoolEvents.length + theatreEvents.length > 1 && (
+        <span
+          aria-hidden="true"
+          className="absolute right-0 bottom-0 box-border flex h-[36%] max-h-[24px] w-[36%] max-w-[24px] rounded-tl-[6px] p-px"
+          style={{ background: theme.colors.surface }}
+        >
+          <img
+            decoding="async"
+            src={getThemeAsset(theme.id, 'calendarMoreIcon')}
+            alt=""
+            className="h-full w-full object-contain"
+          />
+        </span>
+      )}
+    </button>
+  )
+}
 
 type SchoolCalendarProps = {
   theme: Theme
@@ -110,7 +281,6 @@ export default function SchoolCalendar({ theme }: SchoolCalendarProps) {
     () => getAgendaForDate(schedule, selectedDate, events),
     [schedule, selectedDate, events]
   )
-  const schoolIcon = getThemeAsset(theme.id, 'schoolDayImage')
 
   return (
     <section
@@ -180,143 +350,21 @@ export default function SchoolCalendar({ theme }: SchoolCalendarProps) {
               {/* One cell per slot keeps leading and trailing padding consistent. */}
               {Array.from({ length: slotCount }, (_, index) => {
                 const date = dates[index - firstDayOffset]
-                if (!date) {
-                  return <div key={index} />
-                }
-                const day = date.getDate()
-                const weekday = calendarWeekdays[getMondayFirstOffset(date)]!
+                if (!date) return <div key={index} />
                 const dateKey = buildDateKey(date)
-                const isSchool = isSchoolDate(date, events)
-                const isToday = dateKey === todayDateKey
-                const isSelected = dateKey === selectedDateKey
-                const schoolEvents = getSchoolEvents(events[dateKey])
-                const theatreEvents = getTheatreEvents(dateKey)
-                const illustrated = schoolEvents.find(({ artwork }) => artwork)
-                const theatreIllustration = theatreEvents[0]
-                const hasIllustration = !!illustrated || !!theatreIllustration
-                const icon = illustrated?.artwork
-                  ? getSchoolEventImage(theme.id, illustrated.artwork)
-                  : theatreIllustration
-                    ? getTheatreEventImage(theatreIllustration.id)
-                    : isSchool
-                      ? schoolIcon
-                      : getNonSchoolDayImages(theme.id)[getSeasonForDate(date)]
-                const dayHistory = historyByDay.get(dateKey) ?? []
-                const description = [
-                  isSchool ? 'School day' : 'Day off',
-                  ...schoolEvents.map(({ titleEn }) => titleEn),
-                  ...theatreEvents.map(({ title }) => title),
-                  ...dayHistory.map(
-                    (entry) =>
-                      `${entry.title}: ${entry.kind === 'rewards' ? 'reward granted' : 'completed'}`
-                  ),
-                ].join(' · ')
-                const highlight = isSelected
-                  ? {
-                      color: theme.colors.accent,
-                      glow: `${theme.colors.accent}44`,
-                    }
-                  : isToday
-                    ? {
-                        color: theme.colors.secondary,
-                        glow: `${theme.colors.secondary}88`,
-                      }
-                    : { color: 'transparent', glow: undefined }
-
                 return (
-                  <button
+                  <CalendarDateCell
                     key={index}
-                    type="button"
-                    onClick={() => setSelectedDateKey(dateKey)}
-                    aria-pressed={isSelected}
-                    aria-label={`Select ${dateKey}`}
-                    aria-description={description}
-                    title={description}
-                    className="calendar-date relative min-h-0 min-w-0 cursor-pointer overflow-hidden border-[3px] border-solid p-0"
-                    data-illustrated={hasIllustration}
-                    style={{
-                      background: isSchool
-                        ? `${theme.colors.primary}18`
-                        : '#ffffff',
-                      borderColor: highlight.color,
-                      boxShadow:
-                        highlight.glow && `0 0 0 2px ${highlight.glow}`,
-                      color: theme.colors.text,
-                    }}
-                  >
-                    {calendarPeriod === 'week' && (
-                      <img
-                        decoding="async"
-                        className="calendar-date-weekday"
-                        src={
-                          theme.id === 'teenie' ? weekday.ping : weekday.symbol
-                        }
-                        alt=""
-                        aria-hidden="true"
-                      />
-                    )}
-                    <img
-                      {...responsiveImage(
-                        icon,
-                        // The surface is at most 380 px wide; a week gives the
-                        // selected day 9 of 21 shares and the others 2.
-                        calendarPeriod === 'day'
-                          ? '380px'
-                          : calendarPeriod === 'week'
-                            ? isSelected
-                              ? '170px'
-                              : '48px'
-                            : '80px'
-                      )}
-                      src={icon}
-                      alt={
-                        illustrated?.titleEn ??
-                        theatreIllustration?.title ??
-                        (isSchool ? 'School' : 'Home')
-                      }
-                      loading="lazy"
-                      decoding="async"
-                      className="calendar-date-artwork absolute inset-0 h-full w-full object-contain"
-                    />
-                    <span className="calendar-date-number absolute inset-0 flex items-center justify-center leading-none font-black">
-                      <span className="calendar-date-number-sticker">
-                        {day}
-                      </span>
-                    </span>
-                    {dayHistory.length > 0 && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute bottom-0 left-0 flex max-w-[70%] rounded-tr-[6px]"
-                        style={{ background: theme.colors.surface }}
-                      >
-                        {[
-                          ...new Set(dayHistory.map((entry) => entry.kind)),
-                        ].map((kind) => (
-                          <img
-                            decoding="async"
-                            key={kind}
-                            src={historyIcon(theme, kind)}
-                            alt=""
-                            className="h-[14px] w-[14px] object-contain"
-                          />
-                        ))}
-                      </span>
-                    )}
-                    {schoolEvents.length + theatreEvents.length > 1 && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute right-0 bottom-0 box-border flex h-[36%] max-h-[24px] w-[36%] max-w-[24px] rounded-tl-[6px] p-px"
-                        style={{ background: theme.colors.surface }}
-                      >
-                        <img
-                          decoding="async"
-                          src={getThemeAsset(theme.id, 'calendarMoreIcon')}
-                          alt=""
-                          className="h-full w-full object-contain"
-                        />
-                      </span>
-                    )}
-                  </button>
+                    theme={theme}
+                    period={calendarPeriod}
+                    date={date}
+                    day={events[dateKey]}
+                    isSchool={isSchoolDate(date, events)}
+                    isSelected={dateKey === selectedDateKey}
+                    isToday={dateKey === todayDateKey}
+                    dayHistory={historyByDay.get(dateKey) ?? []}
+                    onSelect={() => setSelectedDateKey(dateKey)}
+                  />
                 )
               })}
             </div>

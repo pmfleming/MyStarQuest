@@ -42,6 +42,93 @@ const fallbackTitles: Record<HistoryKind, string> = {
   activity: 'Completed activity',
 }
 
+type HistoryDefinitions = Record<
+  Exclude<HistoryKind, 'activity'>,
+  Map<string, Record<string, unknown>>
+>
+type HistorySource = HistoryDocument & { reward: boolean }
+
+const isCanonicalDateKey = (value: string) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  buildDateKey(parseDateKey(value)) === value
+
+function taskKind(
+  data: HistoryDocument['data'],
+  definitions: HistoryDefinitions
+): HistoryKind {
+  const taskId = text(data.taskId)
+  return (
+    (['tests', 'chores'] as const).find((collection) =>
+      data.taskCollection
+        ? data.taskCollection === collection
+        : definitions[collection].has(taskId)
+    ) ?? 'activity'
+  )
+}
+
+function historyDateKey(
+  data: HistoryDocument['data'],
+  date: Date | undefined,
+  timeZone: string
+) {
+  const storedDay = text(data.dateKey)
+  if (isCanonicalDateKey(storedDay)) return storedDay
+  return date ? getDateKeyInTimeZone(date, timeZone) : ''
+}
+
+// Redemptions and task events record the same facts under different fields.
+const sourceFields = ({ data, reward }: HistorySource) =>
+  reward
+    ? {
+        prefix: 'reward',
+        ref: data.rewardId,
+        title: data.rewardTitle ?? data.title,
+        stars: data.costStars,
+      }
+    : {
+        prefix: 'task',
+        ref: data.taskId,
+        title: data.taskTitle,
+        stars: data.delta,
+      }
+
+function buildHistoryEntry(
+  source: HistorySource,
+  definitions: HistoryDefinitions,
+  timeZone: string
+): CalendarHistoryEntry[] {
+  const { id, data, reward } = source
+  const date = asDate(data.occurredAt) ?? asDate(data.createdAt)
+  const dateKey = historyDateKey(data, date, timeZone)
+  if (!dateKey) return []
+  const fields = sourceFields(source)
+  const kind = reward ? 'rewards' : taskKind(data, definitions)
+  const definition = definitions[kind === 'activity' ? 'chores' : kind].get(
+    text(fields.ref)
+  )
+  const taskType = text(data.taskType) || text(definition?.taskType)
+  return [
+    {
+      id: `${fields.prefix}-${id}`,
+      kind,
+      title:
+        text(fields.title) || text(definition?.title) || fallbackTitles[kind],
+      dateKey,
+      time: date ? dateFormats(timeZone).time.format(date) : undefined,
+      timestamp: date?.getTime() ?? 0,
+      stars: finite(fields.stars),
+      imageKey: text(data.imageKey ?? definition?.imageKey),
+      taskType,
+      mealPeriod:
+        !reward && taskType === 'eating' && date
+          ? getMealPeriod(date, timeZone)
+          : undefined,
+      pending: data.pending === true,
+      outcome: text(data.outcome) || 'success',
+    },
+  ]
+}
+
 export function buildCalendarHistory(
   events: HistoryDocument[],
   redemptions: HistoryDocument[],
@@ -61,52 +148,7 @@ export function buildCalendarHistory(
     ...events.map((item) => ({ ...item, reward: false })),
     ...redemptions.map((item) => ({ ...item, reward: true })),
   ]
-    .flatMap(({ id, data, reward }) => {
-      const taskId = text(data.taskId)
-      const kind: HistoryKind = reward
-        ? 'rewards'
-        : ((['tests', 'chores'] as const).find((collection) =>
-            data.taskCollection
-              ? data.taskCollection === collection
-              : definitions[collection].has(taskId)
-          ) ?? 'activity')
-      const definition = definitions[kind === 'activity' ? 'chores' : kind].get(
-        reward ? text(data.rewardId) : taskId
-      )
-      const date = asDate(data.occurredAt) ?? asDate(data.createdAt)
-      const storedDay = text(data.dateKey)
-      const dateKey =
-        /^\d{4}-\d{2}-\d{2}$/.test(storedDay) &&
-        buildDateKey(parseDateKey(storedDay)) === storedDay
-          ? storedDay
-          : date
-            ? getDateKeyInTimeZone(date, timeZone)
-            : ''
-      if (!dateKey) return []
-      const taskType = text(data.taskType) || text(definition?.taskType)
-      return [
-        {
-          id: `${reward ? 'reward' : 'task'}-${id}`,
-          kind,
-          title:
-            text(reward ? (data.rewardTitle ?? data.title) : data.taskTitle) ||
-            text(definition?.title) ||
-            fallbackTitles[kind],
-          dateKey,
-          time: date ? dateFormats(timeZone).time.format(date) : undefined,
-          timestamp: date?.getTime() ?? 0,
-          stars: finite(reward ? data.costStars : data.delta),
-          imageKey: text(data.imageKey ?? definition?.imageKey),
-          taskType,
-          mealPeriod:
-            !reward && taskType === 'eating' && date
-              ? getMealPeriod(date, timeZone)
-              : undefined,
-          pending: data.pending === true,
-          outcome: text(data.outcome) || 'success',
-        },
-      ]
-    })
+    .flatMap((source) => buildHistoryEntry(source, definitions, timeZone))
     .sort(
       (a, b) =>
         b.dateKey.localeCompare(a.dateKey) ||

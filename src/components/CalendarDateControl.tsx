@@ -3,12 +3,25 @@ import type { Theme } from '../contexts/ThemeContext'
 import { useSelectedDate } from '../contexts/SelectedDateContext'
 import type { HistoryPeriod } from '../lib/calendarHistory'
 import { getTodayDescriptor, parseDateKey } from '../lib/today'
-import { calendarWeekdays } from '../ui/calendarWeekdayAssets'
+import {
+  calendarWeekdayOf,
+  calendarWeekdays,
+  type CalendarWeekday,
+} from '../ui/calendarWeekdayAssets'
 import { responsiveImage } from '../ui/responsiveImage'
 import { useCalendarPeriodTransition } from '../hooks/useCalendarPeriodTransition'
 import './CalendarDateControl.css'
 
 const periods = ['month', 'week', 'day'] as const
+// Home and End jump to the ends; arrows wrap around the three periods.
+const periodKeySteps: Partial<Record<string, (index: number) => number>> = {
+  Home: () => 0,
+  End: () => 2,
+  ArrowRight: (index) => (index + 1) % 3,
+  ArrowDown: (index) => (index + 1) % 3,
+  ArrowLeft: (index) => (index + 2) % 3,
+  ArrowUp: (index) => (index + 2) % 3,
+}
 const monthName = (date: Date) =>
   date.toLocaleDateString('en-GB', { month: 'long' })
 
@@ -44,9 +57,9 @@ export default function CalendarDateControl({
   const date = parseDateKey(selectedDateKey)
   const todayKey = getTodayDescriptor().dateKey
   const today = parseDateKey(todayKey)
-  const weekday = calendarWeekdays[(date.getDay() + 6) % 7]!
+  const weekday = calendarWeekdayOf(date)
   const portrait = theme.id === 'teenie' ? weekday.portrait : weekday.symbol
-  const badge = (day: (typeof calendarWeekdays)[number]) =>
+  const badge = (day: CalendarWeekday) =>
     theme.id === 'teenie' ? day.ping : day.symbol
   const fullDate = date.toLocaleDateString('en-GB', {
     weekday: 'long',
@@ -66,22 +79,27 @@ export default function CalendarDateControl({
     event: KeyboardEvent<HTMLButtonElement>,
     index: number
   ) => {
-    const next =
-      event.key === 'Home'
-        ? 0
-        : event.key === 'End'
-          ? 2
-          : event.key === 'ArrowRight' || event.key === 'ArrowDown'
-            ? (index + 1) % 3
-            : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
-              ? (index + 2) % 3
-              : undefined
-    if (next === undefined) return
+    const next = periodKeySteps[event.key]?.(index) ?? -1
+    const nextPeriod = periods[next]
+    if (!nextPeriod) return
     event.preventDefault()
-    changePeriod(periods[next]!)
+    changePeriod(nextPeriod)
     event.currentTarget.parentElement
       ?.querySelectorAll<HTMLButtonElement>('[role="radio"]')
       [next]?.focus()
+  }
+  const style: CSSProperties & Record<`--${string}`, string | number> = {
+    '--calendar-month-rows': Math.ceil((monthOffset + daysInMonth) / 7),
+    '--calendar-period-index': periods.indexOf(
+      period === 'year' ? 'month' : period
+    ),
+    '--character-primary': theme.colors.primary,
+    '--character-secondary': theme.colors.secondary,
+    '--character-accent': theme.colors.accent,
+    '--character-surface': theme.colors.surface,
+    '--character-tint': `${theme.colors.primary}0c`,
+    color: theme.colors.text,
+    fontFamily: theme.fonts.heading,
   }
 
   return (
@@ -89,21 +107,7 @@ export default function CalendarDateControl({
       className="character-calendar"
       data-period={period}
       data-theme={theme.id}
-      style={
-        {
-          '--calendar-month-rows': Math.ceil((monthOffset + daysInMonth) / 7),
-          '--calendar-period-index': periods.indexOf(
-            period === 'year' ? 'month' : period
-          ),
-          '--character-primary': theme.colors.primary,
-          '--character-secondary': theme.colors.secondary,
-          '--character-accent': theme.colors.accent,
-          '--character-surface': theme.colors.surface,
-          '--character-tint': `${theme.colors.primary}0c`,
-          color: theme.colors.text,
-          fontFamily: theme.fonts.heading,
-        } as CSSProperties
-      }
+      style={style}
     >
       <div
         className="character-calendar__periods"
