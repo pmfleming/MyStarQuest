@@ -2,7 +2,10 @@ import { PICTURE_WORD_SETS } from './pictureWordSets'
 import { createAssetCatalog, type NamedAsset } from './assetCatalog'
 
 const teenieModules = import.meta.glob<string>(
-  '../assets/teenie/*.{png,jpg,jpeg,webp,svg}',
+  [
+    '../assets/teenie/*.{png,jpg,jpeg,webp,svg}',
+    '!../assets/teenie/*-motion.webp',
+  ],
   { eager: true, import: 'default' }
 )
 const pokemonModules = import.meta.glob<string>(

@@ -42,6 +42,8 @@ under the feet as scaleY goes from 0 to -2, which flips it about the
 pivot). A cut-out can fade with keyframed "opacity" (1 = solid, 0 = gone).
 "fillReach" (percent of the picture) says how far the surrounding colour is
 carried into the gap behind a cut-out; set it per picture or per part.
+For a ruled or striped background, set "fillDirection" on the picture to
+"horizontal" or "vertical" to interpolate across the gap along that axis.
 
 Some actions happen once rather than over and over: the block drops into
 the basket and stays there. Give the picture "play": "once" and every
@@ -139,6 +141,21 @@ def sample(planes, src_x, src_y):
     return np.stack([map_coordinates(planes[..., c], [src_y, src_x], order=1, mode="constant") for c in range(planes.shape[-1])], axis=-1)
 
 
+def fill_along_lines(pixels, lifted, direction):
+    """Continue the colours on either side of each cut-out across its gap."""
+    background = pixels.copy()
+    lines, masks = background, lifted
+    if direction == "vertical":
+        lines, masks = background.swapaxes(0, 1), lifted.T
+    for line, mask in zip(lines, masks):
+        gap = np.flatnonzero(mask)
+        known = np.flatnonzero(~mask)
+        if gap.size and known.size:
+            for channel in line.T:
+                channel[gap] = np.interp(gap, known, channel[known])
+    return background
+
+
 def bake(entry):
     source = ROOT / entry["source"]
     size = entry.get("size", defaults["size"])
@@ -192,11 +209,14 @@ def bake(entry):
             mask[edge] = 1
         lifted = np.maximum.reduce([mask[..., 0] for _, mask in layers]) > 0
         layers = [(part, pixels * mask) for part, mask in layers]
-        reach = np.zeros((height, width), np.float32)
-        for part, sprite in layers:
-            own = part.get("fillReach", entry.get("fillReach", 1.2)) / 100 * max(width, height)
-            reach = np.maximum(reach, np.where(sprite[..., 3] > 0, own, 0))
-        pixels = np.where(lifted[..., None], np.where((distance <= reach)[..., None], blurred, 0), pixels).astype(np.float32)
+        if "fillDirection" in entry:
+            pixels = fill_along_lines(pixels, lifted, entry["fillDirection"])
+        else:
+            reach = np.zeros((height, width), np.float32)
+            for part, sprite in layers:
+                own = part.get("fillReach", entry.get("fillReach", 1.2)) / 100 * max(width, height)
+                reach = np.maximum(reach, np.where(sprite[..., 3] > 0, own, 0))
+            pixels = np.where(lifted[..., None], np.where((distance <= reach)[..., None], blurred, 0), pixels).astype(np.float32)
     moving = np.zeros((height, width), bool)
     for _, weight in parts:
         moving |= weight > 0

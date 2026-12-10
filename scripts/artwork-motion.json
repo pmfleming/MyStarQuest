@@ -12898,6 +12898,1648 @@
       ],
       "frames": 40,
       "frameMs": 60
+    },
+    {
+      "source": "src/assets/themes/princess/agenda/ballet.webp",
+      "does": "Balances on pointe, lifts the extended leg, holds the pose, then lowers it. The opposite arm dips slightly for balance.",
+      "play": "once",
+      "size": 320,
+      "quality": 78,
+      "frames": 32,
+      "frameMs": 65,
+      "parts": [
+        {
+          "ellipse": [87, 52, 23, 18, -10],
+          "feather": 0.56,
+          "pivot": [68, 56],
+          "rotate": [
+            [0, 0],
+            [0.14, 3],
+            [0.48, -16],
+            [0.65, -16],
+            [0.98, 0]
+          ]
+        },
+        {
+          "ellipse": [24, 49, 18, 11, -16],
+          "feather": 0.55,
+          "pivot": [40, 43],
+          "rotate": [
+            [0, 0],
+            [0.16, 1],
+            [0.52, -7],
+            [0.66, -7],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/agenda/going-home.webp",
+      "does": "Waves goodbye twice from the wrist while holding the backpack strap with the other hand.",
+      "play": "once",
+      "size": 320,
+      "quality": 78,
+      "frames": 30,
+      "frameMs": 55,
+      "parts": [
+        {
+          "polygon": [
+            [52.4, 36.3],
+            [53, 34.6],
+            [51.8, 32.4],
+            [51.8, 29.5],
+            [54, 29.4],
+            [54.1, 27],
+            [59, 26.4],
+            [61.6, 28.7],
+            [61.8, 32.1],
+            [58.9, 35.6],
+            [56.7, 36.5],
+            [55.6, 38.8],
+            [54.1, 38.3],
+            [52.9, 37.5]
+          ],
+          "pivot": [54.5, 37.7],
+          "fillReach": 0.9,
+          "rotate": [
+            [0, 0],
+            [0.18, 18],
+            [0.39, -15],
+            [0.61, 17],
+            [0.81, -9],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/agenda/swimming.webp",
+      "does": "Pulls the leading hand through the water as the far elbow rises. The bow wave rolls outward just after the pull.",
+      "play": "once",
+      "size": 320,
+      "quality": 78,
+      "frames": 30,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [18, 80, 23, 14, -30],
+          "feather": 0.74,
+          "pivot": [32, 68],
+          "rotate": [
+            [0, 0],
+            [0.18, 4],
+            [0.53, -14],
+            [0.68, -13],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [84, 55, 17, 15, 26],
+          "feather": 0.75,
+          "pivot": [63, 62],
+          "rotate": [
+            [0, 0],
+            [0.2, 1],
+            [0.56, -6],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [52, 84, 28, 12, 0],
+          "feather": 0.85,
+          "moveX": [
+            [0, 0],
+            [0.25, 0],
+            [0.69, 3.2],
+            [1, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.3, 0],
+            [0.65, -1.6],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/teenie/gift.webp",
+      "does": "Offers the wrapped present with a small upward tilt, holds it out, then draws it back.",
+      "play": "once",
+      "size": 256,
+      "quality": 78,
+      "frames": 28,
+      "frameMs": 60,
+      "parts": [
+        {
+          "polygon": [
+            [0, 60],
+            [23.4, 54.8],
+            [25.4, 61.2],
+            [26.4, 66],
+            [30.5, 70.7],
+            [32, 73.1],
+            [32.4, 81.1],
+            [12.4, 86.4],
+            [0, 77.3]
+          ],
+          "pivot": [31.5, 74],
+          "rotate": [
+            [0, 0],
+            [0.14, -2],
+            [0.43, 13],
+            [0.67, 13],
+            [1, 0]
+          ],
+          "moveX": [
+            [0, 0],
+            [0.14, 0.6],
+            [0.43, 1.4],
+            [0.67, 1.4],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/teenie/ballet.webp",
+      "does": "Lifts the back foot and sweeps the pearl wand upward, then settles back onto pointe.",
+      "play": "once",
+      "size": 320,
+      "quality": 78,
+      "frames": 30,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [14, 74, 25, 10, 22],
+          "feather": 0.65,
+          "pivot": [34, 84],
+          "rotate": [
+            [0, 0],
+            [0.12, -3],
+            [0.47, 17],
+            [0.63, 17],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [94, 65, 26, 13, -16],
+          "feather": 0.65,
+          "pivot": [69, 73],
+          "rotate": [
+            [0, 0],
+            [0.17, 1.5],
+            [0.52, -10],
+            [0.65, -10],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/calendar.webp",
+      "does": "Points the pencil down at the checklist, lifts it, then gives the page a second, smaller tap.",
+      "play": "once",
+      "frames": 24,
+      "frameMs": 55,
+      "quality": 80,
+      "parts": [
+        {
+          "ellipse": [27, 49, 15, 7, 47],
+          "feather": 0.7,
+          "pivot": [23, 48],
+          "rotate": [
+            [0, 0],
+            [0.18, -12],
+            [0.36, 10],
+            [0.58, -8],
+            [0.74, 7],
+            [1, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.18, -1.2],
+            [0.36, 1.4],
+            [0.58, -0.8],
+            [0.74, 1],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/school-events/lantern-making.webp",
+      "does": "The flower lantern swings gently from its hook and settles while the character works at the craft table.",
+      "play": "once",
+      "size": 288,
+      "quality": 78,
+      "frames": 30,
+      "frameMs": 65,
+      "parts": [
+        {
+          "polygon": [
+            [79, 35.9],
+            [80.7, 36.1],
+            [82.4, 37.7],
+            [83.6, 40.5],
+            [84.9, 40.8],
+            [84.9, 42.9],
+            [86.6, 44],
+            [88.3, 45.9],
+            [89.7, 49],
+            [90.4, 52.4],
+            [90.2, 55.4],
+            [89.4, 57.5],
+            [87.6, 59.7],
+            [84.2, 62.2],
+            [80.1, 63.8],
+            [75.5, 63.3],
+            [71.5, 61.1],
+            [68.5, 58],
+            [67.8, 53],
+            [68.9, 48],
+            [71.5, 44.7],
+            [75, 42.8],
+            [74.9, 40.7],
+            [75.7, 40.5],
+            [76.5, 37.9]
+          ],
+          "pivot": [79.6, 36.3],
+          "rotate": [
+            [0, 0],
+            [0.25, -13],
+            [0.5, 3],
+            [0.72, -5],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/school-events/lantern-making.webp",
+      "does": "The hanging heart lantern swings left over the worktable, with its pink tassel trailing the turn before both settle.",
+      "play": "once",
+      "size": 288,
+      "quality": 78,
+      "frames": 30,
+      "frameMs": 65,
+      "parts": [
+        {
+          "polygon": [
+            [74.8, 17.4],
+            [76.5, 17.4],
+            [77.9, 18.3],
+            [78.8, 20.2],
+            [80.4, 20.5],
+            [80.5, 22],
+            [83.3, 23.5],
+            [85.3, 26.4],
+            [86.3, 29.8],
+            [86, 32.4],
+            [84.3, 36],
+            [80.7, 38.3],
+            [80.2, 40],
+            [71.7, 40],
+            [71.5, 38.5],
+            [68.8, 37],
+            [66.5, 34.4],
+            [65.4, 30.5],
+            [65.7, 27.7],
+            [67.8, 24.3],
+            [71.4, 22.4],
+            [71.4, 20.5],
+            [73.1, 20.2],
+            [73.5, 18.5]
+          ],
+          "pivot": [75.7, 17.8],
+          "rotate": [
+            [0, 0],
+            [0.25, 12],
+            [0.53, -6],
+            [0.76, 3],
+            [1, 0]
+          ]
+        },
+        {
+          "polygon": [
+            [75, 39.8],
+            [76.4, 39.8],
+            [77.1, 41.2],
+            [77, 42.1],
+            [78.4, 47.5],
+            [78.4, 48.5],
+            [73.2, 48.6],
+            [73.3, 46.7],
+            [74.6, 42.1],
+            [74.3, 41.4]
+          ],
+          "pivot": [75.7, 39.8],
+          "moveX": [
+            [0, 0],
+            [0.25, -4.57],
+            [0.53, 2.3],
+            [0.76, -1.15],
+            [1, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.25, -0.48],
+            [0.53, -0.12],
+            [0.76, -0.03],
+            [1, 0]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.32, 16],
+            [0.6, -8],
+            [0.82, 4],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/school-events/autumn-break.webp",
+      "does": "A gust turns the red maple leaf beside the umbrella and drops it onto the leaf pile. The smaller yellow leaf rocks in the same gust.",
+      "play": "once",
+      "size": 288,
+      "quality": 78,
+      "frames": 33,
+      "frameMs": 65,
+      "parts": [
+        {
+          "polygon": [
+            [9.4, 49.8],
+            [16.8, 50.2],
+            [23.6, 54.7],
+            [24.7, 61.1],
+            [26.5, 65.8],
+            [23.7, 66.6],
+            [13.2, 66.1],
+            [9.3, 60.9]
+          ],
+          "pivot": [17.4, 59],
+          "moveX": [
+            [0, 0],
+            [0.29, 5.6],
+            [0.63, 2.4],
+            [0.92, 8.5],
+            [1, 8.8]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.29, 3.8],
+            [0.63, 13.2],
+            [0.92, 24],
+            [1, 24.5]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.29, -28],
+            [0.63, 19],
+            [0.92, 64],
+            [1, 60]
+          ]
+        },
+        {
+          "polygon": [
+            [9, 19.5],
+            [22.3, 19.5],
+            [22.3, 30],
+            [20.7, 31],
+            [9, 30.5]
+          ],
+          "pivot": [16.4, 25.3],
+          "rotate": [
+            [0, 0],
+            [0.26, 22],
+            [0.53, -14],
+            [0.82, 5],
+            [1, 0]
+          ],
+          "moveX": [
+            [0, 0],
+            [0.35, 2.5],
+            [0.65, 0.8],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/school-events/autumn-break.webp",
+      "does": "The maple leaf above the princess's open palm flutters down and rests in her hand.",
+      "play": "once",
+      "size": 288,
+      "quality": 78,
+      "frames": 27,
+      "frameMs": 65,
+      "parts": [
+        {
+          "polygon": [
+            [72, 18.3],
+            [75.4, 16.3],
+            [78.9, 16.3],
+            [82.8, 16.9],
+            [84.3, 18.1],
+            [85.8, 23.2],
+            [85.3, 27.5],
+            [79.4, 28.9],
+            [72.8, 28.9],
+            [72, 24.5]
+          ],
+          "pivot": [78.8, 22.3],
+          "moveX": [
+            [0, 0],
+            [0.25, 2.4],
+            [0.59, -1.2],
+            [0.85, 0.9],
+            [1, 1.1]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.25, 0.5],
+            [0.59, 4.2],
+            [0.86, 7.9],
+            [1, 8.2]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.25, -21],
+            [0.59, 22],
+            [0.86, -9],
+            [1, -5]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/school-events/kings-games.webp",
+      "does": "The relay runner tips the orange baton forward for a handoff, then draws it back as the trailing foot kicks up.",
+      "play": "once",
+      "size": 288,
+      "quality": 78,
+      "frames": 27,
+      "frameMs": 60,
+      "parts": [
+        {
+          "polygon": [
+            [83.4, 46.6],
+            [85.5, 46],
+            [89.6, 48.1],
+            [90, 50.5],
+            [84.1, 59.7],
+            [83.4, 61.1],
+            [83.8, 62.6],
+            [83.4, 64.4],
+            [81.3, 65.6],
+            [80.4, 65.5],
+            [78.4, 69.9],
+            [76.5, 70.1],
+            [73.1, 68.9],
+            [72.7, 67.1],
+            [73, 65],
+            [74.1, 63.4],
+            [73.7, 61.8],
+            [74.7, 60.9],
+            [77.4, 60.6],
+            [78.3, 58.8],
+            [77.6, 58.1]
+          ],
+          "pivot": [77, 63],
+          "rotate": [
+            [0, 0],
+            [0.2, -6],
+            [0.47, 19],
+            [0.62, 17],
+            [0.86, -3],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [45, 79, 9, 10, 24],
+          "feather": 0.73,
+          "pivot": [50, 74],
+          "rotate": [
+            [0, 0],
+            [0.18, -4],
+            [0.5, 17],
+            [0.69, 12],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/school-events/kings-games.webp",
+      "does": "The princess kicks up her trailing sneaker and drives the opposite fist forward in a relay stride between the cones.",
+      "play": "once",
+      "size": 288,
+      "quality": 78,
+      "frames": 27,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [28, 70, 16, 12, 8],
+          "feather": 0.6,
+          "pivot": [41, 69],
+          "rotate": [
+            [0, 0],
+            [0.2, -4],
+            [0.47, 23],
+            [0.65, 18],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [75.5, 43, 12, 10, -44],
+          "feather": 0.65,
+          "pivot": [65.8, 49],
+          "rotate": [
+            [0, 0],
+            [0.18, 7],
+            [0.49, -15],
+            [0.67, -12],
+            [1, 0]
+          ],
+          "moveX": [
+            [0, 0],
+            [0.17, -0.5],
+            [0.51, 2.1],
+            [0.68, 1.8],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/school-events/whit-monday.webp",
+      "does": "The perched dove gives two quick wingbeats. The broad foreground wing lifts from the shoulder while the shorter wing tips back.",
+      "play": "once",
+      "size": 288,
+      "quality": 78,
+      "frames": 27,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [8, 42, 19.5, 17, 28],
+          "feather": 0.66,
+          "pivot": [23.6, 50.4],
+          "rotate": [
+            [0, 0],
+            [0.2, 17],
+            [0.38, -9],
+            [0.57, 14],
+            [0.78, -5],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [32.4, 30.4, 5.6, 10.4, -9],
+          "feather": 0.67,
+          "pivot": [34.3, 36.8],
+          "rotate": [
+            [0, 0],
+            [0.22, 8],
+            [0.41, -5],
+            [0.59, 6],
+            [0.79, -3],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/school-events/whit-monday.webp",
+      "does": "The dove lowers and lifts both wings twice while its feet stay planted on the princess's hand.",
+      "play": "once",
+      "size": 288,
+      "quality": 78,
+      "frames": 27,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [93.5, 15, 12.4, 16, 30],
+          "feather": 0.62,
+          "pivot": [80.5, 26.8],
+          "rotate": [
+            [0, 0],
+            [0.2, 17],
+            [0.41, -5],
+            [0.61, 14],
+            [0.81, -3],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [64.2, 13.2, 6.6, 14, -12],
+          "feather": 0.62,
+          "pivot": [72, 24.5],
+          "rotate": [
+            [0, 0],
+            [0.19, -12],
+            [0.4, 4],
+            [0.6, -9],
+            [0.8, 2],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/school-events/christmas.webp",
+      "does": "The pink note rises and fades to the left of the carol singer. The gold note by the tree answers a beat later.",
+      "play": "once",
+      "size": 288,
+      "quality": 78,
+      "frames": 33,
+      "frameMs": 60,
+      "parts": [
+        {
+          "polygon": [
+            [7.4, 22],
+            [21.8, 22],
+            [21.8, 31.7],
+            [15.2, 38],
+            [7.4, 38]
+          ],
+          "pivot": [14.5, 30.5],
+          "moveX": [
+            [0.03, 0],
+            [0.53, -3.6],
+            [0.56, 0],
+            [1, 0]
+          ],
+          "moveY": [
+            [0.03, 0],
+            [0.53, -11],
+            [0.56, 0],
+            [1, 0]
+          ],
+          "rotate": [
+            [0.03, 0],
+            [0.53, -13],
+            [0.56, 0],
+            [1, 0]
+          ],
+          "opacity": [
+            [0, 1],
+            [0.3, 1],
+            [0.52, 0],
+            [0.59, 0],
+            [0.75, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "polygon": [
+            [77.8, 32],
+            [92.3, 32],
+            [92.3, 45.6],
+            [77.8, 45.6]
+          ],
+          "pivot": [84.7, 39.6],
+          "moveX": [
+            [0.22, 0],
+            [0.72, 3.7],
+            [0.75, 0],
+            [1, 0]
+          ],
+          "moveY": [
+            [0.22, 0],
+            [0.72, -9.6],
+            [0.75, 0],
+            [1, 0]
+          ],
+          "rotate": [
+            [0.22, 0],
+            [0.72, 14],
+            [0.75, 0],
+            [1, 0]
+          ],
+          "opacity": [
+            [0, 1],
+            [0.49, 1],
+            [0.71, 0],
+            [0.78, 0],
+            [0.94, 1],
+            [1, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/school-events/christmas.webp",
+      "does": "Three little groups of notes rise in sequence from the open songbook, spreading apart as they fade.",
+      "play": "once",
+      "size": 288,
+      "quality": 78,
+      "frames": 33,
+      "frameMs": 60,
+      "parts": [
+        {
+          "polygon": [
+            [57, 26.4],
+            [64.2, 26.4],
+            [64.2, 34.9],
+            [57, 34.9]
+          ],
+          "pivot": [60.7, 30.1],
+          "moveX": [
+            [0, 0],
+            [0.5, -1.6],
+            [0.53, 0],
+            [1, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.5, -7.2],
+            [0.53, 0],
+            [1, 0]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.5, -11],
+            [0.53, 0],
+            [1, 0]
+          ],
+          "opacity": [
+            [0, 1],
+            [0.27, 1],
+            [0.49, 0],
+            [0.56, 0],
+            [0.72, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "polygon": [
+            [66.9, 18.3],
+            [71.4, 18.3],
+            [71.4, 27.1],
+            [64.1, 27.1],
+            [64.1, 22.7]
+          ],
+          "pivot": [67, 22.2],
+          "moveX": [
+            [0.12, 0],
+            [0.62, 3.7],
+            [0.65, 0],
+            [1, 0]
+          ],
+          "moveY": [
+            [0.12, 0],
+            [0.62, -8.6],
+            [0.65, 0],
+            [1, 0]
+          ],
+          "rotate": [
+            [0.12, 0],
+            [0.62, 13],
+            [0.65, 0],
+            [1, 0]
+          ],
+          "opacity": [
+            [0, 1],
+            [0.39, 1],
+            [0.61, 0],
+            [0.68, 0],
+            [0.84, 1],
+            [1, 1]
+          ]
+        },
+        {
+          "polygon": [
+            [57.2, 12.4],
+            [65.1, 12.4],
+            [65.1, 18.9],
+            [62, 22.5],
+            [57.2, 22.5]
+          ],
+          "pivot": [60.8, 16.9],
+          "moveX": [
+            [0.24, 0],
+            [0.74, -3.1],
+            [0.77, 0],
+            [1, 0]
+          ],
+          "moveY": [
+            [0.24, 0],
+            [0.74, -9.6],
+            [0.77, 0],
+            [1, 0]
+          ],
+          "rotate": [
+            [0.24, 0],
+            [0.74, -9],
+            [0.77, 0],
+            [1, 0]
+          ],
+          "opacity": [
+            [0, 1],
+            [0.51, 1],
+            [0.73, 0],
+            [0.8, 0],
+            [0.96, 1],
+            [1, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/school-events/end-party.webp",
+      "does": "The gold heart balloon tugs against the character's hand and sways back. A little soap bubble floats upward beside it.",
+      "play": "once",
+      "size": 288,
+      "quality": 78,
+      "frames": 31,
+      "frameMs": 65,
+      "parts": [
+        {
+          "polygon": [
+            [71, 67.9],
+            [75.9, 63.9],
+            [75.1, 63.2],
+            [75.2, 62.4],
+            [76.8, 61.9],
+            [75.7, 60],
+            [74.7, 57.2],
+            [74.15, 54.8],
+            [73.95, 52.3],
+            [74.2, 50.2],
+            [74.8, 48.1],
+            [75.8, 46],
+            [77.1, 44],
+            [78.2, 42.9],
+            [79.6, 41.9],
+            [81.3, 41],
+            [84.3, 39.9],
+            [87, 39.7],
+            [90, 39.8],
+            [94, 41],
+            [99, 46],
+            [99, 55],
+            [96, 60],
+            [91, 64],
+            [85, 65.2],
+            [80.1, 65.2],
+            [79.6, 65.8],
+            [77.1, 65],
+            [71.7, 68.5]
+          ],
+          "pivot": [71.2, 68.1],
+          "rotate": [
+            [0, 0],
+            [0.25, -10],
+            [0.54, 0],
+            [0.76, -3],
+            [1, 0]
+          ],
+          "fillReach": 2.4
+        },
+        {
+          "ellipse": [74.3, 88.3, 5.9, 5.9, 0],
+          "layer": true,
+          "moveY": [
+            [0, 0],
+            [0.87, -9],
+            [1, -10]
+          ],
+          "moveX": [
+            [0, 0],
+            [0.45, 3.8],
+            [1, 2.4]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/school-events/end-party.webp",
+      "does": "The heart balloon and its purple companion lean away together, pulling both strings taut at the princess's fingers, then rock back into place.",
+      "play": "once",
+      "size": 288,
+      "quality": 78,
+      "frames": 31,
+      "frameMs": 65,
+      "parts": [
+        {
+          "polygon": [
+            [28.2, 37.5],
+            [24.3, 32.1],
+            [22.3, 32.7],
+            [22.1, 31.3],
+            [16.4, 31],
+            [10.5, 29.3],
+            [6.5, 26],
+            [4.4, 21],
+            [5.3, 17],
+            [9, 13],
+            [15.6, 12.7],
+            [19.1, 10],
+            [19.9, 6.9],
+            [23.6, 3],
+            [28, 0.5],
+            [34.7, 0.6],
+            [38.8, 3.8],
+            [41, 7.8],
+            [41.8, 12.5],
+            [40.6, 15.2],
+            [39.9, 16.9],
+            [39.2, 18.1],
+            [38.5, 19.3],
+            [37.8, 20.5],
+            [37.2, 21.7],
+            [36.2, 22.7],
+            [35.2, 23.4],
+            [33.5, 24.3],
+            [32.5, 24.6],
+            [32.8, 26.6],
+            [30.7, 27],
+            [29.5, 31.9],
+            [29.3, 36.8],
+            [29.6, 37.6]
+          ],
+          "pivot": [29, 37.5],
+          "rotate": [
+            [0, 0],
+            [0.22, -8],
+            [0.47, 4],
+            [0.69, -3],
+            [0.86, 1.4],
+            [1, 0]
+          ],
+          "fillReach": 1.9
+        }
+      ]
+    },
+    {
+      "source": "src/assets/country-mode-icons/teenie/one-player.webp",
+      "does": "Raises the heart mirror as if to inspect the map, then lowers it.",
+      "play": "once",
+      "size": 192,
+      "quality": 85,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [83.8, 43.6, 13.4, 17, -23],
+          "feather": 0.51,
+          "pivot": [71.2, 62],
+          "rotate": [
+            [0, 0],
+            [0.15, 3],
+            [0.44, -11],
+            [0.65, -11],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/country-mode-icons/princess/one-player.webp",
+      "does": "Looks down to read as the center fold of the map opens between her hands.",
+      "play": "once",
+      "size": 192,
+      "quality": 85,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [50, 79, 31, 22, 0],
+          "feather": 0.8,
+          "pivot": [50, 61],
+          "scaleX": [
+            [0, 0],
+            [0.42, 0.09],
+            [0.65, 0.09],
+            [1, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.42, 2.4],
+            [0.65, 2.4],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [47.4, 38.2, 17, 7, 0],
+          "feather": 0.68,
+          "moveY": [
+            [0, 0],
+            [0.33, 1.3],
+            [0.66, 1.3],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/country-mode-icons/teenie/two-players.webp",
+      "does": "The partners take turns tapping their places on the map.",
+      "play": "once",
+      "size": 192,
+      "quality": 85,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [37.7, 70.5, 6.9, 8.6, 19],
+          "feather": 0.65,
+          "moveY": [
+            [0, 0],
+            [0.13, -1.7],
+            [0.29, 2],
+            [0.44, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [58.7, 70.5, 7.2, 8.8, 19],
+          "feather": 0.65,
+          "moveY": [
+            [0, 0],
+            [0.41, 0],
+            [0.53, -1.7],
+            [0.69, 2.3],
+            [0.87, 0],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/country-mode-icons/princess/two-players.webp",
+      "does": "The prince points farther into the map, then the princess traces toward a second location.",
+      "play": "once",
+      "size": 192,
+      "quality": 85,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [24.5, 64, 10.5, 10, 37],
+          "feather": 0.66,
+          "pivot": [15.8, 55.8],
+          "rotate": [
+            [0, 0],
+            [0.25, 9],
+            [0.43, 5],
+            [0.57, 0],
+            [1, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.26, 1.5],
+            [0.53, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [65.8, 66, 10.5, 10.8, 37],
+          "feather": 0.64,
+          "pivot": [55, 55],
+          "rotate": [
+            [0, 0],
+            [0.43, 0],
+            [0.69, -12],
+            [0.82, -8],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/country-mode-icons/teenie/outline.webp",
+      "does": "Tips the heart mirror toward the outline of Italy and back.",
+      "play": "once",
+      "size": 192,
+      "quality": 85,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [88.8, 30.4, 11.2, 11.6, -29],
+          "feather": 0.48,
+          "pivot": [78.8, 39],
+          "rotate": [
+            [0, 0],
+            [0.17, 4],
+            [0.46, -18],
+            [0.65, -16],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/country-mode-icons/princess/outline.webp",
+      "does": "Peeks around the silhouette and looks down toward the boot of Italy.",
+      "play": "once",
+      "size": 192,
+      "quality": 85,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [82.2, 26.8, 19, 23.5, 4],
+          "feather": 0.66,
+          "pivot": [79.6, 45],
+          "rotate": [
+            [0, 0],
+            [0.39, -6.5],
+            [0.67, -6.5],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [69.5, 28.5, 11, 7, 5],
+          "feather": 0.7,
+          "moveY": [
+            [0, 0],
+            [0.45, 1.4],
+            [0.68, 1.4],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/country-mode-icons/teenie/flag.webp",
+      "does": "A ripple runs across the French flag from the blue stripe into the loose red corner.",
+      "play": "once",
+      "size": 192,
+      "quality": 85,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [28, 67, 16, 30, 4],
+          "feather": 0.72,
+          "moveY": [
+            [0, 0],
+            [0.21, -2.8],
+            [0.48, 2],
+            [0.74, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [47, 71, 17, 31, 4],
+          "feather": 0.72,
+          "moveY": [
+            [0, 0],
+            [0.13, 0],
+            [0.38, -4.1],
+            [0.62, 2.1],
+            [0.88, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [67.2, 76.4, 17, 29, 6],
+          "feather": 0.63,
+          "moveY": [
+            [0, 0],
+            [0.21, 0],
+            [0.48, -5.3],
+            [0.75, 2.6],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/country-mode-icons/princess/flag.webp",
+      "does": "A wave travels along the lower hem while the princess holds the top edge.",
+      "play": "once",
+      "size": 192,
+      "quality": 85,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [27, 69, 16, 28, 2],
+          "feather": 0.69,
+          "moveY": [
+            [0, 0],
+            [0.22, -3.3],
+            [0.47, 1.9],
+            [0.75, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [45, 75, 17, 26, 6],
+          "feather": 0.68,
+          "moveY": [
+            [0, 0],
+            [0.12, 0],
+            [0.36, -4.3],
+            [0.62, 2.2],
+            [0.87, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [67, 78, 18, 27, 6],
+          "feather": 0.66,
+          "moveY": [
+            [0, 0],
+            [0.22, 0],
+            [0.52, -5.4],
+            [0.74, 2.4],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/country-mode-icons/teenie/capital.webp",
+      "fillDirection": "horizontal",
+      "does": "The pink map pin lifts off the capitol steps and lands with a small bounce.",
+      "play": "once",
+      "size": 192,
+      "quality": 85,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "polygon": [
+            [44.5, 66],
+            [48.4, 66.2],
+            [52.4, 68],
+            [55.2, 70.6],
+            [57.3, 74.6],
+            [57.7, 79.8],
+            [56.5, 84.5],
+            [53, 90],
+            [48.2, 96.7],
+            [45.5, 99.1],
+            [43.5, 98.1],
+            [39.8, 93.3],
+            [35.8, 86.9],
+            [33.2, 81],
+            [32.9, 75.8],
+            [34.6, 71.5],
+            [38.3, 68.1],
+            [41, 66.7]
+          ],
+          "pivot": [45.3, 98],
+          "moveY": [
+            [0, 0],
+            [0.28, -7, "out"],
+            [0.56, 0, "in"],
+            [0.69, -2.2, "out"],
+            [0.83, 0, "in"],
+            [1, 0]
+          ],
+          "scaleY": [
+            [0, 0],
+            [0.5, 0],
+            [0.59, -0.055],
+            [0.72, 0],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/country-mode-icons/princess/capital.webp",
+      "fillDirection": "horizontal",
+      "does": "The location pin drops onto the capitol steps, rebounds once and settles on its tip.",
+      "play": "once",
+      "size": 192,
+      "quality": 85,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "polygon": [
+            [46.5, 68.2],
+            [51.1, 68.3],
+            [54.8, 70.1],
+            [57.5, 73.4],
+            [58.7, 77.5],
+            [58.5, 82.4],
+            [56.3, 87],
+            [52.6, 93],
+            [49, 98.2],
+            [47.1, 99.1],
+            [45.6, 98.7],
+            [41.7, 92.9],
+            [38.2, 86.5],
+            [36.3, 82.2],
+            [36, 77.4],
+            [37.4, 73.4],
+            [40.6, 70],
+            [43.4, 68.8]
+          ],
+          "pivot": [47.4, 98.1],
+          "moveY": [
+            [0, 0],
+            [0.27, -6.5, "out"],
+            [0.56, 0, "in"],
+            [0.72, -1.7, "out"],
+            [0.85, 0, "in"],
+            [1, 0]
+          ],
+          "scaleY": [
+            [0, 0],
+            [0.51, 0],
+            [0.6, -0.05],
+            [0.72, 0],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/country-mode-icons/teenie/name.webp",
+      "fillDirection": "vertical",
+      "does": "The two purple lines fill in from the left as a name is written on the badge.",
+      "play": "once",
+      "size": 192,
+      "quality": 85,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "polygon": [
+            [45.2, 58.8],
+            [88.6, 58.8],
+            [88.6, 70.2],
+            [45.2, 70.2]
+          ],
+          "pivot": [46.6, 64],
+          "scaleX": [
+            [0, -0.96],
+            [0.03, -0.96],
+            [0.39, -0.02, "out"],
+            [0.48, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "polygon": [
+            [43.7, 72.9],
+            [82, 72.9],
+            [82, 84.5],
+            [43.7, 84.5]
+          ],
+          "pivot": [45.4, 78],
+          "scaleX": [
+            [0, -0.96],
+            [0.4, -0.96],
+            [0.76, -0.02, "out"],
+            [0.85, 0],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/country-mode-icons/princess/name.webp",
+      "fillDirection": "vertical",
+      "does": "The name badge fills in one purple line, then the shorter line underneath.",
+      "play": "once",
+      "size": 192,
+      "quality": 85,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "polygon": [
+            [45.8, 34],
+            [91.5, 34],
+            [91.5, 50],
+            [45.8, 50]
+          ],
+          "pivot": [47.8, 42],
+          "scaleX": [
+            [0, -0.96],
+            [0.04, -0.96],
+            [0.4, -0.02, "out"],
+            [0.49, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "polygon": [
+            [45.8, 54.4],
+            [84.4, 54.4],
+            [84.4, 69.1],
+            [45.8, 69.1]
+          ],
+          "pivot": [47.8, 62],
+          "scaleX": [
+            [0, -0.96],
+            [0.41, -0.96],
+            [0.77, -0.02, "out"],
+            [0.86, 0],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/fractions/pizza.webp",
+      "does": "Yumyumping leans down for a sniff of the pizza and lifts her head again.",
+      "play": "once",
+      "size": 320,
+      "quality": 79,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [50, 24, 28.5, 22, 0],
+          "feather": 0.66,
+          "pivot": [50, 42.5],
+          "moveY": [
+            [0, 0],
+            [0.18, -0.9],
+            [0.47, 2.7],
+            [0.66, 2.7],
+            [1, 0]
+          ],
+          "scaleY": [
+            [0, 0],
+            [0.47, -0.028],
+            [0.66, -0.028],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/fractions/pizza.webp",
+      "does": "The princess looks from one side of the pizza to the other, following the slices.",
+      "play": "once",
+      "size": 320,
+      "quality": 79,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [43.2, 33.4, 4.2, 4.5, 2],
+          "feather": 0.57,
+          "moveX": [
+            [0, 0],
+            [0.27, -1.05],
+            [0.45, -1.05],
+            [0.73, 1.05],
+            [1, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.25, 0.78],
+            [0.72, 0.78],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [55.1, 31.7, 4.2, 4.7, 0],
+          "feather": 0.57,
+          "moveX": [
+            [0, 0],
+            [0.27, -1.05],
+            [0.45, -1.05],
+            [0.73, 1.05],
+            [1, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.25, 0.78],
+            [0.72, 0.78],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/fractions/cake.webp",
+      "does": "Sweetping gives the heart-topped wand two little flourishes beside the strawberry cake.",
+      "play": "once",
+      "size": 320,
+      "quality": 79,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [18.5, 35, 12.7, 15.8, -24],
+          "feather": 0.56,
+          "pivot": [27.5, 48.5],
+          "rotate": [
+            [0, 0],
+            [0.22, -12],
+            [0.43, 7],
+            [0.64, -8],
+            [0.81, 3],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/fractions/cake.webp",
+      "does": "The princess dips her head toward the strawberry cake, pauses, and nods back up.",
+      "play": "once",
+      "size": 320,
+      "quality": 79,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [51, 23, 29, 25, 0],
+          "feather": 0.69,
+          "pivot": [50, 44],
+          "rotate": [
+            [0, 0],
+            [0.19, -1.7],
+            [0.47, 5.6],
+            [0.66, 5.6],
+            [1, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.19, -0.7],
+            [0.47, 1.9],
+            [0.66, 1.9],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/fractions/tart.webp",
+      "does": "Tangyping sweeps the star wand toward the citrus tart, then raises it again.",
+      "play": "once",
+      "size": 320,
+      "quality": 79,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "ellipse": [77, 35, 13, 16, 30],
+          "feather": 0.55,
+          "pivot": [66.5, 48.5],
+          "rotate": [
+            [0, 0],
+            [0.16, -5],
+            [0.45, 17],
+            [0.63, 14],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/fractions/tart.webp",
+      "fillDirection": "horizontal",
+      "does": "The princess gives a quick wink as she holds out the citrus tart.",
+      "play": "once",
+      "size": 320,
+      "quality": 79,
+      "frames": 26,
+      "frameMs": 60,
+      "parts": [
+        {
+          "polygon": [
+            [49.4, 27.1],
+            [51.1, 25.1],
+            [54.1, 24.7],
+            [56.4, 25],
+            [57.9, 26.4],
+            [58.3, 28.7],
+            [56.5, 31.8],
+            [55.2, 33.4],
+            [52.4, 33.9],
+            [50, 33],
+            [49.3, 31.1]
+          ],
+          "pivot": [53.5, 30.4],
+          "scaleY": [
+            [0, 0],
+            [0.23, 0],
+            [0.36, -0.87],
+            [0.43, -0.87],
+            [0.57, 0],
+            [1, 0]
+          ]
+        },
+        {
+          "ellipse": [51.4, 22.8, 3.8, 1.6, 2],
+          "feather": 0.63,
+          "moveY": [
+            [0, 0],
+            [0.25, -0.6],
+            [0.38, 0.8],
+            [0.48, 0.5],
+            [0.62, 0],
+            [1, 0]
+          ]
+        }
+      ]
     }
   ]
 }

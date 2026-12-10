@@ -4,11 +4,14 @@
  * A picture named `x-motion.webp` beside `x.webp` is the same artwork with
  * motion that fits what it shows (writing, stirring, brushing teeth…).
  */
-const artwork = import.meta.glob<string>('../assets/themes/**/*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
+const artwork = import.meta.glob<string>(
+  [
+    '../assets/themes/**/*.webp',
+    '../assets/teenie/{ballet,gift}*.webp',
+    '../assets/country-mode-icons/*/*.webp',
+  ],
+  { eager: true, query: '?url', import: 'default' }
+)
 
 const motionByStill = new Map<string, string>()
 for (const [path, motion] of Object.entries(artwork)) {

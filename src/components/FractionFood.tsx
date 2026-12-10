@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { FractionFoodAsset } from '../ui/fractionFoodAssets'
+import ArtworkMotionSource from './ui/ArtworkMotionSource'
 
 type Props = {
   asset: FractionFoodAsset
@@ -68,13 +69,16 @@ export default function FractionFood({
       style={cropStyle}
     >
       <div className="fraction-food-illustration" style={cropStyle}>
-        <img
-          className="fraction-food-character"
-          src={asset.image}
-          alt={onToggle ? asset.description : ''}
-          style={imageStyle}
-          draggable={false}
-        />
+        <picture style={{ display: 'contents' }}>
+          {!foodOnly && <ArtworkMotionSource src={asset.image} />}
+          <img
+            className="fraction-food-character"
+            src={asset.image}
+            alt={onToggle ? asset.description : ''}
+            style={imageStyle}
+            draggable={false}
+          />
+        </picture>
         <div
           className={`fraction-food-pieces fraction-food-pieces--${denominator}`}
           style={foodStyle}
