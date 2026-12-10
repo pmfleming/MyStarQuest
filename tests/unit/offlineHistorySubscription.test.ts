@@ -17,6 +17,14 @@ afterEach(() => {
   vi.restoreAllMocks()
   vi.useRealTimers()
 })
+const mockRuntime = (store: OfflineStore) =>
+  vi.mocked(offlineRuntime).mockReturnValue({
+    store,
+    documents: createReadModel(store.getSnapshot, () => '2026-11-16'),
+    subscribeErrors: () => () => {},
+    getError: () => null,
+  } as ReturnType<typeof offlineRuntime>)
+
 it('retains the mounted period when another tab replaces the durable history window', async () => {
   let saved = emptyState()
   const store = new OfflineStore('parent', {
@@ -26,12 +34,7 @@ it('retains the mounted period when another tab replaces the durable history win
     },
   })
   const january = calendarHistoryWindow('2024-01-15', 'month')
-  vi.mocked(offlineRuntime).mockReturnValue({
-    store,
-    documents: createReadModel(store.getSnapshot, () => '2026-11-16'),
-    subscribeErrors: () => () => {},
-    getError: () => null,
-  } as ReturnType<typeof offlineRuntime>)
+  mockRuntime(store)
   const receive = vi.fn(),
     onError = vi.fn()
   const stop = subscribeOfflineCollection({
@@ -76,12 +79,7 @@ it('reports an uncached offline period instead of declaring empty history comple
     read: async () => emptyState(),
     write: async () => {},
   })
-  vi.mocked(offlineRuntime).mockReturnValue({
-    store,
-    documents: createReadModel(store.getSnapshot, () => '2026-11-16'),
-    subscribeErrors: () => () => {},
-    getError: () => null,
-  } as ReturnType<typeof offlineRuntime>)
+  mockRuntime(store)
   const receive = vi.fn(),
     onError = vi.fn()
   const stop = subscribeOfflineCollection({

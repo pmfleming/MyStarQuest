@@ -31,6 +31,18 @@ afterEach(() => {
   render.mockClear()
 })
 
+const state: SolarSystemSceneState = {
+  displayMode: 'earth-focus',
+  earthRotationDeg: 90,
+  earthOrbitProgress: 0.25,
+  orbitYear: 2026,
+  activeFocusId: 'earth',
+  cityOptions: [],
+  sunPosition: { latitude: 10, longitude: 30 },
+  themeId: 'princess',
+  monthLabelFontFamily: 'sans-serif',
+}
+
 it('calculates focus targets once per input change while continuing animation', () => {
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
   let frame: FrameRequestCallback = () => {}
@@ -39,17 +51,6 @@ it('calculates focus targets once per input change while continuing animation', 
     return 1
   })
   vi.stubGlobal('cancelAnimationFrame', vi.fn())
-  const state: SolarSystemSceneState = {
-    displayMode: 'earth-focus',
-    earthRotationDeg: 90,
-    earthOrbitProgress: 0.25,
-    orbitYear: 2026,
-    activeFocusId: 'earth',
-    cityOptions: [],
-    sunPosition: { latitude: 10, longitude: 30 },
-    themeId: 'princess',
-    monthLabelFontFamily: 'sans-serif',
-  }
   const centered = vi.mocked(geometry.getCenteredLongitude)
   centered.mockClear()
   const manager = new SolarSystem3DManager(
@@ -96,17 +97,6 @@ it('renders reduced motion only on invalidation and resumes ambient animation wh
     return frames.length
   })
   vi.stubGlobal('cancelAnimationFrame', vi.fn())
-  const state: SolarSystemSceneState = {
-    displayMode: 'earth-focus',
-    earthRotationDeg: 90,
-    earthOrbitProgress: 0.25,
-    orbitYear: 2026,
-    activeFocusId: 'earth',
-    cityOptions: [],
-    sunPosition: { latitude: 10, longitude: 30 },
-    themeId: 'princess',
-    monthLabelFontFamily: 'sans-serif',
-  }
   const manager = new SolarSystem3DManager(
     document.createElement('canvas'),
     state

@@ -72,18 +72,24 @@ describe('weather cache and subscriptions', () => {
   })
 })
 
-it('allows retry after a stalled request times out and ignores its late result', async () => {
-  let finish!: (value: unknown) => void
+/** The first request hangs until `finish` settles it; later ones answer 12°. */
+function stallFirstFetch() {
+  let settle!: (value: unknown) => void
   const fetch = vi
     .fn()
     .mockImplementationOnce(
       () =>
         new Promise((resolve) => {
-          finish = resolve
+          settle = resolve
         })
     )
     .mockResolvedValue(response(12))
   vi.stubGlobal('fetch', fetch)
+  return { fetch, finish: (value: unknown) => settle(value) }
+}
+
+it('allows retry after a stalled request times out and ignores its late result', async () => {
+  const { finish } = stallFirstFetch()
   cleanup.push(store.subscribeWeather(amsterdam, vi.fn()))
   await vi.advanceTimersByTimeAsync(15_000)
   expect(store.getWeatherSnapshot(amsterdam)).toMatchObject({
@@ -102,17 +108,7 @@ it.each([false, true])(
   async (settleFirst) => {
     let online = true
     vi.spyOn(navigator, 'onLine', 'get').mockImplementation(() => online)
-    let finish!: (value: unknown) => void
-    const fetch = vi
-      .fn()
-      .mockImplementationOnce(
-        () =>
-          new Promise((resolve) => {
-            finish = resolve
-          })
-      )
-      .mockResolvedValue(response(12))
-    vi.stubGlobal('fetch', fetch)
+    const { fetch, finish } = stallFirstFetch()
     cleanup.push(store.subscribeWeather(amsterdam, vi.fn()))
     online = false
     window.dispatchEvent(new Event('offline'))

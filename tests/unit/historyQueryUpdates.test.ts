@@ -41,7 +41,8 @@ function emit(
     docChanges: () => changes ?? [],
   } as unknown as QuerySnapshot)
 }
-it('coalesces overlapping sources, applies deltas, suppresses duplicates and preserves authority changes', () => {
+/** Subscribes to a fixed star-event window on fake timers. */
+function subscribeStarEvents() {
   vi.useFakeTimers()
   const receive = vi.fn()
   const stop = subscribeHistoryWindow(
@@ -51,6 +52,10 @@ it('coalesces overlapping sources, applies deltas, suppresses duplicates and pre
     receive,
     vi.fn()
   )
+  return { receive, stop }
+}
+it('coalesces overlapping sources, applies deltas, suppresses duplicates and preserves authority changes', () => {
+  const { receive, stop } = subscribeStarEvents()
   for (let i = 0; i < 4; i++) emit(i, [doc('event', 1)], true)
   vi.runOnlyPendingTimers()
   expect(receive).toHaveBeenLastCalledWith({ event: { value: 1 } }, true)
@@ -77,15 +82,7 @@ it('coalesces overlapping sources, applies deltas, suppresses duplicates and pre
 })
 
 it('cancels a pending delivery when the consumer leaves', () => {
-  vi.useFakeTimers()
-  const receive = vi.fn()
-  const stop = subscribeHistoryWindow(
-    'parent',
-    'starEvents',
-    { start: 0, end: 1000 },
-    receive,
-    vi.fn()
-  )
+  const { receive, stop } = subscribeStarEvents()
   for (let i = 0; i < 4; i++) emit(i, [])
   stop()
   vi.runOnlyPendingTimers()
