@@ -1,3 +1,4 @@
+import type { ThemeId } from '../../data/themeIds'
 import { normalizeLongitude } from '../../lib/solar'
 import * as THREE from 'three'
 import { disposeSceneObject } from './disposeSceneObject'
@@ -74,6 +75,7 @@ type CityVisual = {
 }
 
 export type SolarSystemSceneState = {
+  themeId: ThemeId
   displayMode: ExplorerDisplayMode
   earthRotationDeg: number
   earthOrbitProgress: number
@@ -136,6 +138,7 @@ export default class SolarSystem3DManager {
   private isCanvasVisible = true
   private isDocumentVisible = document.visibilityState !== 'hidden'
   private sceneState: SolarSystemSceneState
+  private earthTextureRequest = 0
   private earthTexture: THREE.Texture | null = null
   private monthLabelTextures: THREE.CanvasTexture[] = []
   private cityVisuals: CityVisual[] = []
@@ -290,7 +293,9 @@ export default class SolarSystem3DManager {
     ) {
       this.rebuildMonthLabels(nextState.monthLabelFontFamily)
     }
+    const themeChanged = nextState.themeId !== this.sceneState.themeId
     this.sceneState = nextState
+    if (themeChanged) this.initEarthTexture()
     if (nextState.displayMode !== 'solar-focus') this.finishOrbitDrag()
     this.syncPointerStyle()
     this.updateSceneTargets(nextState)
@@ -869,10 +874,11 @@ export default class SolarSystem3DManager {
   }
 
   private initEarthTexture() {
-    // The shared build survives tab unmounts; a disposed scene must not upload it.
-    void loadEarthTexturePixels()
+    const themeId = this.sceneState.themeId
+    const request = ++this.earthTextureRequest
+    void loadEarthTexturePixels(themeId)
       .then(({ pixels, generateMipmaps }) => {
-        if (this.disposed) return
+        if (this.disposed || request !== this.earthTextureRequest) return
         const texture = new THREE.DataTexture(
           pixels,
           EARTH_TEXTURE_WIDTH,
@@ -888,7 +894,8 @@ export default class SolarSystem3DManager {
         this.applyEarthTexture(texture)
       })
       .catch((error: unknown) => {
-        if (!this.disposed) console.error('Failed to load Earth texture', error)
+        if (!this.disposed && request === this.earthTextureRequest)
+          console.error('Failed to load Earth texture', error)
       })
   }
 

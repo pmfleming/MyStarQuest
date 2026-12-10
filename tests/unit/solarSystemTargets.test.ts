@@ -47,6 +47,7 @@ it('calculates focus targets once per input change while continuing animation', 
     activeFocusId: 'earth',
     cityOptions: [],
     sunPosition: { latitude: 10, longitude: 30 },
+    themeId: 'princess',
     monthLabelFontFamily: 'sans-serif',
   }
   const centered = vi.mocked(geometry.getCenteredLongitude)
@@ -103,6 +104,7 @@ it('renders reduced motion only on invalidation and resumes ambient animation wh
     activeFocusId: 'earth',
     cityOptions: [],
     sunPosition: { latitude: 10, longitude: 30 },
+    themeId: 'princess',
     monthLabelFontFamily: 'sans-serif',
   }
   const manager = new SolarSystem3DManager(

@@ -37,13 +37,27 @@ describe('Earth texture session cache', () => {
     const { loadEarthTexturePixels } =
       await import('../../../src/features/dayNightExplorer/earthTextureCache')
 
-    const first = await loadEarthTexturePixels()
+    const first = await loadEarthTexturePixels('princess')
     expect(first.pixels).toBeInstanceOf(Uint8Array)
     expect(first.generateMipmaps).toBe(false)
     expect(drawImage).toHaveBeenCalledWith(expect.anything(), 0, 0, 2048, 1024)
     expect(close).toHaveBeenCalledOnce()
-    expect(await loadEarthTexturePixels()).toBe(first)
+    expect(await loadEarthTexturePixels('princess')).toBe(first)
     expect(fetchTexture).toHaveBeenCalledOnce()
+    const teenie = await loadEarthTexturePixels('teenie')
+    expect(teenie).not.toBe(first)
+    expect(await loadEarthTexturePixels('teenie')).toBe(teenie)
+    expect(fetchTexture).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining('earth-texture-princess'),
+      expect.anything()
+    )
+    expect(fetchTexture).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining('earth-texture-teenie'),
+      expect.anything()
+    )
+    expect(fetchTexture).toHaveBeenCalledTimes(2)
   })
 
   it('allows a later visit to retry a failed load', async () => {
@@ -55,8 +69,8 @@ describe('Earth texture session cache', () => {
     const { loadEarthTexturePixels } =
       await import('../../../src/features/dayNightExplorer/earthTextureCache')
 
-    await expect(loadEarthTexturePixels()).rejects.toThrow('Offline')
-    await expect(loadEarthTexturePixels()).resolves.toMatchObject({
+    await expect(loadEarthTexturePixels('princess')).rejects.toThrow('Offline')
+    await expect(loadEarthTexturePixels('princess')).resolves.toMatchObject({
       generateMipmaps: false,
     })
     expect(fetchTexture).toHaveBeenCalledTimes(2)

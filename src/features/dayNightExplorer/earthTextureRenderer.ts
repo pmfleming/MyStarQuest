@@ -1,7 +1,6 @@
+import { EARTH_OCEAN_COLOR } from './earthTextureSize'
 import { drawFeatureCollection } from './worldMapCanvas'
 import { parseWorldFeatureCollections } from './worldTopology'
-
-import { EARTH_OCEAN_COLOR } from './earthTextureSize'
 
 export {
   EARTH_OCEAN_COLOR,
@@ -16,25 +15,31 @@ export const renderEarthTexture = (
   context: EarthTextureContext,
   width: number,
   height: number,
-  worldData: unknown
+  worldData: unknown,
+  terrain: ImageBitmap
 ) => {
-  context.fillStyle = EARTH_OCEAN_COLOR
-  context.fillRect(0, 0, width, height)
+  const pattern = context.createPattern(terrain, 'repeat')
+  if (!pattern) throw new Error('Could not create the globe terrain pattern')
+  // Each repeat covers 90 degrees. Four meet edge-to-edge around the equator.
+  pattern.setTransform(
+    new DOMMatrix().scale(
+      width / (4 * terrain.width),
+      height / (2 * terrain.height)
+    )
+  )
 
-  const { land, countries } = parseWorldFeatureCollections(worldData)
   const project = (longitude: number, latitude: number): [number, number] => [
     ((longitude + 180) / 360) * width,
     ((90 - latitude) / 180) * height,
   ]
-
+  context.fillStyle = EARTH_OCEAN_COLOR
+  context.fillRect(0, 0, width, height)
+  const { land } = parseWorldFeatureCollections(worldData)
+  context.save()
   context.beginPath()
   drawFeatureCollection(context, land, project)
-  context.fillStyle = '#2ed573'
-  context.fill()
-
-  context.beginPath()
-  drawFeatureCollection(context, countries, project)
-  context.strokeStyle = 'rgba(0, 80, 0, 0.4)'
-  context.lineWidth = 1
-  context.stroke()
+  context.clip()
+  context.fillStyle = pattern
+  context.fillRect(0, 0, width, height)
+  context.restore()
 }

@@ -98,6 +98,7 @@ export default function useDayNightExplorerModel(
           calculationLocation
         )
       ),
+      themeId: theme.id,
       monthLabelFontFamily: theme.fontFamily,
     }),
     [
@@ -106,6 +107,7 @@ export default function useDayNightExplorerModel(
       displayMode,
       selectedDate,
       theme.fontFamily,
+      theme.id,
     ]
   )
   const { getClockTime } = clock
