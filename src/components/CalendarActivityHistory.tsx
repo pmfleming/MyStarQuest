@@ -11,6 +11,7 @@ import {
 } from '../lib/calendarHistory'
 import { historyIcon } from '../ui/calendarHistoryAssets'
 import { getThemeAsset } from '../ui/themeAssets'
+import { responsiveImage } from '../ui/responsiveImage'
 import { getChoreImage } from '../assets/chores/assets'
 import { getPresetChoreOverviewImage } from '../ui/choreOverviewAssets'
 import { getRewardImage } from '../assets/rewards/assets'
@@ -49,7 +50,12 @@ function HistoryCount({
 }) {
   return (
     <span className="calendar-history__count" role="img" aria-label={label}>
-      <img decoding="async" src={image} alt="" />
+      <img
+        decoding="async"
+        {...responsiveImage(image, '32px')}
+        src={image}
+        alt=""
+      />
       <strong aria-hidden="true">{value}</strong>
     </span>
   )
@@ -229,7 +235,12 @@ export default function CalendarActivityHistory({
               color: view === value ? '#fff' : theme.colors.text,
             }}
           >
-            <img decoding="async" src={historyIcon(theme, value)} alt="" />
+            <img
+              decoding="async"
+              {...responsiveImage(historyIcon(theme, value), '44px')}
+              src={historyIcon(theme, value)}
+              alt=""
+            />
             {count !== undefined && childId && !loading && !error && (
               <strong aria-hidden="true">{count}</strong>
             )}
@@ -269,6 +280,10 @@ export default function CalendarActivityHistory({
             >
               <img
                 decoding="async"
+                {...responsiveImage(
+                  getThemeAsset(theme.id, 'quizIncorrectImage'),
+                  '64px'
+                )}
                 src={getThemeAsset(theme.id, 'quizIncorrectImage')}
                 alt=""
               />
@@ -297,6 +312,10 @@ export default function CalendarActivityHistory({
                   <h4 className="calendar-history__day">
                     <img
                       decoding="async"
+                      {...responsiveImage(
+                        getThemeAsset(theme.id, 'storyProgressIcon'),
+                        '26px'
+                      )}
                       src={getThemeAsset(theme.id, 'storyProgressIcon')}
                       alt=""
                       aria-hidden="true"

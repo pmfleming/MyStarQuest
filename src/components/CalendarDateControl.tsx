@@ -4,6 +4,7 @@ import { useSelectedDate } from '../contexts/SelectedDateContext'
 import type { HistoryPeriod } from '../lib/calendarHistory'
 import { getTodayDescriptor, parseDateKey } from '../lib/today'
 import { calendarWeekdays } from '../ui/calendarWeekdayAssets'
+import { responsiveImage } from '../ui/responsiveImage'
 import { useCalendarPeriodTransition } from '../hooks/useCalendarPeriodTransition'
 import './CalendarDateControl.css'
 
@@ -125,14 +126,30 @@ export default function CalendarDateControl({
               aria-hidden="true"
             >
               {value === 'day' ? (
-                <img decoding="async" src={badge(weekday)} alt="" />
+                <img
+                  decoding="async"
+                  {...responsiveImage(badge(weekday), '52px')}
+                  src={badge(weekday)}
+                  alt=""
+                />
               ) : value === 'week' ? (
                 calendarWeekdays.map((day) => (
-                  <img decoding="async" key={day.day} src={badge(day)} alt="" />
+                  <img
+                    decoding="async"
+                    key={day.day}
+                    {...responsiveImage(badge(day), '52px')}
+                    src={badge(day)}
+                    alt=""
+                  />
                 ))
               ) : (
                 <>
-                  <img decoding="async" src={portrait} alt="" />
+                  <img
+                    decoding="async"
+                    {...responsiveImage(portrait, '52px')}
+                    src={portrait}
+                    alt=""
+                  />
                   <span className="character-calendar__mini-month">
                     {Array.from({ length: monthOffset }, (_, i) => (
                       <i key={`empty-${i}`} />
