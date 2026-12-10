@@ -817,6 +817,41 @@ function nextActivityState(
   }
 }
 
+/** Changes must be dated in the child's time zone and arrive within a month. */
+function outsideActivityWindow(
+  occurred: number,
+  time: number,
+  child: DocumentData,
+  dateKey: string
+) {
+  return (
+    occurred > time + 300_000 ||
+    occurred < Number(child.sharedAt) - 300_000 ||
+    occurred < time - 30 * 86400_000 ||
+    dateKey !==
+      sharedDateKey(occurred, String(child.timeZone ?? 'Europe/London'))
+  )
+}
+
+function writeCompletionHistory(
+  context: MutationContext,
+  action: Extract<SharedAction, { kind: 'activity' }>,
+  entity: DocumentData,
+  delta: number,
+  before: number
+) {
+  return writeHistory(context, 'starEvents', {
+    taskId: action.entityId,
+    taskCollection: action.collection,
+    taskTitle: String(entity.title ?? ''),
+    taskType: String(entity.taskType ?? ''),
+    imageKey: String(entity.imageKey ?? ''),
+    outcome: 'success',
+    dateKey: action.dateKey,
+    delta: Math.max(-before, delta),
+  })
+}
+
 async function updateActivity(
   context: MutationContext,
   action: Extract<SharedAction, { kind: 'activity' }>,
@@ -827,13 +862,7 @@ async function updateActivity(
   const { tx, ref, child, childId, admin, caller, time, operation } = context
   const collection = action.collection
   const occurred = Number(operation.occurredAt)
-  if (
-    occurred > time + 300_000 ||
-    occurred < Number(child.sharedAt) - 300_000 ||
-    occurred < time - 30 * 86400_000 ||
-    action.dateKey !==
-      sharedDateKey(occurred, String(child.timeZone ?? 'Europe/London'))
-  )
+  if (outsideActivityWindow(occurred, time, child, action.dateKey))
     fail('Invalid activity day. Refresh this child.')
   const key = progressKey(collection, action.entityId, action.dateKey)
   const progressRef = ref.collection('activityProgress').doc(key)
@@ -903,18 +932,14 @@ async function updateActivity(
   tx.set(progressRef, progress)
   result.progress = progress
   result.progressKey = key
-  if (action.complete && !alreadyComplete) {
-    result.history = writeHistory(context, 'starEvents', {
-      taskId: action.entityId,
-      taskCollection: collection,
-      taskTitle: String(entity.title ?? ''),
-      taskType: String(entity.taskType ?? ''),
-      imageKey: String(entity.imageKey ?? ''),
-      outcome: 'success',
-      dateKey: action.dateKey,
-      delta: Math.max(-before, delta),
-    })
-  }
+  if (action.complete && !alreadyComplete)
+    result.history = writeCompletionHistory(
+      context,
+      action,
+      entity,
+      delta,
+      before
+    )
   return delta
 }
 

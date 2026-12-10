@@ -199,19 +199,14 @@ export function activityPatch(
   )
 }
 
-export function parseOperation(input: unknown): SharedOperation {
-  const op = record(input)
-  id(op.id)
-  id(op.deviceId)
-  if (!sequenceNumber(op.sequence) || !Number.isFinite(op.occurredAt))
-    fail('Invalid operation sequence.')
-  const action = record(op.action)
-  id(action.entityId)
-  if (action.kind === 'document') {
+type ActionCheck = (action: Record<string, unknown>) => void
+const actionChecks: Record<string, ActionCheck> = {
+  document: (action) => {
     if (!documentCollection(action.collection) || !documentMode(action.mode))
       fail('Invalid document action.')
     record(action.data)
-  } else if (action.kind === 'activity') {
+  },
+  activity: (action) => {
     id(action.childId)
     if (!activityCollection(action.collection) || !activityDate(action.dateKey))
       fail('Invalid activity.')
@@ -220,8 +215,23 @@ export function parseOperation(input: unknown): SharedOperation {
     if (![action.generation, action.revision].every(progressVersion))
       fail('Refresh this activity before saving.')
     record(action.patch)
-  } else if (action.kind === 'redeem') id(action.childId)
-  else fail('Unsupported action.')
+  },
+  redeem: (action) => id(action.childId),
+}
+
+export function parseOperation(input: unknown): SharedOperation {
+  const op = record(input)
+  id(op.id)
+  id(op.deviceId)
+  if (!sequenceNumber(op.sequence) || !Number.isFinite(op.occurredAt))
+    fail('Invalid operation sequence.')
+  const action = record(op.action)
+  id(action.entityId)
+  const check = Object.hasOwn(actionChecks, String(action.kind))
+    ? actionChecks[String(action.kind)]
+    : undefined
+  if (!check) fail('Unsupported action.')
+  check(action)
   if (JSON.stringify(op).length > 32_000) fail('Operation too large.')
   return op as SharedOperation
 }
