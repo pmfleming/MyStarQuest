@@ -1,4 +1,4 @@
-import { EARTH_OCEAN_COLOR } from './earthTextureSize'
+import { EARTH_OCEAN_COLOR } from '../../src/features/dayNightExplorer/earthTextureSize'
 import { drawFeatureCollection } from './worldMapCanvas'
 import { parseWorldFeatureCollections } from './worldTopology'
 
@@ -6,7 +6,7 @@ export {
   EARTH_OCEAN_COLOR,
   EARTH_TEXTURE_HEIGHT,
   EARTH_TEXTURE_WIDTH,
-} from './earthTextureSize'
+} from '../../src/features/dayNightExplorer/earthTextureSize'
 
 type EarthTextureContext =
   CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D

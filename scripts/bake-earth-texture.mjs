@@ -31,7 +31,7 @@ try {
     const base64 = await page.evaluate(
       async ({ data, themeId }) => {
         const renderer =
-          await import('/src/features/dayNightExplorer/earthTextureRenderer.ts')
+          await import('/scripts/earthTexture/earthTextureRenderer.ts')
         const canvas = new OffscreenCanvas(
           renderer.EARTH_TEXTURE_WIDTH,
           renderer.EARTH_TEXTURE_HEIGHT

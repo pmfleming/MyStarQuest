@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseWorldFeatureCollections } from '../../../src/features/dayNightExplorer/worldTopology'
+import { parseWorldFeatureCollections } from '../../../scripts/earthTexture/worldTopology'
 
 const topology = () => ({
   transform: { scale: [2, 3], translate: [10, 20] },
