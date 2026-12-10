@@ -15,16 +15,52 @@ type UseDinnerCountdownStateArgs = {
   onExpire?: () => void | Promise<void>
 }
 
+type DinnerTimer = Omit<UseDinnerCountdownStateArgs, 'onExpire'>
+
+/** Everything the countdown shows at one clock reading. */
+function dinnerCountdownAt(
+  {
+    remaining,
+    bitesLeft,
+    isTimerRunning,
+    isCompleted,
+    biteCooldownSeconds,
+    biteCooldownEndsAt,
+    timerStartedAt,
+  }: DinnerTimer,
+  now: number
+) {
+  const running = isTimerRunning && timerStartedAt != null
+  const liveRemainingFloat = running
+    ? Math.max(0, remaining - (now - timerStartedAt) / 1000)
+    : remaining
+  const liveRemaining = Math.floor(liveRemainingFloat)
+  const liveCooldown = biteCooldownEndsAt
+    ? Math.max(0, (biteCooldownEndsAt - now) / 1000)
+    : 0
+  const isCoolingDown = liveCooldown > 0
+  const isSuccess = isCompleted && bitesLeft <= 0 && !isCoolingDown
+  const isTimeout =
+    (isCompleted || running) && liveRemainingFloat <= 0 && bitesLeft > 0
+  const isFinished = isSuccess || isTimeout
+  return {
+    isSetup: !isTimerRunning && !isFinished && !isCoolingDown,
+    isSuccess,
+    isTimeout,
+    isFinished,
+    liveRemaining,
+    liveRemainingFloat,
+    liveCooldown,
+    totalCooldownSeconds: biteCooldownSeconds || BITE_COOLDOWN_SECONDS,
+    secRot: getSecondHandRotation(isTimerRunning, liveRemaining),
+  }
+}
+
 export const useDinnerCountdownState = ({
-  remaining,
-  bitesLeft,
-  isTimerRunning,
-  isCompleted,
-  biteCooldownSeconds,
-  biteCooldownEndsAt,
-  timerStartedAt,
   onExpire,
+  ...timer
 }: UseDinnerCountdownStateArgs) => {
+  const { remaining, isTimerRunning, isCompleted, timerStartedAt } = timer
   const { runAction, ...persistence } = useAsyncAction<'expire'>()
   const expirationAttempted = useRef(false)
   const visible = useContext(ActivityTabVisibleContext)
@@ -32,28 +68,9 @@ export const useDinnerCountdownState = ({
     isTimerRunning && timerStartedAt != null && !isCompleted
       ? timerStartedAt + remaining * 1000
       : undefined
-  const now = useDinnerClock(visible, expiresAt, biteCooldownEndsAt)
-  const [animSlice, setAnimSlice] = useState<number | null>(null)
-  const [biteVis, setBiteVis] = useState(false)
-  const prevBites = useRef(bitesLeft)
-  const liveRemainingFloat =
-    isTimerRunning && timerStartedAt != null
-      ? Math.max(0, remaining - (now - timerStartedAt) / 1000)
-      : remaining
-  const liveRemaining = Math.floor(liveRemainingFloat)
-  const liveCooldown = biteCooldownEndsAt
-    ? Math.max(0, (biteCooldownEndsAt - now) / 1000)
-    : 0
-  const totalCooldownSeconds = biteCooldownSeconds || BITE_COOLDOWN_SECONDS
-  const isCoolingDown = liveCooldown > 0
-  const isSuccess = isCompleted && bitesLeft <= 0 && !isCoolingDown
-  const isTimeout =
-    (isCompleted || (isTimerRunning && timerStartedAt != null)) &&
-    liveRemainingFloat <= 0 &&
-    bitesLeft > 0
-  const isFinished = isSuccess || isTimeout
-  const isSetup = !isTimerRunning && !isFinished && !isCoolingDown
-  const secRot = getSecondHandRotation(isTimerRunning, liveRemaining)
+  const now = useDinnerClock(visible, expiresAt, timer.biteCooldownEndsAt)
+  const countdown = dinnerCountdownAt(timer, now)
+  const { isSuccess, isTimeout } = countdown
 
   useEffect(() => {
     if (isSuccess) celebrateSuccess()
@@ -66,7 +83,16 @@ export const useDinnerCountdownState = ({
       void runAction('Save dinner result', 'expire', () => onExpire?.())
     }
   }, [isCompleted, isTimeout, onExpire, runAction])
+  const { animSlice, biteVis } = useBiteAnimation(timer.bitesLeft)
 
+  return { persistence, animSlice, biteVis, ...countdown }
+}
+
+// A bite shows the slice leaving, then clears it once the animation ends.
+function useBiteAnimation(bitesLeft: number) {
+  const [animSlice, setAnimSlice] = useState<number | null>(null)
+  const [biteVis, setBiteVis] = useState(false)
+  const prevBites = useRef(bitesLeft)
   useEffect(() => {
     if (bitesLeft < prevBites.current) {
       setAnimSlice(bitesLeft)
@@ -81,21 +107,7 @@ export const useDinnerCountdownState = ({
     }
     prevBites.current = bitesLeft
   }, [bitesLeft])
-
-  return {
-    persistence,
-    animSlice,
-    biteVis,
-    isSetup,
-    isSuccess,
-    isTimeout,
-    isFinished,
-    liveRemaining,
-    liveRemainingFloat,
-    liveCooldown,
-    totalCooldownSeconds,
-    secRot,
-  }
+  return { animSlice, biteVis }
 }
 
 const getSecondHandRotation = (

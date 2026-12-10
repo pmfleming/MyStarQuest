@@ -29,6 +29,17 @@ const hasCompletedAttempt = (
   return completedAt != null
 }
 
+const completionTask = (
+  task: Record<string, unknown> | undefined,
+  childId: string
+) => {
+  if (!task) throw new Error('Task not found')
+  if (task.childId !== childId) {
+    throw new Error('Task does not belong to the selected child')
+  }
+  return task
+}
+
 export const completeTaskAndAwardStars = async (options: {
   userId: string
   childId: string
@@ -73,14 +84,7 @@ export const completeTaskAndAwardStars = async (options: {
     }
 
     const storedTask = taskSnapshot.data()
-    const task = storedTask ?? initialTaskData
-    if (!task) {
-      throw new Error('Task not found')
-    }
-
-    if (task.childId !== childId) {
-      throw new Error('Task does not belong to the selected child')
-    }
+    const task = completionTask(storedTask ?? initialTaskData, childId)
 
     // Completion and stars commit together. A reset clears this guard, so
     // another attempt can earn stars even on the same day.

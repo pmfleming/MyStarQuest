@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useRef, useState, type CSSProperties } from 'react'
 import { useActivityChallenge } from '../hooks/useActivityChallenge'
 import { preloadImage } from '../lib/imageLoading'
 import {
@@ -27,6 +27,106 @@ const EMPTY_PROBLEM: ReturnType<typeof generateAlphabetProblem> = {
   choices: [],
   maskedWord: '',
   key: '',
+}
+
+type Theme = ActivityChoreProps['theme']
+
+const choiceStyle = (
+  theme: Theme,
+  isChoiceCorrect: boolean,
+  isChoiceWrong: boolean
+): CSSProperties => {
+  const marked = isChoiceCorrect || isChoiceWrong
+  return {
+    maxWidth: 100,
+    background: isChoiceCorrect
+      ? '#4ADE80'
+      : isChoiceWrong
+        ? '#F87171'
+        : theme.colors.surface,
+    borderRadius: 24,
+    border: `4px solid ${marked ? 'transparent' : theme.colors.accent}`,
+    fontFamily: theme.fonts.heading,
+    fontSize: '2rem',
+    fontWeight: 900,
+    color: marked ? 'white' : theme.colors.primary,
+    boxShadow: `0 6px 0 ${isChoiceCorrect ? '#16A34A' : isChoiceWrong ? '#DC2626' : theme.colors.accent + '88'}`,
+    transition: 'all 0.1s ease',
+    animation: isChoiceWrong ? 'shake 0.4s ease' : undefined,
+    cursor: 'pointer',
+  }
+}
+
+function AlphabetSetupOptions({
+  theme,
+  position,
+  onPositionChange,
+  pictureSet,
+  onPictureSetChange,
+  letterCase,
+  onLetterCaseChange,
+}: {
+  theme: Theme
+  position: LetterPosition
+  onPositionChange: (position: LetterPosition) => void
+  pictureSet: AlphabetPictureSet
+  onPictureSetChange: (pictureSet: AlphabetPictureSet) => void
+  letterCase: LetterCase
+  onLetterCaseChange: (letterCase: LetterCase) => void
+}) {
+  return (
+    <div className="flex w-full flex-col gap-2">
+      <SegmentedChoiceControl<LetterPosition>
+        theme={theme}
+        value={position}
+        options={[
+          {
+            value: 'first',
+            label: 'First letter',
+            symbol: <LetterPositionIcon position="first" themeId={theme.id} />,
+          },
+          {
+            value: 'anywhere',
+            label: 'Anywhere',
+            symbol: (
+              <LetterPositionIcon position="anywhere" themeId={theme.id} />
+            ),
+          },
+        ]}
+        showSymbolLabels={false}
+        onChange={(next) => {
+          if (next === 'anywhere' && pictureSet === 'mixed')
+            onPictureSetChange('animals')
+          onPositionChange(next)
+        }}
+        ariaLabel="Missing letter position"
+      />
+      <SegmentedChoiceControl<AlphabetPictureSet>
+        theme={theme}
+        value={pictureSet}
+        options={[
+          ...(position === 'first'
+            ? [
+                {
+                  value: 'mixed' as const,
+                  label: 'Mixed pictures',
+                  icon: mixedIcon,
+                },
+              ]
+            : []),
+          { value: 'animals', label: 'Animals', icon: animalsIcon },
+          ...COUNTRY_AND_INSECT_OPTIONS,
+        ]}
+        onChange={onPictureSetChange}
+        ariaLabel="Alphabet pictures"
+      />
+      <LetterCaseControl
+        theme={theme}
+        value={letterCase}
+        onChange={onLetterCaseChange}
+      />
+    </div>
+  )
 }
 
 const AlphabetTester = (props: ActivityChoreProps) => {
@@ -138,62 +238,15 @@ const AlphabetTester = (props: ActivityChoreProps) => {
         previousAriaLabel="Fewer problems"
         nextAriaLabel="More problems"
         beforeProblemControl={
-          <div className="flex w-full flex-col gap-2">
-            <SegmentedChoiceControl<LetterPosition>
-              theme={theme}
-              value={position}
-              options={[
-                {
-                  value: 'first',
-                  label: 'First letter',
-                  symbol: (
-                    <LetterPositionIcon position="first" themeId={theme.id} />
-                  ),
-                },
-                {
-                  value: 'anywhere',
-                  label: 'Anywhere',
-                  symbol: (
-                    <LetterPositionIcon
-                      position="anywhere"
-                      themeId={theme.id}
-                    />
-                  ),
-                },
-              ]}
-              showSymbolLabels={false}
-              onChange={(next) => {
-                if (next === 'anywhere' && pictureSet === 'mixed')
-                  setPictureSet('animals')
-                setPosition(next)
-              }}
-              ariaLabel="Missing letter position"
-            />
-            <SegmentedChoiceControl<AlphabetPictureSet>
-              theme={theme}
-              value={pictureSet}
-              options={[
-                ...(position === 'first'
-                  ? [
-                      {
-                        value: 'mixed' as const,
-                        label: 'Mixed pictures',
-                        icon: mixedIcon,
-                      },
-                    ]
-                  : []),
-                { value: 'animals', label: 'Animals', icon: animalsIcon },
-                ...COUNTRY_AND_INSECT_OPTIONS,
-              ]}
-              onChange={setPictureSet}
-              ariaLabel="Alphabet pictures"
-            />
-            <LetterCaseControl
-              theme={theme}
-              value={letterCase}
-              onChange={setLetterCase}
-            />
-          </div>
+          <AlphabetSetupOptions
+            theme={theme}
+            position={position}
+            onPositionChange={setPosition}
+            pictureSet={pictureSet}
+            onPictureSetChange={setPictureSet}
+            letterCase={letterCase}
+            onLetterCaseChange={setLetterCase}
+          />
         }
         starMax={10}
       />
@@ -249,43 +302,22 @@ const AlphabetTester = (props: ActivityChoreProps) => {
             className="flex w-full justify-center"
             style={{ gap: 12, marginTop: 8 }}
           >
-            {currentChoices.map((letter) => {
-              const isChoiceCorrect = isCorrect && letter === currentTarget
-              const isChoiceWrong = isWrong && letter === wrongChoice
-
-              return (
-                <button
-                  key={letter}
-                  type="button"
-                  onClick={() => handleChoice(letter)}
-                  disabled={isCorrect || isFailurePending}
-                  className="flex aspect-square flex-1 items-center justify-center"
-                  style={{
-                    maxWidth: 100,
-                    background: isChoiceCorrect
-                      ? '#4ADE80'
-                      : isChoiceWrong
-                        ? '#F87171'
-                        : theme.colors.surface,
-                    borderRadius: 24,
-                    border: `4px solid ${isChoiceCorrect || isChoiceWrong ? 'transparent' : theme.colors.accent}`,
-                    fontFamily: theme.fonts.heading,
-                    fontSize: '2rem',
-                    fontWeight: 900,
-                    color:
-                      isChoiceCorrect || isChoiceWrong
-                        ? 'white'
-                        : theme.colors.primary,
-                    boxShadow: `0 6px 0 ${isChoiceCorrect ? '#16A34A' : isChoiceWrong ? '#DC2626' : theme.colors.accent + '88'}`,
-                    transition: 'all 0.1s ease',
-                    animation: isChoiceWrong ? 'shake 0.4s ease' : undefined,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {letterCase === 'upper' ? letter : letter.toLowerCase()}
-                </button>
-              )
-            })}
+            {currentChoices.map((letter) => (
+              <button
+                key={letter}
+                type="button"
+                onClick={() => handleChoice(letter)}
+                disabled={isCorrect || isFailurePending}
+                className="flex aspect-square flex-1 items-center justify-center"
+                style={choiceStyle(
+                  theme,
+                  isCorrect && letter === currentTarget,
+                  isWrong && letter === wrongChoice
+                )}
+              >
+                {letterCase === 'upper' ? letter : letter.toLowerCase()}
+              </button>
+            ))}
           </div>
         </ActivityPlayArea>
       )}

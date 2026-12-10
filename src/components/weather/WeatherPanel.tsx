@@ -19,6 +19,24 @@ type Props = {
   onRetry: () => void | Promise<void>
 }
 
+function weatherDescription(exploration: WeatherExploration, loading: boolean) {
+  if (exploration.isExploring)
+    return `Your weather: ${getExplorationDescription(exploration)}`
+  if (exploration.conditions)
+    return getWeatherDescription(exploration.conditions)
+  return loading ? 'Finding today’s weather…' : 'Weather unavailable'
+}
+
+function weatherStatus(
+  exploration: WeatherExploration,
+  { data, loading, error, stale }: WeatherSnapshot
+) {
+  if (exploration.isExploring) return 'Your weather'
+  if (loading) return 'Loading weather…'
+  if (!error && !stale) return 'Current weather'
+  return data ? 'Last available weather' : 'Weather unavailable'
+}
+
 export default memo(function WeatherPanel({
   theme,
   city,
@@ -26,14 +44,8 @@ export default memo(function WeatherPanel({
   exploration,
   onRetry,
 }: Props) {
-  const { data, loading, error, stale } = weather
-  const description = exploration.isExploring
-    ? `Your weather: ${getExplorationDescription(exploration)}`
-    : exploration.conditions
-      ? getWeatherDescription(exploration.conditions)
-      : loading
-        ? 'Finding today’s weather…'
-        : 'Weather unavailable'
+  const { data, loading, error } = weather
+  const description = weatherDescription(exploration, loading)
   return (
     <section
       className="weather-panel"
@@ -55,15 +67,7 @@ export default memo(function WeatherPanel({
       />
       <WeatherControls exploration={exploration} />
       <span className="sr-only" role="status">
-        {exploration.isExploring
-          ? 'Your weather'
-          : loading
-            ? 'Loading weather…'
-            : error || stale
-              ? data
-                ? 'Last available weather'
-                : 'Weather unavailable'
-              : 'Current weather'}
+        {weatherStatus(exploration, weather)}
       </span>
       {(error || (!loading && !data)) && (
         <AsyncButton

@@ -61,6 +61,25 @@ const resolveUtilityState = <T,>(
   }
 }
 
+const classIf = (enabled: boolean, className: string) =>
+  enabled ? className : ''
+
+const actionCardStatus = (
+  starCount: number | undefined,
+  actionError: string | null,
+  errorId: string
+) =>
+  (starCount !== undefined || Boolean(actionError)) && (
+    <>
+      {starCount !== undefined && <StarDisplay count={starCount} />}
+      {actionError && (
+        <p id={errorId} role="alert" style={{ margin: 0, fontWeight: 700 }}>
+          {actionError}
+        </p>
+      )}
+    </>
+  )
+
 type ActionCardProps<T> = ActionCardContentProps<T> & {
   item: T
   itemKey: string
@@ -179,7 +198,7 @@ const ActionCard = <T,>({
       key={itemKey}
       theme={theme}
       variant={isItemHighlighted ? 'highlighted' : 'default'}
-      className={`whimsical-card ${hidePrimaryButton ? 'standard-card-primary-hidden' : ''} ${confirmingReset ? 'standard-card-confirming-reset' : ''} ${isExiting ? 'whimsical-card-exiting' : ''}`}
+      className={`whimsical-card ${classIf(hidePrimaryButton, 'standard-card-primary-hidden')} ${classIf(confirmingReset, 'standard-card-confirming-reset')} ${classIf(isExiting, 'whimsical-card-exiting')}`}
       header={renderHeader?.(item)}
       body={
         <ImageLoadingContext value={index === 0 ? 'eager' : 'lazy'}>
@@ -193,22 +212,7 @@ const ActionCard = <T,>({
           </PrimaryActionImageContext>
         </ImageLoadingContext>
       }
-      status={
-        (starCount !== undefined || Boolean(actionError)) && (
-          <>
-            {starCount !== undefined && <StarDisplay count={starCount} />}
-            {actionError && (
-              <p
-                id={errorId}
-                role="alert"
-                style={{ margin: 0, fontWeight: 700 }}
-              >
-                {actionError}
-              </p>
-            )}
-          </>
-        )
-      }
+      status={actionCardStatus(starCount, actionError, errorId)}
       footer={footer}
       overlay={renderSurfaceOverlay?.(item)}
       ariaBusy={pendingAction !== null}
