@@ -7,8 +7,6 @@ import eclipse from '../assets/comic/opening/morning-rooms/eclipse-diana.webp'
 import hopping from '../assets/comic/opening/morning-rooms/hopping-doremi.webp'
 import helpers from '../assets/comic/opening/morning-rooms/little-helpers.webp'
 
-export const morningPanelId = '31a-morning-wake-up'
-
 export function createMorningRooms(picture: HTMLElement) {
   picture.classList.add('morning-rooms-panel')
   const grid = document.createElement('div')

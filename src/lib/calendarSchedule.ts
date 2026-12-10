@@ -4,7 +4,7 @@ import { buildDateKey } from './today'
 import type { SchoolCalendarData } from './schoolCalendarData'
 import { getSchoolReleaseTime } from './schoolCalendarData'
 
-export const calendarActivitySchema = z.enum([
+const calendarActivitySchema = z.enum([
   'bedtime',
   'eatingBreakfast',
   'washingTeeth',
@@ -70,7 +70,7 @@ const eventSchema = z
     path: ['end'],
   })
 
-export const calendarScheduleSchema = z
+const calendarScheduleSchema = z
   .object({
     version: z.literal(1),
     events: z.array(eventSchema),
@@ -83,7 +83,7 @@ export const calendarScheduleSchema = z
     }
   )
 export type CalendarSchedule = z.infer<typeof calendarScheduleSchema>
-export type CalendarEvent = CalendarSchedule['events'][number]
+type CalendarEvent = CalendarSchedule['events'][number]
 export type AgendaItem = CalendarEvent & {
   startMinute: number
   endMinute: number

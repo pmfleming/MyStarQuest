@@ -71,7 +71,7 @@ function getProblemKey(p: ArithmeticProblem): string {
   return `${p.a}${p.op1}${p.b}${p.op2 ?? ''}${p.c ?? ''}`
 }
 
-export interface ArithmeticTesterProps extends ActivityChoreProps {
+interface ArithmeticTesterProps extends ActivityChoreProps {
   difficulty?: MathDifficulty
   onDifficultyChange?: (difficulty: MathDifficulty) => void | Promise<void>
 }

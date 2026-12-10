@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { buildDateKey, parseDateKey } from '../../lib/today'
 import { getNightlyResetKey } from '../../lib/nightlyReset'
 
-export const TIME_EXPLORER_STORAGE_KEY = 'msq.timeExplorer.v1'
+const TIME_EXPLORER_STORAGE_KEY = 'msq.timeExplorer.v1'
 
 const panelSchema = z.enum(['clock', 'calendar', 'weather', 'globe'])
 const citySchema = z.enum(['amsterdam', 'dublin', 'taipei'])
@@ -71,7 +71,6 @@ const stateSchema = z.object({
 })
 
 export type ExplorerPanel = z.infer<typeof panelSchema>
-export type ExplorerWeatherDraft = z.infer<typeof weatherDraftSchema>
 type ExplorerState = z.infer<typeof stateSchema>
 
 export function readTimeExplorerState(): ExplorerState {

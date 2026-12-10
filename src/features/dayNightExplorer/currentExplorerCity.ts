@@ -6,7 +6,7 @@ import {
 type Coordinates = Pick<GeolocationCoordinates, 'latitude' | 'longitude'>
 const radians = (degrees: number) => (degrees * Math.PI) / 180
 
-export function getNearbyExplorerCity(coords: Coordinates): ExplorerCityId {
+function getNearbyExplorerCity(coords: Coordinates): ExplorerCityId {
   const nearby = EXPLORER_CITY_OPTIONS.find(({ location }) => {
     const latitude = radians(coords.latitude - location.latitude)
     const longitude = radians(coords.longitude - location.longitude)

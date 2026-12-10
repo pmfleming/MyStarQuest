@@ -1,7 +1,5 @@
-export type PuniruneLoreLabel = 'ABOUT ME' | 'LIKES' | 'SPECIAL'
-export type PuniruneLoreClue<
-  Label extends PuniruneLoreLabel = PuniruneLoreLabel,
-> = {
+type PuniruneLoreLabel = 'ABOUT ME' | 'LIKES' | 'SPECIAL'
+type PuniruneLoreClue<Label extends PuniruneLoreLabel = PuniruneLoreLabel> = {
   label: Label
   text: string
   visual: string

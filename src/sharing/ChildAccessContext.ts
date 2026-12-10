@@ -19,7 +19,7 @@ export type ChildAccess = {
   select: (child: AccessibleChild) => void
 }
 export const ChildAccessContext = createContext<ChildAccess | null>(null)
-export const useChildAccess = () => useContext(ChildAccessContext)
+const useChildAccess = () => useContext(ChildAccessContext)
 export function storageKeyForChild(actorUid: string, child: AccessibleChild) {
   return child.sharedDataVersion === 1 || child.ownerUid !== actorUid
     ? childStorageKey({

@@ -2,7 +2,7 @@ import { uiTokens } from '../tokens'
 import { prefersReducedMotion } from './reducedMotion'
 
 export const STORY_PAGE_TRANSITION_MS = 450
-export const STORY_OPEN_TRANSITION_MS = 450
+const STORY_OPEN_TRANSITION_MS = 450
 
 const viewportSize = () => ({
   width: window.innerWidth,

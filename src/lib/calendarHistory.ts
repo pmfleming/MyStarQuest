@@ -2,7 +2,7 @@ import { buildDateKey, getDateKeyInTimeZone, parseDateKey } from './today'
 import { dateFormats } from './dateFormats'
 import { getMealPeriod, type MealPeriod } from './mealTime'
 
-export type HistoryKind = 'chores' | 'tests' | 'rewards' | 'activity'
+type HistoryKind = 'chores' | 'tests' | 'rewards' | 'activity'
 export type HistoryView = 'all' | 'completed' | 'chores' | 'tests' | 'rewards'
 export type HistoryPeriod = 'day' | 'week' | 'month' | 'year'
 export type HistoryDocument = { id: string; data: Record<string, unknown> }

@@ -8,7 +8,7 @@ export type ChoreSchedule = {
   nonSchoolDayEnabled: boolean
 }
 
-export const APP_TIME_ZONE = 'Europe/London'
+const APP_TIME_ZONE = 'Europe/London'
 
 const DEFAULT_CHORE_SCHEDULE: ChoreSchedule = {
   schoolDayEnabled: true,

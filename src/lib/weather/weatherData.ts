@@ -41,7 +41,7 @@ export type CurrentWeather = WeatherConditions & {
 }
 
 export const WEATHER_FRESH_MS = 15 * 60_000
-export const WEATHER_MAX_AGE_MS = 2 * 60 * 60_000
+const WEATHER_MAX_AGE_MS = 2 * 60 * 60_000
 
 export function parseWeatherResponse(
   payload: unknown,
@@ -92,7 +92,7 @@ export function isWeatherUsable(
   )
 }
 
-export function buildWeatherUrl(city: WeatherCity) {
+function buildWeatherUrl(city: WeatherCity) {
   const params = new URLSearchParams({
     latitude: String(city.location.latitude),
     longitude: String(city.location.longitude),

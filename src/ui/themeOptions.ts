@@ -1,8 +1,8 @@
 import princessImage from '../assets/themes/princess/princess.svg'
 import teenieImage from '../assets/teenie/heart.webp'
-import { isThemeId, type ThemeId } from '../data/themeIds'
+import type { ThemeId } from '../data/themeIds'
 
-export { isThemeId, type ThemeId }
+export type { ThemeId }
 
 interface ThemeOption {
   id: ThemeId

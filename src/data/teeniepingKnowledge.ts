@@ -7,7 +7,7 @@ export const TEENIEPING_CLUE_CATEGORIES = [
   'theme',
   'magic',
 ] as const
-export type TeeniepingClueCategory = (typeof TEENIEPING_CLUE_CATEGORIES)[number]
+type TeeniepingClueCategory = (typeof TEENIEPING_CLUE_CATEGORIES)[number]
 
 const images = import.meta.glob<string>('../assets/teenie/**/*.webp', {
   eager: true,

@@ -583,7 +583,7 @@ const renderCountdownPlateDisplay = ({
 /*  Component                                                          */
 /* ------------------------------------------------------------------ */
 
-export interface DinnerCountdownProps {
+interface DinnerCountdownProps {
   theme: Theme
   duration: number
   remaining: number
