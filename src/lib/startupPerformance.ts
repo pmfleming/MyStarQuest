@@ -14,5 +14,7 @@ export function markStartup(stage: StartupStage) {
     performance.getEntriesByName(name).length === 0
   ) {
     performance.mark(name)
+    // Lets background work (see whenAppSettled) wait for a stage.
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event(name))
   }
 }

@@ -54,8 +54,9 @@ self.addEventListener('install', (event) => {
         for (let i = 0; i < paths.length; i += 3) {
           await Promise.all(
             paths.slice(i, i + 3).map(async (path) => {
+              // Low priority leaves bandwidth for the page the child is using.
               const response = await download(
-                new Request(path, { cache: 'reload' })
+                new Request(path, { cache: 'reload', priority: 'low' })
               )
               await cache.put(path, response)
             })

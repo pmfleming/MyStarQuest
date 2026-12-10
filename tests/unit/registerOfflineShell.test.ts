@@ -5,8 +5,8 @@ import { registerOfflineShell } from '../../src/lib/registerOfflineShell'
 vi.mock('@capacitor/core', () => ({
   Capacitor: { isNativePlatform: vi.fn(() => false) },
 }))
-vi.mock('../../src/lib/afterFirstPaint', () => ({
-  afterFirstPaint: (callback: () => void) => callback(),
+vi.mock('../../src/lib/whenAppSettled', () => ({
+  whenAppSettled: (callback: () => void) => callback(),
 }))
 
 function worker() {

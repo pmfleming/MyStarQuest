@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core'
-import { afterFirstPaint } from './afterFirstPaint'
+import { whenAppSettled } from './whenAppSettled'
 
 // Native assets already ship in the APK. Do not let a web cache mask an APK update.
 export function registerOfflineShell() {
@@ -71,7 +71,7 @@ export function registerOfflineShell() {
     activateUpdate()
   })
   // Startup and browser refresh each run this once; no background checks.
-  afterFirstPaint(() => {
+  whenAppSettled(() => {
     void register()
   })
 }
