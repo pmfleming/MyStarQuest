@@ -5,7 +5,7 @@ import { createAssetCatalog, createAssetResolver } from './assetCatalog'
 import countries from './countries.json'
 import insects from './insectProfiles.json'
 
-const flags = import.meta.glob<string>('../assets/countries/flags/*.png', {
+const flags = import.meta.glob<string>('../assets/countries/flags/*.webp', {
   eager: true,
   import: 'default',
 })
@@ -13,7 +13,7 @@ const flagFor = createAssetResolver(
   flags,
   '../assets/countries/flags/',
   'Missing flag',
-  '.png'
+  '.webp'
 )
 
 const portraits = createAssetCatalog(

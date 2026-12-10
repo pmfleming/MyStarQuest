@@ -1,5 +1,5 @@
 import teenieCalendarIcon from '../assets/themes/teenie/calendar.webp'
-import princessCalendarIcon from '../assets/themes/princess/calendar-character.png'
+import princessCalendarIcon from '../assets/themes/princess/calendar-character.webp'
 import type { ThemeId } from '../ui/themeOptions'
 
 export default function TimeExplorerCalendarIcon({

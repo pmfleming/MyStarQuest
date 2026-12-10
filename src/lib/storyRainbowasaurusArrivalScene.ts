@@ -1,6 +1,6 @@
 import { createStoryLayerScene, storyImage as image } from './storyLayerScene'
 import background from '../assets/comic/layers/rainbowasaurus-arrival/background.webp'
-import rainbowasaurus from '../assets/dinosaurs/cartoon/princess-rainbowasaurus.png'
+import rainbowasaurus from '../assets/dinosaurs/cartoon/princess-rainbowasaurus.webp'
 import './storyRainbowasaurusArrivalScene.css'
 import { createDinosaurDepth } from './storyDinosaurDepth'
 

@@ -9,7 +9,7 @@ import type {
 } from './types'
 
 const pictures = import.meta.glob<string>(
-  '../../assets/countries/*/*.{png,svg,webp}',
+  '../../assets/countries/*/*.{svg,webp}',
   {
     eager: true,
     import: 'default',
@@ -82,7 +82,7 @@ const catalog: CountryKnowledge[] = roster.map(
       if (!picture) throw new Error(`Missing ${folder} picture for ${name}`)
       return picture
     }
-    const flag = asset('flags', 'png')
+    const flag = asset('flags', 'webp')
     return {
       kind: 'country',
       name,

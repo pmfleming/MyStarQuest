@@ -7,7 +7,7 @@ const background = await readFile(
   new URL('comic/layers/rainbowasaurus-arrival/background.png', assets)
 )
 const princess = await readFile(
-  new URL('dinosaurs/cartoon/princess-rainbowasaurus.png', assets)
+  new URL('dinosaurs/cartoon/princess-rainbowasaurus.webp', assets)
 )
 const browser = await chromium.launch()
 try {

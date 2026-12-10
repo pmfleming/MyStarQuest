@@ -1,6 +1,6 @@
 import { createAssetResolver } from './assetCatalog'
 
-const files = import.meta.glob<string>('../assets/punirunes/hints/**/*.png', {
+const files = import.meta.glob<string>('../assets/punirunes/hints/**/*.webp', {
   eager: true,
   import: 'default',
   query: '?url',
@@ -9,7 +9,7 @@ const image = createAssetResolver(
   files,
   '../assets/punirunes/hints/',
   'Missing Punirunes clue illustration',
-  '.png'
+  '.webp'
 )
 
 // Legacy symbols identify clue concepts only; no emoji is rendered by this collection.

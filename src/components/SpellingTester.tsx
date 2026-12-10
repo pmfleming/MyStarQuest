@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import animalsSetIcon from '../assets/global/cat-camel-cow.webp'
 import teenieSetIcon from '../assets/global/teenieping.webp'
-import pokemonSetIcon from '../assets/pokemon/pikachu.png'
+import pokemonSetIcon from '../assets/pokemon/pikachu.webp'
 import { COUNTRY_AND_INSECT_OPTIONS } from '../data/pictureWordSets'
 import {
   SPELLING_WORD_SETS,

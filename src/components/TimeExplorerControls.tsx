@@ -5,7 +5,7 @@ import globeIcon from '../assets/cities/earth.svg'
 import TimeExplorerClockIcon, {
   type HeaderClock,
 } from './TimeExplorerClockIcon'
-import teenieGlobeIcon from '../assets/themes/teenie/globe-character.png'
+import teenieGlobeIcon from '../assets/themes/teenie/globe-character.webp'
 import { getThemeAsset, hasIllustratedTheme } from '../ui/themeAssets'
 import type { ExplorerPanel } from '../features/dayNightExplorer/timeExplorerStorage'
 import TimeExplorerCalendarIcon from './TimeExplorerCalendarIcon'

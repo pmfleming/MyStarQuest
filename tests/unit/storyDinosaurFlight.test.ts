@@ -9,8 +9,8 @@ import { storyTransitionFor } from '../../src/lib/storyTransitions'
 
 it('visits every current cartoon prehistoric creature using the existing artwork', () => {
   const available = readdirSync('src/assets/dinosaurs/cartoon')
-    .filter((name) => name.endsWith('.png'))
-    .map((name) => name.slice(0, -4))
+    .filter((name) => name.endsWith('.webp'))
+    .map((name) => name.slice(0, -5))
   const featured = new Set([
     'princess-rainbowasaurus',
     'digosaurus',

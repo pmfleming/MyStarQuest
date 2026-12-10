@@ -54,7 +54,7 @@ for (const width of [1280, 390]) {
     expect(samples[3]!.scale).toBeCloseTo(1)
     expect(samples[3]!.width).toBeCloseTo(0.6, 2)
     const sprite = scene.locator('.rainbowasaurus-arrival-sprite')
-    await expect(sprite).toHaveAttribute('src', /princess-rainbowasaurus\.png/)
+    await expect(sprite).toHaveAttribute('src', /princess-rainbowasaurus.webp/)
     await scene.evaluate((element) => {
       element.getAnimations({ subtree: true }).forEach((animation) => {
         animation.pause()

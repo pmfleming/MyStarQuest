@@ -337,7 +337,7 @@ const profiles: DinosaurProfile[] = [
   },
 ]
 
-const images = import.meta.glob<string>('../assets/dinosaurs/**/*.png', {
+const images = import.meta.glob<string>('../assets/dinosaurs/**/*.webp', {
   eager: true,
   import: 'default',
   query: '?url',
@@ -346,7 +346,7 @@ const requiredImage = createAssetResolver(
   images,
   '../assets/dinosaurs/',
   'Missing dinosaur image',
-  '.png'
+  '.webp'
 )
 
 export type DinosaurKnowledge = DinosaurProfile &

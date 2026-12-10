@@ -1,11 +1,11 @@
 import { decodeStoryImages } from './storyLayerScene'
 import './storyMorningRooms.css'
-import odette from '../assets/comic/opening/morning-rooms/odette-rainbow.png'
-import primarina from '../assets/comic/opening/morning-rooms/primarina-aquafox.png'
-import tangy from '../assets/comic/opening/morning-rooms/tangy-sweet.png'
-import eclipse from '../assets/comic/opening/morning-rooms/eclipse-diana.png'
-import hopping from '../assets/comic/opening/morning-rooms/hopping-doremi.png'
-import helpers from '../assets/comic/opening/morning-rooms/little-helpers.png'
+import odette from '../assets/comic/opening/morning-rooms/odette-rainbow.webp'
+import primarina from '../assets/comic/opening/morning-rooms/primarina-aquafox.webp'
+import tangy from '../assets/comic/opening/morning-rooms/tangy-sweet.webp'
+import eclipse from '../assets/comic/opening/morning-rooms/eclipse-diana.webp'
+import hopping from '../assets/comic/opening/morning-rooms/hopping-doremi.webp'
+import helpers from '../assets/comic/opening/morning-rooms/little-helpers.webp'
 
 export const morningPanelId = '31a-morning-wake-up'
 

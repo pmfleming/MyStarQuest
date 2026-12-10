@@ -4,14 +4,14 @@ import {
   getHiddenPuniruneAppearanceImage,
 } from '../puniruneClueAssets'
 import type { CreatureCollectionData } from './types'
-import pikarunClassroom from '../../assets/punirunes/hints/Pikarun-classroom.png'
-import kapurunBakery from '../../assets/punirunes/hints/Kapurun-forest-bakery.png'
-import gaorunPlayground from '../../assets/punirunes/hints/Gaorun-squishy-playground.png'
-import jewerunQuest from '../../assets/punirunes/hints/Jewerun-crystal-quest.png'
-import hikarunMoon from '../../assets/punirunes/hints/Hikarun-full-moon.png'
-import otorunFestival from '../../assets/punirunes/hints/Otorun-music-festival.png'
-import ururunPlans from '../../assets/punirunes/hints/Ururun-school-plans.png'
-import enjerunArrow from '../../assets/punirunes/hints/Enjerun-lucky-arrow.png'
+import pikarunClassroom from '../../assets/punirunes/hints/Pikarun-classroom.webp'
+import kapurunBakery from '../../assets/punirunes/hints/Kapurun-forest-bakery.webp'
+import gaorunPlayground from '../../assets/punirunes/hints/Gaorun-squishy-playground.webp'
+import jewerunQuest from '../../assets/punirunes/hints/Jewerun-crystal-quest.webp'
+import hikarunMoon from '../../assets/punirunes/hints/Hikarun-full-moon.webp'
+import otorunFestival from '../../assets/punirunes/hints/Otorun-music-festival.webp'
+import ururunPlans from '../../assets/punirunes/hints/Ururun-school-plans.webp'
+import enjerunArrow from '../../assets/punirunes/hints/Enjerun-lucky-arrow.webp'
 
 // Object-only illustrations are clues, never alternate answer portraits.
 const specialArtwork: Partial<Record<string, string>> = {

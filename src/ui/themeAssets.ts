@@ -10,8 +10,8 @@ import lucky from '../assets/teenie/lucky.webp'
 import ballet from '../assets/teenie/ballet.webp'
 import tidyingUp from '../assets/themes/princess/tidying-up.webp'
 import writing from '../assets/themes/princess/writing.svg'
-import brave from '../assets/themes/princess/brave-princess.png'
-import gettingDressed from '../assets/themes/princess/getting-dressed-quickly.png'
+import brave from '../assets/themes/princess/brave-princess.webp'
+import gettingDressed from '../assets/themes/princess/getting-dressed-quickly.webp'
 import dinnerOverview from '../assets/themes/princess/meal-dinner.webp'
 import breakfastOverview from '../assets/themes/princess/meal-breakfast.webp'
 import lunchOverview from '../assets/themes/princess/meal-lunch.webp'
@@ -20,7 +20,7 @@ import mathsCounter from '../assets/themes/princess/maths-counter.svg'
 import practicePiano from '../assets/themes/princess/practice-piano.webp'
 import practiceJudo from '../assets/themes/princess/practice-judo.webp'
 import schoolHomework from '../assets/themes/princess/school-homework.webp'
-import nowIcon from '../assets/themes/princess/now-character.png'
+import nowIcon from '../assets/themes/princess/now-character.webp'
 import storyReturnIcon from '../assets/themes/princess/story-return-character.webp'
 import storyPageIcon from '../assets/themes/princess/story-page-next.webp'
 import storyProgressIcon from '../assets/themes/princess/story-progress-crown.svg'
@@ -92,9 +92,9 @@ export type ThemeAssetRole = keyof ThemeAssets
 
 const teenieFiles = import.meta.glob<string>(
   [
-    '../assets/themes/teenie/*.{webp,svg,png}',
-    '../assets/themes/teenie/agenda/*.{webp,svg,png}',
-    '../assets/themes/teenie/seasons/*.{webp,svg,png}',
+    '../assets/themes/teenie/*.{webp,svg}',
+    '../assets/themes/teenie/agenda/*.{webp,svg}',
+    '../assets/themes/teenie/seasons/*.{webp,svg}',
   ],
   { eager: true, query: '?url', import: 'default' }
 )
@@ -114,25 +114,25 @@ const teenieRoles = {
   clockIcon: 'clock.svg',
   thermometerIcon: 'thermometer.svg',
   childrenIcon: '@heart',
-  exitIcon: 'exit-character.png',
-  storyReturnIcon: 'exit-character.png',
+  exitIcon: 'exit-character.webp',
+  storyReturnIcon: 'exit-character.webp',
   storyPageIcon: 'story-page-next.webp',
   storyProgressIcon: 'story-progress-heart.svg',
   editIcon: 'edit.webp',
   deleteIcon: 'delete.webp',
   resetIcon: 'reset.svg',
-  nowIcon: 'now-character.png',
+  nowIcon: 'now-character.webp',
   confirmExitImage: '@nono',
   continueActivityImage: '@okeydokey',
-  saveIcon: 'save-character.png',
+  saveIcon: 'save-character.webp',
   themeIcon: '@heart',
-  activeIcon: 'active-character.png',
+  activeIcon: 'active-character.webp',
   selectIcon: '@heart',
   buyRewardIcon: '@gift',
   lockedRewardIcon: '@lucky',
   giveStarIcon: 'quiz-correct.webp',
-  eatingFullImage: 'eating-full-v2.png',
-  eatingHungryImage: 'eating-hungry.png',
+  eatingFullImage: 'eating-full-v2.webp',
+  eatingHungryImage: 'eating-hungry.webp',
   eatingFailImage: 'eating-fail.webp',
   eatingBreakfastIcon: 'eating-breakfast.webp',
   eatingLunchIcon: 'meal-lunch.webp',

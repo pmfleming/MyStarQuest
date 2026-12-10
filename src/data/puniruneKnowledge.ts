@@ -14,15 +14,16 @@ export type PuniruneKnowledge = {
   clues: readonly [...PuniruneLore, AppearanceClue]
 }
 
-const images = import.meta.glob<string>(
-  ['../assets/punirunes/*.png', '!../assets/punirunes/Yuka.png'],
-  { eager: true, import: 'default', query: '?url' }
-)
+const images = import.meta.glob<string>('../assets/punirunes/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
 const requiredImage = createAssetResolver(
   images,
   '../assets/punirunes/',
   'Missing Punirune image',
-  '.png'
+  '.webp'
 )
 const p = (
   name: keyof typeof PUNIRUNE_LORE,

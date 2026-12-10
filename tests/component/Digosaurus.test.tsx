@@ -38,7 +38,7 @@ it.each(['princess', 'teenie'] as const)(
 
     expect(screen.getByAltText('Digosaurus')).toHaveAttribute(
       'src',
-      expect.stringContaining('/cartoon/digosaurus.png')
+      expect.stringContaining('/cartoon/digosaurus.webp')
     )
     const portrait = screen.getByRole('button', {
       name: 'View realistic illustration of Digosaurus',
@@ -49,13 +49,13 @@ it.each(['princess', 'teenie'] as const)(
       screen.getByAltText('Digosaurus realistic illustration')
     ).toHaveAttribute(
       'src',
-      expect.stringContaining('/realistic/digosaurus.png')
+      expect.stringContaining('/realistic/digosaurus.webp')
     )
     expect(portrait).toHaveAccessibleName('View cartoon of Digosaurus')
     fireEvent.click(portrait, { detail: 0 })
     expect(screen.getByAltText('Digosaurus')).toHaveAttribute(
       'src',
-      expect.stringContaining('/cartoon/digosaurus.png')
+      expect.stringContaining('/cartoon/digosaurus.webp')
     )
     expect(screen.queryByRole('button', { name: /reconstruction/ })).toBeNull()
     expect(
@@ -70,7 +70,7 @@ it.each(['princess', 'teenie'] as const)(
     const flying = screen.getByRole('button', { name: /^FLIGHT: My strong/ })
     expect(digging.querySelector('img')).toHaveAttribute(
       'src',
-      expect.stringContaining('/abilities/digosaurus.png')
+      expect.stringContaining('/abilities/digosaurus.webp')
     )
     fireEvent.click(digging, { detail: 0 })
     expect(digging.querySelector('img')).toHaveAttribute(
@@ -84,7 +84,7 @@ it.each(['princess', 'teenie'] as const)(
     fireEvent.click(flying, { detail: 0 })
     expect(flying.querySelector('img')).toHaveAttribute(
       'src',
-      expect.stringContaining('/cartoon/digosaurus.png')
+      expect.stringContaining('/cartoon/digosaurus.webp')
     )
   }
 )
@@ -101,7 +101,10 @@ it('reveals both Digosaurus abilities in hard solo play', async () => {
   rerender(<AnimalTester {...p} />)
   expect(
     screen.getByRole('button', { name: 'Digosaurus' }).querySelector('img')
-  ).toHaveAttribute('src', expect.stringContaining('/realistic/digosaurus.png'))
+  ).toHaveAttribute(
+    'src',
+    expect.stringContaining('/realistic/digosaurus.webp')
+  )
   expect(screen.queryByText('Strong digging')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))
   fireEvent.click(screen.getByRole('button', { name: 'Next clue' }))

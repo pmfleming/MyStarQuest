@@ -15,7 +15,7 @@ def place(name,cx,bottom,height):
     canvas=Image.alpha_composite(canvas,shadow.filter(ImageFilter.GaussianBlur(9)))
     canvas.alpha_composite(im,(cx-im.width//2,bottom-height))
 # Original colours and original poses reveal that these are friendly visitors.
-for name,cx,bottom,height in [('mystery-1.png',650,878,235),('mystery-2.png',900,881,230),('mystery-3.png',1180,887,255),('mystery-4.png',1450,885,315)]:
+for name,cx,bottom,height in [('mystery-1.webp',650,878,235),('mystery-2.webp',900,881,230),('mystery-3.webp',1180,887,255),('mystery-4.webp',1450,885,315)]:
     place(name,cx,bottom,height)
 place('aururo.png',338,906,355)
 canvas.convert('RGB').save(OUT,quality=93,method=6)

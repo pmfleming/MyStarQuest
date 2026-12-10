@@ -3,7 +3,7 @@ import { createAssetResolver } from './assetCatalog'
 import { getGenericAnimalAbilityImage } from './genericAnimalAbilityAssets'
 
 const images = import.meta.glob<string>(
-  '../assets/dinosaurs/generic/**/*.png',
+  '../assets/dinosaurs/generic/**/*.webp',
   {
     eager: true,
     import: 'default',
@@ -14,7 +14,7 @@ const requiredImage = createAssetResolver(
   images,
   '../assets/dinosaurs/generic/',
   'Missing generic dinosaur ability image',
-  '.png'
+  '.webp'
 )
 
 export function getGenericDinosaurAbilityImage(

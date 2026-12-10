@@ -1,6 +1,6 @@
 import pikachuImage from './pikachu-english-cards.svg'
 import japanesePikachuImage from './pikachu-japanese-cards.svg'
-import legoPokemonImage from './lego-pokemon.png'
+import legoPokemonImage from './lego-pokemon.webp'
 import yoshiEggImage from './YoshiEgg.webp'
 import teeniepingImage from './teenieping.webp'
 import clawGameTeenieImage from './claw-game-teenie.webp'

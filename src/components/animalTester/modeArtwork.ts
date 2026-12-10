@@ -24,13 +24,13 @@ import type {
   CatalogAnimal,
   CreatureCollection,
 } from '../../data/creatureCollections/types'
-import dinosaurImage from '../../assets/dinosaurs/cartoon/tyrannosaurus.png'
+import dinosaurImage from '../../assets/dinosaurs/cartoon/tyrannosaurus.webp'
 import insectImage from '../../assets/animals/butterfly.webp'
 import animalImage from '../../assets/animals/lion.webp'
 import teenieImage from '../../assets/teenie/heart.webp'
-import puniruneImage from '../../assets/punirunes/Airun.png'
-import puniruneLearn from '../../assets/punirunes/Pikarun.png'
-import puniruneTogether from '../../assets/punirunes/Ranrun.png'
+import puniruneImage from '../../assets/punirunes/Airun.webp'
+import puniruneLearn from '../../assets/punirunes/Pikarun.webp'
+import puniruneTogether from '../../assets/punirunes/Ranrun.webp'
 import type { AnimalMode } from './useAnimalSession'
 
 export const COUNTRY_OPTION_IMAGES = {

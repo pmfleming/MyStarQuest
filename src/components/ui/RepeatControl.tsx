@@ -4,7 +4,7 @@ import { AsyncButton } from './AsyncButton'
 import { ActionArtwork } from './ActionArtwork'
 import type { Theme } from '../../contexts/ThemeContext'
 import { uiTokens } from '../../tokens'
-import repeatCharacter from '../../assets/themes/teenie/repeat-character.png'
+import repeatCharacter from '../../assets/themes/teenie/repeat-character.webp'
 
 type RepeatControlProps = {
   theme: Theme

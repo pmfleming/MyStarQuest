@@ -33,11 +33,14 @@ try {
         canvas
           .getContext('2d')
           .drawImage(image, x, y, width, height, 0, 0, width, height)
-        return canvas.toDataURL('image/png').split(',')[1]
+        return canvas.toDataURL('image/webp', 0.86).split(',')[1]
       },
       { src, x, y, width, height }
     )
-    await writeFile(new URL(`${name}.png`, output), Buffer.from(data, 'base64'))
+    await writeFile(
+      new URL(`${name}.webp`, output),
+      Buffer.from(data, 'base64')
+    )
   }
 } finally {
   await browser.close()

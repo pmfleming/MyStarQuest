@@ -72,7 +72,7 @@ describe('Punirunes in Who am I?', () => {
             : []),
         ]).toContain(clue.sourceUrl)
       }
-      expect(animal.image).toContain(`/punirunes/${animal.name}.png`)
+      expect(animal.image).toContain(`/punirunes/${animal.name}.webp`)
       const clues = punirunes.getTeachingFacts(animal, 'princess')
       expect(clues.map((clue) => clue.label)).toEqual([
         'ABOUT ME',
@@ -88,7 +88,7 @@ describe('Punirunes in Who am I?', () => {
       expect(clues.at(-1)?.illustration).toBe(animal.image)
       const hiddenClues = punirunes.getTeachingFacts(animal, 'princess', true)
       expect(hiddenClues.at(-1)?.illustration).toContain(
-        '/generic/mystery-appearance.png'
+        '/generic/mystery-appearance.webp'
       )
       expect(hiddenClues.slice(0, -1)).toEqual(clues.slice(0, -1))
       expect(punirunes.getTeachingFacts(animal, 'teenie')).toEqual(clues)
@@ -124,7 +124,7 @@ describe('Punirunes in Who am I?', () => {
       screen.getByLabelText(/^SPECIAL:/).querySelector('img')
     ).toHaveAttribute(
       'src',
-      expect.stringContaining('/hints/Jewerun-crystal-quest.png')
+      expect.stringContaining('/hints/Jewerun-crystal-quest.webp')
     )
     expect(
       screen.getByLabelText('ABOUT ME: My friends can count on me')
@@ -174,7 +174,7 @@ describe('Punirunes in Who am I?', () => {
       const looks = screen.getByLabelText(/^LOOKS:/)
       expect(looks.querySelector('img')).toHaveAttribute(
         'src',
-        expect.stringContaining('/generic/mystery-appearance.png')
+        expect.stringContaining('/generic/mystery-appearance.webp')
       )
       fireEvent.click(choices.getByRole('button', { name: 'Akarun' }))
       act(() => vi.advanceTimersByTime(650))
@@ -206,7 +206,7 @@ describe('Punirunes in Who am I?', () => {
         screen.getByLabelText(/^LOOKS:/).querySelector('img')
       ).toHaveAttribute(
         'src',
-        expect.stringContaining('/generic/mystery-appearance.png')
+        expect.stringContaining('/generic/mystery-appearance.webp')
       )
       expect(
         screen.getAllByRole('button', {
@@ -239,7 +239,7 @@ describe('Punirunes in Who am I?', () => {
       screen.getByLabelText(/^LOOKS:/).querySelector('img')
     ).toHaveAttribute(
       'src',
-      expect.stringContaining('/generic/mystery-appearance.png')
+      expect.stringContaining('/generic/mystery-appearance.webp')
     )
     fireEvent.click(screen.getByRole('button', { name: 'Show answer' }))
     expect(screen.getByAltText('Airun')).toBeInTheDocument()

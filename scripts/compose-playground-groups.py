@@ -38,17 +38,17 @@ H='comic/references/helpers/'
 compose('38-rainbow-slide',[
  (S+'aururo.png',510,575,330,-12,570),
  ('teenie/angel-odette-ping.png',1020,803,370,-10,800),
- (H+'coral.png',1110,370,180,8,None)])
+ (H+'coral.webp',1110,370,180,8,None)])
 compose('39-shell-swings',[
  ('teenie/eclipse.webp',575,760,390,-5,None),
  ('teenie/diana.webp',872,760,390,5,None),
- (H+'crystal.png',1130,410,180,-8,None)])
+ (H+'crystal.webp',1130,410,180,-8,None)])
 compose('40-rainbow-stepping-stones',[
- (S+'mystery-1.png',620,762,350,-8,767),
- (S+'mystery-2.png',950,690,310,0,695)])
+ (S+'mystery-1.webp',620,762,350,-8,767),
+ (S+'mystery-2.webp',950,690,310,0,695)])
 compose('41-cloud-roundabout',[
- (S+'mystery-3.png',460,748,350,-5,751),
- (S+'mystery-4.png',1010,748,420,7,751)])
+ (S+'mystery-3.webp',460,748,350,-5,751),
+ (S+'mystery-4.webp',1010,748,420,7,751)])
 compose('42-cloud-trampolines',[
  (H+'yellow.png',365,510,285,-12,676),
  (H+'mint-curl.png',1090,423,280,12,676)])

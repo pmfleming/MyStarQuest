@@ -34,7 +34,7 @@ const dinosaurIds = [
 ]
 for (const id of dinosaurIds) {
   sources[`dinosaur-${id}`] = (
-    await readFile(new URL(`src/assets/dinosaurs/cartoon/${id}.png`, root))
+    await readFile(new URL(`src/assets/dinosaurs/cartoon/${id}.webp`, root))
   ).toString('base64')
 }
 const browser = await chromium.launch()
@@ -54,7 +54,7 @@ try {
       const images = {}
       for (const [name, base64] of Object.entries(sources)) {
         const source = new Image()
-        source.src = `data:image/png;base64,${base64}`
+        source.src = `data:image/webp;base64,${base64}`
         await source.decode()
         const canvas = document.createElement('canvas')
         let crop = [0, 0, source.width, source.height]
