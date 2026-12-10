@@ -72,7 +72,7 @@ async function extract(name, path, mode = 'character', shape) {
         .getContext('2d')
         .drawImage(canvas, ...bounds, 0, 0, trimmed.width, trimmed.height)
       return {
-        data: trimmed.toDataURL('image/webp', 0.95).split(',')[1],
+        data: trimmed.toDataURL('image/webp', 1).split(',')[1],
         width: trimmed.width,
         height: trimmed.height,
       }

@@ -96,7 +96,7 @@ try {
         canvas
           .getContext('2d')
           .drawImage(source, ...crop, 0, 0, canvas.width, canvas.height)
-        const url = canvas.toDataURL('image/webp', 0.94)
+        const url = canvas.toDataURL('image/webp', 1)
         output[`layers/${name}.webp`] = url.split(',')[1]
         const image = new Image()
         image.src = url
@@ -138,7 +138,7 @@ try {
           place(`dinosaur-${visitor.id}`, visitor, true)
         )
         output[`layers/${scene.id}-landscape.webp`] = canvas
-          .toDataURL('image/webp', 0.94)
+          .toDataURL('image/webp', 1)
           .split(',')[1]
         scene.companions.forEach((member) =>
           place(`${member.id}-riding`, member)
@@ -152,7 +152,7 @@ try {
           scene.rider
         )
         output[`opening/${scene.id}.webp`] = canvas
-          .toDataURL('image/webp', 0.94)
+          .toDataURL('image/webp', 1)
           .split(',')[1]
       }
       return output

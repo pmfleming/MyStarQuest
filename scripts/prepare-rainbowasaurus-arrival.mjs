@@ -31,7 +31,7 @@ try {
       canvas.height = 941
       const ctx = canvas.getContext('2d')
       ctx.drawImage(plate, 0, 0, canvas.width, canvas.height)
-      const backgroundWebp = canvas.toDataURL('image/webp', 0.94).split(',')[1]
+      const backgroundWebp = canvas.toDataURL('image/webp', 1).split(',')[1]
       const cx = canvas.width * 0.54
       const cy = canvas.height * 0.81
       const rx = canvas.width * 0.14
@@ -56,7 +56,7 @@ try {
       )
       return {
         backgroundWebp,
-        restingFrame: canvas.toDataURL('image/webp', 0.94).split(',')[1],
+        restingFrame: canvas.toDataURL('image/webp', 1).split(',')[1],
       }
     },
     {

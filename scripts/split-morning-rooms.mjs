@@ -33,7 +33,8 @@ try {
         canvas
           .getContext('2d')
           .drawImage(image, x, y, width, height, 0, 0, width, height)
-        return canvas.toDataURL('image/webp', 0.86).split(',')[1]
+        // Quality 1 makes Chromium encode lossless WebP.
+        return canvas.toDataURL('image/webp', 1).split(',')[1]
       },
       { src, x, y, width, height }
     )

@@ -31,7 +31,7 @@ def compose(id,actors,bridge=False):
                 if r>135 and g>65 and r>g*1.08 and g>b*1.25:
                     m[x,y]=255
         canvas=Image.composite(bg,canvas,mask)
-    canvas.convert('RGB').save(OUT/(id+'.webp'),quality=93,method=6)
+    canvas.convert('RGB').save(OUT/(id+'.webp'),lossless=True,quality=100,method=6)
     print(id,canvas.size)
 S='comic/references/sky-visitors/'
 H='comic/references/helpers/'
