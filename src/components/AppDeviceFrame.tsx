@@ -2,6 +2,7 @@ import { type CSSProperties, type ReactNode } from 'react'
 import type { Theme } from '../contexts/ThemeContext'
 import type { DeviceLayout } from '../lib/deviceLayout'
 import { uiTokens } from '../tokens'
+import { RotatePhonePrompt } from './RotatePhonePrompt'
 
 type AppDeviceFrameProps = {
   theme: Theme
@@ -14,7 +15,8 @@ type AppDeviceFrameProps = {
 
 // Only the framed layout draws a phone. Every other layout renders exactly what
 // the Android app does, and the children keep their place in the tree so a
-// change of layout never remounts them.
+// change of layout never remounts them. A sideways phone covers them with the
+// rotate prompt instead.
 export const AppDeviceFrame = ({
   theme,
   layout,
@@ -41,6 +43,7 @@ export const AppDeviceFrame = ({
       <div
         className={contentClassName}
         data-app-device-frame
+        inert={layout === 'rotate'}
         style={{
           height: isFramed ? `${browserFrameHeight}px` : '100%',
           maxWidth: isFramed ? `${uiTokens.deviceMaxWidth}px` : '100%',
@@ -56,6 +59,7 @@ export const AppDeviceFrame = ({
       >
         {children}
       </div>
+      {layout === 'rotate' && <RotatePhonePrompt theme={theme} />}
     </div>
   )
 }

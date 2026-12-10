@@ -1,0 +1,69 @@
+.app-rotate-prompt {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  box-sizing: border-box;
+  text-align: center;
+  /* A short wait keeps the prompt away while a phone is already turning back,
+     such as when the story reader unlocks its landscape orientation. */
+  animation: app-rotate-prompt-in 200ms ease-out 500ms backwards;
+}
+
+/* The story reader turns phones sideways on purpose and covers the app. */
+body:has(> .story-reader) > .app-rotate-prompt {
+  display: none;
+}
+
+.app-rotate-prompt svg {
+  width: min(180px, 50dvh);
+  height: auto;
+}
+
+.app-rotate-prompt p {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.app-rotate-prompt-phone {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: app-rotate-prompt-turn 2800ms ease-in-out infinite;
+}
+
+@keyframes app-rotate-prompt-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes app-rotate-prompt-turn {
+  0%,
+  15% {
+    transform: rotate(-90deg);
+  }
+  45%,
+  85% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-rotate-prompt {
+    animation-duration: 1ms;
+  }
+
+  .app-rotate-prompt-phone {
+    animation: none;
+  }
+}
