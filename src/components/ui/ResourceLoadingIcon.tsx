@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import './ResourceLoadingIcon.css'
+import { prefersReducedMotion } from '../../lib/reducedMotion'
 
 type Props = {
   src: string
@@ -21,10 +22,7 @@ const ResourceLoadingIcon = ({ src, loading, label, size = 96 }: Props) => {
       progress.current = value
       node.style.setProperty('--resource-fill-angle', `${value * 360}deg`)
     }
-    const reducedMotion = window.matchMedia?.(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-    if (reducedMotion) {
+    if (prefersReducedMotion()) {
       setProgress(loading ? 0 : 1)
       return
     }

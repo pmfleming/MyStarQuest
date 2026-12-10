@@ -21,6 +21,7 @@ import {
   storyPageLayoutBounds,
 } from '../lib/storyTransitions'
 import '../lib/storyPaper.css'
+import { prefersReducedMotion } from '../lib/reducedMotion'
 
 type LayeredScene = ReturnType<StorySceneFactory>
 type PageFrame = {
@@ -138,9 +139,7 @@ export default function StoryPageArtwork({
           current === frame ? { ...current, previous: null } : current
         )
       },
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-        ? 0
-        : STORY_PAGE_TRANSITION_MS
+      prefersReducedMotion() ? 0 : STORY_PAGE_TRANSITION_MS
     )
     return () => clearTimeout(timer)
   }, [frame])

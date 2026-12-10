@@ -3,6 +3,7 @@ import ImageWithOverlay from './ui/ImageWithOverlay'
 import starSvgUrl from '../assets/global/star.svg'
 import type { Theme } from '../contexts/ThemeContext'
 import './RewardCelebration.css'
+import { prefersReducedMotion } from '../lib/reducedMotion'
 
 const CELEBRATION_PACE = 1.25
 type CelebrationStyle = CSSProperties & Record<`--${string}`, string | number>
@@ -48,10 +49,7 @@ export default function RewardCelebration({
   overlayImage,
   finished = false,
 }: Props) {
-  const [reducedMotion] = useState(
-    () =>
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-  )
+  const [reducedMotion] = useState(prefersReducedMotion)
   const [balance, setBalance] = useState(
     reducedMotion ? reward.starsAfter : reward.starsBefore
   )

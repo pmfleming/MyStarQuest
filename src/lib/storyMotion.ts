@@ -1,4 +1,5 @@
 import { uiTokens } from '../tokens'
+import { prefersReducedMotion } from './reducedMotion'
 
 export const STORY_PAGE_TRANSITION_MS = 450
 export const STORY_OPEN_TRANSITION_MS = 450
@@ -224,11 +225,7 @@ export function animateStorySurface(
   direction: 'open' | 'close',
   current?: StorySurfaceBounds
 ): StorySurfaceTransition | null {
-  if (
-    !dialog.animate ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-    return null
+  if (!dialog.animate || prefersReducedMotion()) return null
   const frames = surfaceFrames(dialog, frame, direction, current)
   const stage = dialog.querySelector<HTMLElement>('.story-stage')
   const stageStyle = stage?.getAttribute('style') ?? null

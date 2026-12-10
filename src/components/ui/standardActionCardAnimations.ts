@@ -1,10 +1,7 @@
 import { useRef, useState } from 'react'
+import { prefersReducedMotion } from '../../lib/reducedMotion'
 
 const EXIT_DURATION_MS = 400
-
-const prefersReducedMotion = () =>
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const waitForExit = (card: HTMLElement | null) => {
   if (!card || prefersReducedMotion()) return Promise.resolve()

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { prefersReducedMotion } from '../lib/reducedMotion'
 
 // Crossfade inside the calendar without resizing the frame or moving controls below it.
 export function useCalendarPeriodTransition(period: string) {
@@ -16,7 +17,7 @@ export function useCalendarPeriodTransition(period: string) {
       !grid ||
       frame.getBoundingClientRect().height === 0 ||
       typeof frame.animate !== 'function' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      prefersReducedMotion()
     ) {
       return
     }

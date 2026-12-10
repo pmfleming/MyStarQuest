@@ -9,6 +9,7 @@ import {
 import type { Theme } from '../../contexts/ThemeContext'
 import starSvgUrl from '../../assets/global/star.svg'
 import './StarInfoBox.css'
+import { prefersReducedMotion } from '../../lib/reducedMotion'
 
 type StarInfoBoxProps = {
   theme: Theme
@@ -162,7 +163,7 @@ function useStarAnimation(totalStars: number) {
 
   const replay = useCallback(() => {
     cancel()
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (prefersReducedMotion()) {
       setAnimation({ phase: 'gathered', count: totalStars })
       return
     }

@@ -8,6 +8,7 @@ import {
 } from 'react'
 import { ActivityTabVisibleContext } from '../contexts/ActivityTabContext'
 import { scrollWithHeaderVisible } from '../hooks/useScrollHeader'
+import { prefersReducedMotion } from '../lib/reducedMotion'
 import './WhimsicalViewTransition.css'
 
 export default function WhimsicalViewTransition({
@@ -44,7 +45,7 @@ export default function WhimsicalViewTransition({
             padding
         )
       },
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : 450
+      prefersReducedMotion() ? 0 : 450
     )
     return () => window.clearTimeout(timer)
   }, [open, revealOnOpen, tabVisible])
