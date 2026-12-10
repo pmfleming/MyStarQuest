@@ -1,15 +1,16 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { uiTokens } from '../../tokens'
 import ArtworkMotionSource from './ArtworkMotionSource'
-import { responsiveImage } from '../../ui/responsiveImage'
+import { InActionArtwork, useActionArtworkImage } from './actionArtworkContext'
 import './actionArtwork.css'
 
 export const ActionImage = ({ src }: { src: string | undefined }) => {
+  const responsive = useActionArtworkImage(src, '24px')
   return (
     <picture style={{ display: 'contents' }}>
       <ArtworkMotionSource src={src} />
       <img
-        {...responsiveImage(src, '24px')}
+        {...responsive}
         src={src}
         alt=""
         aria-hidden="true"
@@ -32,7 +33,7 @@ export const ActionArtwork = ({
   }
   return (
     <span className="action-artwork" aria-hidden="true" style={style}>
-      {children}
+      <InActionArtwork value>{children}</InActionArtwork>
     </span>
   )
 }

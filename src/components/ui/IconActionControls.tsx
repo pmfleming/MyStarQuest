@@ -5,13 +5,13 @@ import type { Theme } from '../../contexts/ThemeContext'
 import { uiTokens } from '../../tokens'
 import { useAsyncAction } from '../../hooks/useAsyncAction'
 import { ActionArtwork } from './ActionArtwork'
+import { useActionArtworkImage } from './actionArtworkContext'
 import { getThemeAsset } from '../../ui/themeAssets'
 import {
   getStandardPrimaryActionStyle,
   getStandardUtilityActionStyle,
   type StandardActionVariant,
 } from './standardActionStyles'
-import { responsiveImage } from '../../ui/responsiveImage'
 
 type IconFit = 'contain' | 'cover'
 
@@ -33,34 +33,37 @@ export const StandardIconImage = ({
   opacity,
   className,
   style,
-}: StandardIconImageProps) => (
-  <picture style={{ display: 'contents' }}>
-    <ArtworkMotionSource src={src} />
-    <img
-      decoding="async"
-      {...responsiveImage(
-        src,
-        typeof width === 'number' ? `${width}px` : '96px'
-      )}
-      src={src}
-      alt=""
-      aria-hidden="true"
-      className={className}
-      style={{
-        width,
-        height,
-        maxWidth: width,
-        maxHeight: height,
-        objectFit: fit,
-        objectPosition: 'center',
-        display: 'block',
-        flex: '0 0 auto',
-        opacity,
-        ...style,
-      }}
-    />
-  </picture>
-)
+}: StandardIconImageProps) => {
+  const responsive = useActionArtworkImage(
+    src,
+    typeof width === 'number' ? `${width}px` : '96px'
+  )
+  return (
+    <picture style={{ display: 'contents' }}>
+      <ArtworkMotionSource src={src} />
+      <img
+        decoding="async"
+        {...responsive}
+        src={src}
+        alt=""
+        aria-hidden="true"
+        className={className}
+        style={{
+          width,
+          height,
+          maxWidth: width,
+          maxHeight: height,
+          objectFit: fit,
+          objectPosition: 'center',
+          display: 'block',
+          flex: '0 0 auto',
+          opacity,
+          ...style,
+        }}
+      />
+    </picture>
+  )
+}
 
 type IconActionButtonProps = {
   theme: Theme

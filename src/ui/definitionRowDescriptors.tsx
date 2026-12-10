@@ -15,7 +15,6 @@ import type { Theme } from '../contexts/ThemeContext'
 import type { ChildProfile, RewardRecord } from '../data/types'
 import { uiTokens } from '../tokens'
 import type { ListRowDescriptor } from '../components/ui/standardActionListTypes'
-import { responsiveImage } from './responsiveImage'
 
 type ThemeOption = {
   id: ThemeId
@@ -225,11 +224,8 @@ export const createRewardDefinitionListRowDescriptor = (
       icon: hasEnoughStars ? (
         <ActionImage src={getThemeAsset(deps.theme.id, 'buyRewardIcon')} />
       ) : (
+        // ActionArtwork scales this picture with its button: keep the full size.
         <img
-          {...responsiveImage(
-            getThemeAsset(deps.theme.id, 'lockedRewardIcon'),
-            '22px'
-          )}
           src={getThemeAsset(deps.theme.id, 'lockedRewardIcon')}
           alt=""
           aria-hidden="true"
