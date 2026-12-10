@@ -141,6 +141,45 @@ function ConditionsLayer({
   )
 }
 
+function WindGusts({
+  windLevel,
+  themeId,
+}: {
+  windLevel: number
+  themeId: ThemeId
+}) {
+  const windDuration = 8 - windLevel * 1.5
+  const windGustCount = windLevel * 2
+  return (
+    <svg
+      className="weather-layer weather-wind"
+      viewBox="0 0 400 400"
+      data-weather-wind={windLevel}
+      aria-hidden="true"
+    >
+      {Array.from({ length: windGustCount }, (_, i) => (
+        <g
+          key={i}
+          transform={`translate(0 ${12 + (i * 340) / (windGustCount - 1)})`}
+        >
+          <g
+            className="weather-wind-gust"
+            style={{
+              animationDuration: `${windDuration}s`,
+              animationDelay: `${(-i * windDuration) / windGustCount}s`,
+              transform: `translateX(${(i % 2) * 245 - 20}px)`,
+            }}
+          >
+            <g transform="scale(.68)">
+              <WindRibbon themeId={themeId} />
+            </g>
+          </g>
+        </g>
+      ))}
+    </svg>
+  )
+}
+
 type WeatherSceneProps = {
   themeId: ThemeId
   phase: SolarPhase
@@ -160,8 +199,6 @@ export const WeatherScene = memo(function WeatherScene({
   decorative = false,
   compact = false,
 }: WeatherSceneProps) {
-  const windDuration = 8 - visuals.windLevel * 1.5
-  const windGustCount = visuals.windLevel * 2
   const outfit = getWeatherOutfit(visuals)
   const scenery = getWeatherScenery(themeId, scene, phase, visuals.cloudLevel)
   return (
@@ -230,32 +267,7 @@ export const WeatherScene = memo(function WeatherScene({
       />
       <Precipitation visuals={visuals} front themeId={themeId} />
       {visuals.windLevel > 0 && (
-        <svg
-          className="weather-layer weather-wind"
-          viewBox="0 0 400 400"
-          data-weather-wind={visuals.windLevel}
-          aria-hidden="true"
-        >
-          {Array.from({ length: windGustCount }, (_, i) => (
-            <g
-              key={i}
-              transform={`translate(0 ${12 + (i * 340) / (windGustCount - 1)})`}
-            >
-              <g
-                className="weather-wind-gust"
-                style={{
-                  animationDuration: `${windDuration}s`,
-                  animationDelay: `${(-i * windDuration) / windGustCount}s`,
-                  transform: `translateX(${(i % 2) * 245 - 20}px)`,
-                }}
-              >
-                <g transform="scale(.68)">
-                  <WindRibbon themeId={themeId} />
-                </g>
-              </g>
-            </g>
-          ))}
-        </svg>
+        <WindGusts windLevel={visuals.windLevel} themeId={themeId} />
       )}
       {visuals.fog && (
         <div className="weather-layer weather-fog weather-fog--near" />

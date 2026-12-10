@@ -1,4 +1,5 @@
 import { useActivityPersistence } from '../hooks/useActivityPersistence'
+import { useTimeouts } from '../hooks/useTimeouts'
 import { shuffle } from '../lib/shuffle'
 import type { CSSProperties } from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -299,8 +300,8 @@ const SpellingTester = ({
     spellingSet,
     letterCase,
   ])
-  const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const queuedAnimal = useRef<SpellingAnimal | null>(null)
+  const { schedule: scheduleFeedback, cancel: cancelFeedback } = useTimeouts()
 
   const isSetup = !isRunning && !isCompleted
   const { isSuccessState, isFinished } = getActivityOutcome({
@@ -315,15 +316,8 @@ const SpellingTester = ({
     : []
   const targetLetter = animalLetters[spelledCount]
 
-  const clearFeedbackTimer = useCallback(() => {
-    if (feedbackTimer.current) {
-      clearTimeout(feedbackTimer.current)
-      feedbackTimer.current = null
-    }
-  }, [])
-
   const resetRoundState = useCallback(() => {
-    clearFeedbackTimer()
+    cancelFeedback()
     clearHistory()
     setProblemIndex(0)
     setCurrentAnimal(null)
@@ -332,7 +326,7 @@ const SpellingTester = ({
     setResultHistory([])
     setIsFailurePending(false)
     queuedAnimal.current = null
-  }, [clearFeedbackTimer, clearHistory])
+  }, [cancelFeedback, clearHistory])
 
   const handleSpellingSetChange = useCallback(
     (nextSet: SpellingWordSetId) => {
@@ -397,8 +391,6 @@ const SpellingTester = ({
     }
   }, [currentAnimal, isRunning, nextAnimal])
 
-  useEffect(() => clearFeedbackTimer, [clearFeedbackTimer])
-
   useEffect(() => {
     if (!isRunning && !isCompleted) {
       const frame = requestAnimationFrame(resetRoundState)
@@ -417,13 +409,13 @@ const SpellingTester = ({
         updateChoiceState(previous, choice.id, 'correct')
       )
 
-      feedbackTimer.current = setTimeout(() => {
+      scheduleFeedback(() => {
         setSpelledCount(nextSpelledCount)
 
         if (nextSpelledCount >= animalLetters.length) {
           setResultHistory((previous) => [...previous, 'correct'])
 
-          feedbackTimer.current = setTimeout(() => {
+          scheduleFeedback(() => {
             if (problemIndex + 1 >= totalProblems) {
               complete()
             } else {
@@ -450,13 +442,13 @@ const SpellingTester = ({
 
     if (mistake.shouldFail) {
       setIsFailurePending(true)
-      feedbackTimer.current = setTimeout(() => {
+      scheduleFeedback(() => {
         fail()
       }, FAILURE_TRANSITION_DELAY_MS)
       return
     }
 
-    feedbackTimer.current = setTimeout(() => {
+    scheduleFeedback(() => {
       setChoices((previous) => previous.filter((item) => item.id !== choice.id))
     }, FLY_AWAY_DURATION_MS)
   }
