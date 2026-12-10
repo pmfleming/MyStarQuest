@@ -14,6 +14,7 @@ import {
   type StorySceneFactory,
 } from '../lib/storyScenes'
 import { createStorySparkles } from '../lib/storySparkles'
+import { storyPanelAt } from '../lib/storyChapters'
 import { createMorningRooms } from '../lib/storyMorningRooms'
 import {
   createStoryTransitions,
@@ -22,6 +23,12 @@ import {
 import '../lib/storyPaper.css'
 
 type LayeredScene = ReturnType<StorySceneFactory>
+type PageFrame = {
+  page: number
+  previous: number | null
+  fromPage: number | null
+  direction: 'next' | 'previous'
+}
 type PageStyle = CSSProperties & { '--story-page-ratio': string }
 const pageStyle = (aspectRatio: number): PageStyle => ({
   '--story-page-ratio': String(aspectRatio),
@@ -38,10 +45,10 @@ export default function StoryPageArtwork({
   active?: boolean
   onPageDisplayed?: (page: number) => void
 }) {
-  const [frame, setFrame] = useState({
+  const [frame, setFrame] = useState<PageFrame>({
     page,
-    previous: null as number | null,
-    fromPage: null as number | null,
+    previous: null,
+    fromPage: null,
     direction: 'next',
   })
   const [failedPage, setFailedPage] = useState<number | null>(null)
@@ -53,8 +60,8 @@ export default function StoryPageArtwork({
     if (frame.previous === null) onPageDisplayed?.(frame.page)
   }, [frame.page, frame.previous, onPageDisplayed])
   useLayoutEffect(() => {
-    const from = frame.fromPage === null ? null : panels[frame.fromPage]!
-    const to = panels[frame.page]!
+    const from = frame.fromPage === null ? undefined : panels[frame.fromPage]
+    const to = storyPanelAt(panels, frame.page)
     const host = transitionHost.current
     const current = surface.current
     const previous = previousSurface.current
@@ -114,7 +121,7 @@ export default function StoryPageArtwork({
     image.onerror = () => {
       if (!disposed) setFailedPage(page)
     }
-    image.src = panels[page]!.image
+    image.src = storyPanelAt(panels, page).image
     return () => {
       disposed = true
       image.onload = null
@@ -138,14 +145,13 @@ export default function StoryPageArtwork({
     return () => clearTimeout(timer)
   }, [frame])
 
-  const panel = panels[frame.page]!
-  const previous = frame.previous === null ? null : panels[frame.previous]!
+  const panel = storyPanelAt(panels, frame.page)
+  const previous = frame.previous === null ? undefined : panels[frame.previous]
   const continuousUnderwater =
     panel.effect === 'underwater-meeting' &&
     previous?.effect === 'underwater-meeting'
-  const createScene = getStorySceneFactory(panel.effect)
-  // Keep painted layers alive until the next page is decoded and snapshotted.
-  const sceneVisible = active
+  const failed = failedPage === page
+  const waiting = frame.page !== page
   const style: CSSProperties &
     Record<'--story-page-duration' | '--story-page-ratio', string> = {
     '--story-page-duration': `${STORY_PAGE_TRANSITION_MS}ms`,
@@ -156,11 +162,9 @@ export default function StoryPageArtwork({
       className="story-artwork"
       style={style}
       data-direction={frame.direction}
-      aria-busy={
-        (frame.page !== page || frame.previous !== null) && failedPage !== page
-      }
+      aria-busy={(waiting || frame.previous !== null) && !failed}
     >
-      {frame.page !== page && failedPage !== page && (
+      {waiting && !failed && (
         <p className="story-image-loading" role="status">
           Loading page {page + 1}…
         </p>
@@ -194,14 +198,7 @@ export default function StoryPageArtwork({
             alt={panel.alt}
             draggable={false}
           />
-          {active && panel.effect === 'photo-moment' && (
-            <StoryPhotoMoment key={panel.id} />
-          )}
-          {sceneVisible && createScene && (
-            <StoryLayeredScene panelId={panel.id} create={createScene} />
-          )}
-          {active && panel.effect === 'morning-rooms' && <StoryMorningRooms />}
-          {active && <StorySparkles panelId={panel.id} />}
+          {active && <StoryPageEffects panel={panel} />}
         </div>
       </div>
       <div
@@ -209,7 +206,7 @@ export default function StoryPageArtwork({
         className="story-transition-host"
         aria-hidden="true"
       />
-      {failedPage === page && (
+      {failed && (
         <p className="story-image-error" role="alert">
           This page could not load. Check your connection, or try another page.
         </p>
@@ -218,10 +215,26 @@ export default function StoryPageArtwork({
   )
 }
 
+// Keep painted layers alive until the next page is decoded and snapshotted.
+function StoryPageEffects({ panel }: { panel: Story['panels'][number] }) {
+  const createScene = getStorySceneFactory(panel.effect)
+  return (
+    <>
+      {panel.effect === 'photo-moment' && <StoryPhotoMoment key={panel.id} />}
+      {createScene && (
+        <StoryLayeredScene panelId={panel.id} create={createScene} />
+      )}
+      {panel.effect === 'morning-rooms' && <StoryMorningRooms />}
+      <StorySparkles panelId={panel.id} />
+    </>
+  )
+}
+
 function StoryPhotoMoment() {
   const host = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const moment = createPhotoMoment(host.current!)
+    if (!host.current) return
+    const moment = createPhotoMoment(host.current)
     void moment.play()
     return () => moment.dispose()
   }, [])
@@ -255,7 +268,8 @@ function StoryLayeredScene({
 function StoryMorningRooms() {
   const host = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const rooms = createMorningRooms(host.current!)
+    if (!host.current) return
+    const rooms = createMorningRooms(host.current)
     return () => rooms.dispose()
   }, [])
   return (
@@ -266,7 +280,8 @@ function StoryMorningRooms() {
 function StorySparkles({ panelId }: { panelId: string }) {
   const host = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const sparkles = createStorySparkles(host.current!)
+    if (!host.current) return
+    const sparkles = createStorySparkles(host.current)
     sparkles.show(panelId)
     return () => sparkles.dispose()
   }, [panelId])

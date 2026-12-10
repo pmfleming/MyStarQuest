@@ -3,16 +3,18 @@ import type { Story } from '../data/stories'
 export function getStoryChapters(story: Pick<Story, 'chapters' | 'panels'>) {
   return (story.chapters ?? []).flatMap((chapter) => {
     const page = story.panels.findIndex((panel) => panel.id === chapter.panelId)
-    return page < 0
-      ? []
-      : [
-          {
-            ...chapter,
-            page,
-            image: chapter.image ?? story.panels[page]!.image,
-          },
-        ]
+    const panel = story.panels[page]
+    return panel
+      ? [{ ...chapter, page, image: chapter.image ?? panel.image }]
+      : []
   })
+}
+
+/** The panel at a page index the reader derived from the same story. */
+export function storyPanelAt(panels: Story['panels'], page: number) {
+  const panel = panels[page]
+  if (!panel) throw new RangeError(`Story page ${page} does not exist`)
+  return panel
 }
 
 export function currentStoryChapter(

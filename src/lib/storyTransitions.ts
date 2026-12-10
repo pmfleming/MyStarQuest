@@ -95,16 +95,17 @@ export const storyTransitions: Transition[] = [
     duration: 4800,
     focus: [50, 18],
   },
-  ...dinosaurFlightLayouts.slice(1).flatMap((scene, index) => {
-    const previous = dinosaurFlightLayouts[index]!
+  ...dinosaurFlightLayouts.flatMap((previous, index) => {
+    const scene = dinosaurFlightLayouts[index + 1]
+    if (!scene) return []
     return [
       { from: previous.id, to: scene.id },
       { from: scene.id, to: previous.id },
-    ].map((pair) => ({
+    ].map((pair): Transition => ({
       ...pair,
-      kind: 'dinosaur-flight' as const,
+      kind: 'dinosaur-flight',
       duration: 2800,
-      focus: [50, 35] as [number, number],
+      focus: [50, 35],
     }))
   }),
 ]
@@ -127,6 +128,50 @@ export function storyPageLayoutBounds(element: HTMLElement) {
     parseFloat(style.width) || element.offsetWidth,
     parseFloat(style.height) || element.offsetHeight
   )
+}
+
+/** Page images for the transition; a flight bridge replaces them with its riders. */
+function transitionArtwork(
+  spec: Transition,
+  from: Panel,
+  to: Panel,
+  previous: HTMLElement | undefined
+) {
+  const source = storyImage(from.image, 'transition-source')
+  const target = storyImage(to.image, 'transition-target')
+  target.style.opacity = '0'
+  const artwork = document.createElement('div')
+  artwork.className = 'story-paper-illustration'
+  artwork.append(source, target)
+  const flightBridge =
+    spec.kind === 'dinosaur-flight'
+      ? buildDinosaurFlightBridge(artwork, from.id, to.id, previous)
+      : undefined
+  if (flightBridge) {
+    source.remove()
+    target.remove()
+  } else if (spec.kind === 'normal') {
+    const snapshot = previous?.querySelector<HTMLElement>(
+      '[data-snapshot="true"]'
+    )
+    if (snapshot) {
+      artwork.append(snapshot.cloneNode(true))
+      artwork.lastElementChild?.classList.add('transition-scene-source')
+    }
+  }
+  return { source, target, artwork, flightBridge }
+}
+
+// Only the doors have a quiet creak. Audio availability never gates navigation.
+function openDoorCreak() {
+  let audio: AudioContext | undefined
+  try {
+    audio = new AudioContext()
+    void audio.resume().catch(() => {})
+  } catch {
+    /* Silent is fine. */
+  }
+  return audio
 }
 
 export function createStoryTransitions(
@@ -190,42 +235,18 @@ export function createStoryTransitions(
       height: `${bounds.height}px`,
     })
     Object.assign(layer.style, box(startBounds))
-    const source = storyImage(from.image, 'transition-source')
-    const target = storyImage(to.image, 'transition-target')
-    target.style.opacity = '0'
-    const artwork = document.createElement('div')
-    artwork.className = 'story-paper-illustration'
-    artwork.append(source, target)
-    const flightBridge =
-      spec.kind === 'dinosaur-flight'
-        ? buildDinosaurFlightBridge(artwork, from.id, to.id, options.previous)
-        : undefined
-    if (flightBridge) {
-      source.remove()
-      target.remove()
-    } else if (spec.kind === 'normal') {
-      const snapshot = options.previous?.querySelector<HTMLElement>(
-        '[data-snapshot="true"]'
-      )
-      if (snapshot) {
-        artwork.append(snapshot.cloneNode(true))
-        artwork.lastElementChild?.classList.add('transition-scene-source')
-      }
-    }
+    const { source, target, artwork, flightBridge } = transitionArtwork(
+      spec,
+      from,
+      to,
+      options.previous
+    )
     layer.append(artwork)
     book.append(layer)
     stage = layer
     frame.classList.add('story-transition-frame')
     frame.style.visibility = 'hidden'
-    // Only the doors have a quiet creak. Audio availability never gates navigation.
-    if (spec.kind === 'doors') {
-      try {
-        audio = new AudioContext()
-        void audio.resume().catch(() => {})
-      } catch {
-        /* Silent is fine. */
-      }
-    }
+    if (spec.kind === 'doors') audio = openDoorCreak()
     try {
       await decodeStoryImages(artwork)
     } catch {
@@ -595,7 +616,8 @@ function animateStoryEffect(
     for (let i = 0; i < 34; i += 1) {
       const confetti = effect('transition-confetti')
       confetti.style.left = `${(i * 29) % 100}%`
-      confetti.style.background = colors[i % colors.length]!
+      const color = colors[i % colors.length]
+      if (color) confetti.style.background = color
       animate(
         confetti,
         [

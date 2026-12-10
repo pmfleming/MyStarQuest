@@ -13,7 +13,11 @@ import type { Theme } from '../contexts/ThemeContext'
 import { getThemeAsset } from '../ui/themeAssets'
 import type { StoryOpeningFrame } from '../lib/storyMotion'
 import { storyPageForKey } from '../lib/storyPresentation'
-import { currentStoryChapter, getStoryChapters } from '../lib/storyChapters'
+import {
+  currentStoryChapter,
+  getStoryChapters,
+  storyPanelAt,
+} from '../lib/storyChapters'
 import './StoryReader.css'
 
 export default function StoryReader({
@@ -235,7 +239,7 @@ export default function StoryReader({
             value={page}
             style={progressStyle}
             aria-label="Story progress"
-            aria-valuetext={`${page + 1} of ${story.panels.length}: ${story.panels[page]!.label}`}
+            aria-valuetext={`${page + 1} of ${story.panels.length}: ${storyPanelAt(story.panels, page).label}`}
             onChange={(event) => setPage(Number(event.target.value))}
           />
           <output
