@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { z } from 'zod'
 import { useAuth } from '../auth/AuthContext'
 import { useTheme } from './ThemeContext'
 import {
@@ -9,12 +8,11 @@ import {
 
 const STORAGE_PREFIX = 'mystarquest:active-child'
 
-const activeChildSchema = z.object({
-  id: z.string().nullable().catch(null),
-  themeId: z.string().nullable().catch(null),
-  ownerUid: z.string().nullable().catch(null),
-})
-type ActiveChildState = z.infer<typeof activeChildSchema>
+type ActiveChildState = {
+  id: string | null
+  themeId: string | null
+  ownerUid: string | null
+}
 const EMPTY_SELECTION: ActiveChildState = {
   id: null,
   themeId: null,
@@ -22,6 +20,22 @@ const EMPTY_SELECTION: ActiveChildState = {
 }
 
 const isBrowser = typeof window !== 'undefined'
+
+// Hand-checked (not zod) so the validation library stays out of the startup
+// bundle. Each field independently falls back to null, as before.
+const nullableString = (value: unknown) =>
+  typeof value === 'string' ? value : null
+
+const parseStoredState = (value: unknown): ActiveChildState => {
+  if (!value || typeof value !== 'object' || Array.isArray(value))
+    return EMPTY_SELECTION
+  const stored = value as Record<string, unknown>
+  return {
+    id: nullableString(stored.id),
+    themeId: nullableString(stored.themeId),
+    ownerUid: nullableString(stored.ownerUid),
+  }
+}
 
 const readStoredState = (
   userId: string | undefined | null
@@ -32,8 +46,7 @@ const readStoredState = (
 
   try {
     const raw = window.localStorage.getItem(`${STORAGE_PREFIX}:${userId}`)
-    const parsed = activeChildSchema.safeParse(JSON.parse(raw ?? '{}'))
-    return parsed.success ? parsed.data : EMPTY_SELECTION
+    return parseStoredState(JSON.parse(raw ?? '{}'))
   } catch (error) {
     console.warn('Failed to parse stored active child', error)
   }
