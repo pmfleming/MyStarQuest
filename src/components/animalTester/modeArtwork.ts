@@ -14,6 +14,9 @@ import teenieFlag from '../../assets/country-mode-icons/teenie/flag.webp'
 import animalLearn from '../../assets/animal-mode-icons/learn.webp'
 import animalSolo from '../../assets/animal-mode-icons/one-player.webp'
 import animalTogether from '../../assets/animal-mode-icons/two-players.webp'
+import dinosaurLearn from '../../assets/creature-mode-icons/dinosaurs/learn.webp'
+import dinosaurSolo from '../../assets/creature-mode-icons/dinosaurs/one-player.webp'
+import dinosaurTogether from '../../assets/creature-mode-icons/dinosaurs/two-players.webp'
 import insectLearn from '../../assets/creature-mode-icons/insects/learn.webp'
 import insectSolo from '../../assets/creature-mode-icons/insects/one-player.webp'
 import insectTogether from '../../assets/creature-mode-icons/insects/two-players.webp'
@@ -63,7 +66,11 @@ export const CREATURE_MODE_IMAGES: Record<
   Record<AnimalMode, string>
 > = {
   animals: { learn: animalLearn, solo: animalSolo, together: animalTogether },
-  dinosaurs: { learn: animalLearn, solo: animalSolo, together: animalTogether },
+  dinosaurs: {
+    learn: dinosaurLearn,
+    solo: dinosaurSolo,
+    together: dinosaurTogether,
+  },
   insects: { learn: insectLearn, solo: insectSolo, together: insectTogether },
   punirunes: {
     learn: puniruneLearn,
