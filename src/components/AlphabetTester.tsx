@@ -20,6 +20,10 @@ import {
 } from './ui/ActivityControls'
 import LetterCaseControl, { type LetterCase } from './ui/LetterCaseControl'
 import LetterPositionIcon from './ui/LetterPositionIcon'
+import {
+  CHOICE_FEEDBACK_TIMING,
+  choiceFeedbackAttribute,
+} from './ui/choiceFeedback'
 
 const EMPTY_PROBLEM: ReturnType<typeof generateAlphabetProblem> = {
   letter: '',
@@ -31,31 +35,20 @@ const EMPTY_PROBLEM: ReturnType<typeof generateAlphabetProblem> = {
 
 type Theme = ActivityChoreProps['theme']
 
-const choiceStyle = (
-  theme: Theme,
-  isChoiceCorrect: boolean,
-  isChoiceWrong: boolean
-): CSSProperties => {
-  const marked = isChoiceCorrect || isChoiceWrong
-  return {
-    maxWidth: 100,
-    background: isChoiceCorrect
-      ? '#4ADE80'
-      : isChoiceWrong
-        ? '#F87171'
-        : theme.colors.surface,
-    borderRadius: 24,
-    border: `4px solid ${marked ? 'transparent' : theme.colors.accent}`,
-    fontFamily: theme.fonts.heading,
-    fontSize: '2rem',
-    fontWeight: 900,
-    color: marked ? 'white' : theme.colors.primary,
-    boxShadow: `0 6px 0 ${isChoiceCorrect ? '#16A34A' : isChoiceWrong ? '#DC2626' : theme.colors.accent + '88'}`,
-    transition: 'all 0.1s ease',
-    animation: isChoiceWrong ? 'shake 0.4s ease' : undefined,
-    cursor: 'pointer',
-  }
-}
+// The idle look; right/wrong feedback comes from the shared data attribute.
+const choiceStyle = (theme: Theme): CSSProperties => ({
+  maxWidth: 100,
+  background: theme.colors.surface,
+  borderRadius: 24,
+  border: `4px solid ${theme.colors.accent}`,
+  fontFamily: theme.fonts.heading,
+  fontSize: '2rem',
+  fontWeight: 900,
+  color: theme.colors.primary,
+  boxShadow: `0 6px 0 ${theme.colors.accent}88`,
+  transition: 'all 0.1s ease',
+  cursor: 'pointer',
+})
 
 /** A setting's current value and its setter, as useState returns them. */
 type Setting<T> = [T, (value: T) => void]
@@ -155,6 +148,7 @@ const AlphabetTester = (props: ActivityChoreProps) => {
     position,
   ])
   const [wrongChoice, setWrongChoice] = useState<string | null>(null)
+  const [dismissedChoices, setDismissedChoices] = useState<string[]>([])
   const queuedProblem = useRef<ReturnType<
     typeof generateAlphabetProblem
   > | null>(null)
@@ -169,6 +163,7 @@ const AlphabetTester = (props: ActivityChoreProps) => {
     const p = drawProblem(generateCurrent, (problem) => problem.key)
     setProblem(p)
     setWrongChoice(null)
+    setDismissedChoices([])
 
     const next = pickUnseenProblem(
       generate,
@@ -182,6 +177,7 @@ const AlphabetTester = (props: ActivityChoreProps) => {
     clearHistory()
     setProblem(EMPTY_PROBLEM)
     setWrongChoice(null)
+    setDismissedChoices([])
     queuedProblem.current = null
   }, [clearHistory])
 
@@ -207,12 +203,18 @@ const AlphabetTester = (props: ActivityChoreProps) => {
     canStart: !currentTarget,
     onStart: nextProblem,
     onReset: resetProblem,
+    timing: CHOICE_FEEDBACK_TIMING,
   })
 
   const handleChoice = (selectedLetter: string) => {
     if (isCorrect || isWrong || isFailurePending) return
+    if (dismissedChoices.includes(selectedLetter)) return
+    const isRight = selectedLetter === currentTarget
     setWrongChoice(selectedLetter)
-    submitAnswer(selectedLetter === currentTarget, () => {
+    // The wrong tile stays rendered while it flies away, then is gone.
+    if (!isRight)
+      setDismissedChoices((previous) => [...previous, selectedLetter])
+    submitAnswer(isRight, () => {
       resetFeedback()
       nextProblem()
     })
@@ -296,22 +298,31 @@ const AlphabetTester = (props: ActivityChoreProps) => {
             className="flex w-full justify-center"
             style={{ gap: 12, marginTop: 8 }}
           >
-            {currentChoices.map((letter) => (
-              <button
-                key={letter}
-                type="button"
-                onClick={() => handleChoice(letter)}
-                disabled={isCorrect || isFailurePending}
-                className="flex aspect-square flex-1 items-center justify-center"
-                style={choiceStyle(
-                  theme,
-                  isCorrect && letter === currentTarget,
-                  isWrong && letter === wrongChoice
-                )}
-              >
-                {letterCase === 'upper' ? letter : letter.toLowerCase()}
-              </button>
-            ))}
+            {currentChoices
+              .filter(
+                (letter) =>
+                  !dismissedChoices.includes(letter) ||
+                  (isWrong && letter === wrongChoice)
+              )
+              .map((letter) => (
+                <button
+                  key={letter}
+                  type="button"
+                  onClick={() => handleChoice(letter)}
+                  disabled={isCorrect || isWrong || isFailurePending}
+                  className="flex aspect-square flex-1 items-center justify-center"
+                  style={choiceStyle(theme)}
+                  {...choiceFeedbackAttribute(
+                    isCorrect && letter === currentTarget
+                      ? 'correct'
+                      : isWrong && letter === wrongChoice
+                        ? 'wrong'
+                        : 'idle'
+                  )}
+                >
+                  {letterCase === 'upper' ? letter : letter.toLowerCase()}
+                </button>
+              ))}
           </div>
         </ActivityPlayArea>
       )}
@@ -321,11 +332,6 @@ const AlphabetTester = (props: ActivityChoreProps) => {
           0% { transform: scale(0.9); opacity: 0.5; }
           70% { transform: scale(1.05); opacity: 1; }
           100% { transform: scale(1); }
-        }
-        @keyframes shake {
-          0%, 100% { transform: translateX(0); }
-          25% { transform: translateX(-6px); }
-          75% { transform: translateX(6px); }
         }
       `}</style>
     </ActivityOutcomeShell>

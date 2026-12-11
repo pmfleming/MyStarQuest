@@ -21,11 +21,23 @@ export type UseActivityChallengeArgs = {
   onComplete: () => void | Promise<void>
   onFail?: () => void | Promise<void>
   failureModeEnabled?: boolean
+  timing?: ActivityChallengeTiming
 }
 
-const CELEBRATION_DELAY_MS = 1500
-const SHAKE_DURATION_MS = 600
-const FAILURE_TRANSITION_DELAY_MS = 3000
+export type ActivityChallengeTiming = {
+  /** From a right answer to the next problem. */
+  correctMs: number
+  /** How long a wrong answer is shown before another attempt. */
+  wrongMs: number
+  /** From the final mistake to the failure outcome. */
+  failureMs: number
+}
+
+const DEFAULT_CHALLENGE_TIMING: ActivityChallengeTiming = {
+  correctMs: 1500,
+  wrongMs: 600,
+  failureMs: 3000,
+}
 
 export const useActivityChallenge = ({
   isRunning,
@@ -39,6 +51,7 @@ export const useActivityChallenge = ({
   onComplete,
   onFail,
   failureModeEnabled = true,
+  timing = DEFAULT_CHALLENGE_TIMING,
 }: UseActivityChallengeArgs) => {
   const {
     complete,
@@ -83,7 +96,7 @@ export const useActivityChallenge = ({
             setProblemIndex(nextIndex)
             onNextProblem(nextIndex)
           }
-        }, CELEBRATION_DELAY_MS)
+        }, timing.correctMs)
         return
       }
 
@@ -98,11 +111,11 @@ export const useActivityChallenge = ({
         setIsFailurePending(true)
         schedule(() => {
           fail()
-        }, FAILURE_TRANSITION_DELAY_MS)
+        }, timing.failureMs)
         return
       }
 
-      schedule(() => setFeedback('idle'), SHAKE_DURATION_MS)
+      schedule(() => setFeedback('idle'), timing.wrongMs)
     },
     [
       clearFeedbackTimer,
@@ -114,6 +127,7 @@ export const useActivityChallenge = ({
       fail,
       problemIndex,
       retryCount,
+      timing,
       totalProblems,
     ]
   )

@@ -200,28 +200,12 @@ button.fraction-food-piece {
 .fraction-choice .fraction-symbol {
   font-size: clamp(24px, 7vw, 32px);
 }
-.fraction-choice.is-leaving,
-.fraction-choice.is-correct {
-  border-color: transparent;
-  color: white;
-}
-.fraction-choice.is-leaving .fraction-numerator,
-.fraction-choice.is-correct .fraction-numerator {
+/* Colours and motion come from ui/choiceFeedback.css. */
+.fraction-choice[data-choice-feedback] .fraction-numerator {
   color: inherit;
 }
-.fraction-choice.is-leaving .fraction-denominator,
-.fraction-choice.is-correct .fraction-denominator {
+.fraction-choice[data-choice-feedback] .fraction-denominator {
   border-color: currentColor;
-}
-.fraction-choice.is-leaving {
-  background: #f87171;
-  box-shadow: 0 6px 0 #dc2626;
-  animation: fractions-fly-away 0.6s ease-in forwards;
-}
-.fraction-choice.is-correct {
-  background: #4ade80;
-  box-shadow: 0 6px 0 #16a34a;
-  animation: fractions-pop 0.32s ease both;
 }
 .fractions-activity button:focus-visible {
   outline: 3px solid var(--fraction-ink);

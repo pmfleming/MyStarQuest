@@ -4,6 +4,7 @@ import AnimalTester from '../../src/components/AnimalTester'
 import punirunes from '../../src/data/creatureCollections/punirunes'
 import manifest from '../../src/assets/punirunes/manifest.json'
 import { PUNIRUNE_LORE } from '../../src/data/puniruneLore'
+import { CHOICE_FEEDBACK_TIMING } from '../../src/components/ui/choiceFeedback'
 import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
@@ -172,12 +173,12 @@ describe('Punirunes in Who am I?', () => {
         expect.stringContaining('/generic/mystery-appearance.webp')
       )
       fireEvent.click(choices.getByRole('button', { name: 'Akarun' }))
-      act(() => vi.advanceTimersByTime(650))
+      act(() => vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.wrongMs))
       expect(
         choices.queryByRole('button', { name: 'Akarun' })
       ).not.toBeInTheDocument()
       fireEvent.click(choices.getByRole('button', { name: 'Airun' }))
-      act(() => vi.advanceTimersByTime(650))
+      act(() => vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.correctMs))
       expect(p.onComplete).not.toHaveBeenCalled()
       // A short biography still gets the same four categories and manual navigation.
       expect(
@@ -213,7 +214,7 @@ describe('Punirunes in Who am I?', () => {
           name: 'Akarun',
         })
       )
-      act(() => vi.advanceTimersByTime(650))
+      act(() => vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.correctMs))
       expect(p.onComplete).toHaveBeenCalledOnce()
     }
   )

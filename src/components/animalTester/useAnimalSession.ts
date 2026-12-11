@@ -15,12 +15,12 @@ import { preloadImage } from '../../lib/imageLoading'
 import { shuffle } from '../../lib/shuffle'
 import type { ActivityChoreProps } from '../ui/ActivityControls'
 import { useCreatureCollection } from './useCreatureCollection'
+import { CHOICE_FEEDBACK_TIMING } from '../ui/choiceFeedback'
 
 export type AnimalMode = 'learn' | 'solo' | 'together'
 export type AnimalDifficulty = 'easy' | 'hard'
 export type CountryClue = 'outline' | 'capital'
 export type CountryAnswer = 'name' | 'flag' | 'capital'
-const CHOICE_ANIMATION_MS = 650
 const MIN_PROBLEMS = 1
 const MAX_PROBLEMS = 9
 const getActiveAnimalOrder = (
@@ -261,7 +261,7 @@ export function useAnimalSession({
 
     if (choice.name === animal.name) {
       setRound((previous) => ({ ...previous, answeredCorrectly: true }))
-      schedule(finishAnimal, CHOICE_ANIMATION_MS)
+      schedule(finishAnimal, CHOICE_FEEDBACK_TIMING.correctMs)
       return
     }
 
@@ -269,14 +269,19 @@ export function useAnimalSession({
     const mistake = getActivityMistakeUpdate(results, failureModeEnabled)
     setResults(mistake.nextResults)
 
+    if (mistake.shouldFail) {
+      // Keep the leaving choice set so every answer stays locked until failure.
+      schedule(fail, CHOICE_FEEDBACK_TIMING.failureMs)
+      return
+    }
+
     schedule(() => {
       setRound((previous) => ({
         ...previous,
         dismissedChoices: [...previous.dismissedChoices, choice.name],
         leavingChoice: null,
       }))
-      if (mistake.shouldFail) fail()
-    }, CHOICE_ANIMATION_MS)
+    }, CHOICE_FEEDBACK_TIMING.wrongMs)
   }
 
   return {

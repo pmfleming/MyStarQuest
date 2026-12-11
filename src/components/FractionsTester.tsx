@@ -17,10 +17,11 @@ import { getThemeAsset } from '../ui/themeAssets'
 import CrownDifficultyControl from './ui/CrownDifficultyControl'
 import MathActivityShell from './ui/MathActivityShell'
 import MathActivityPlayArea from './ui/MathActivityPlayArea'
+import { getActivityFeedbackAnimationStyles } from './ui/activityAnimationStyles'
 import {
-  getActivityFeedbackAnimationStyles,
-  getChoiceFeedbackAnimationStyles,
-} from './ui/activityAnimationStyles'
+  CHOICE_FEEDBACK_TIMING,
+  choiceFeedbackAttribute,
+} from './ui/choiceFeedback'
 import FractionFood from './FractionFood'
 import {
   getFractionFood,
@@ -100,7 +101,16 @@ function FractionResponse({
           <button
             type="button"
             key={fractionKey(fraction)}
-            className={`fraction-choice ${choice !== null && fractionKey(fraction) === fractionKey(choice) ? (isWrong ? 'is-leaving' : isCorrect ? 'is-correct' : '') : ''}`}
+            className="fraction-choice"
+            {...choiceFeedbackAttribute(
+              choice !== null && fractionKey(fraction) === fractionKey(choice)
+                ? isWrong
+                  ? 'wrong'
+                  : isCorrect
+                    ? 'correct'
+                    : 'idle'
+                : 'idle'
+            )}
             aria-label={fractionLabel(fraction)}
             aria-pressed={
               choice?.numerator === fraction.numerator &&
@@ -216,6 +226,7 @@ export default function FractionsTester(props: FractionsTesterProps) {
     canStart: !started,
     onStart: start,
     onReset: resetProblem,
+    timing: CHOICE_FEEDBACK_TIMING,
   })
   const {
     problemIndex,
@@ -272,10 +283,7 @@ export default function FractionsTester(props: FractionsTesterProps) {
       <MathActivityShell
         {...props}
         challenge={challenge}
-        animationStyles={
-          getActivityFeedbackAnimationStyles('fractions') +
-          getChoiceFeedbackAnimationStyles('fractions')
-        }
+        animationStyles={getActivityFeedbackAnimationStyles('fractions')}
         difficultyControl={
           <>
             <CrownDifficultyControl

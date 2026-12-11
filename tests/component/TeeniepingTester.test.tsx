@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import AnimalTester from '../../src/components/AnimalTester'
 import { themes } from '../../src/contexts/ThemeContext'
 import { TEENIEPING_KNOWLEDGE } from '../../src/data/teeniepingKnowledge'
+import { CHOICE_FEEDBACK_TIMING } from '../../src/components/ui/choiceFeedback'
 import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
@@ -65,10 +66,10 @@ describe('Teenieping collection', () => {
         (choice) => choice.getAttribute('aria-label') !== current.name
       )!
       fireEvent.click(wrong)
-      act(() => vi.advanceTimersByTime(650))
+      act(() => vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.wrongMs))
       expect(wrong).not.toBeInTheDocument()
       fireEvent.click(screen.getByRole('button', { name: current.name }))
-      act(() => vi.advanceTimersByTime(650))
+      act(() => vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.correctMs))
       expect(p.onComplete).toHaveBeenCalledOnce()
     } finally {
       vi.useRealTimers()

@@ -5,6 +5,7 @@ import { PICTURE_WORD_SETS } from '../../src/data/pictureWordSets'
 import { themes } from '../../src/contexts/ThemeContext'
 import heartping from '../../src/assets/teenie/heart.webp'
 import crown from '../../src/assets/themes/princess/story-progress-crown.svg'
+import { CHOICE_FEEDBACK_TIMING } from '../../src/components/ui/choiceFeedback'
 import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
@@ -88,18 +89,59 @@ it.each([
   }
 )
 
+const letterChoices = () =>
+  screen
+    .getAllByRole('button')
+    .filter((button) => /^[a-z]$/.test(button.textContent ?? ''))
+
+it('removes a wrong letter after it flies away and restores all letters on the next problem', async () => {
+  const p = props()
+  render(<AlphabetTester {...p} />)
+  expect(letterChoices()).toHaveLength(3)
+  answer(false)
+  const wrong = letterChoices().find(
+    (button) => button.dataset.choiceFeedback === 'wrong'
+  )!
+  expect(wrong).toBeDefined()
+  expect(wrong.textContent).not.toMatch(/[✓✕]/)
+  for (const button of letterChoices()) expect(button).toBeDisabled()
+  await advance(CHOICE_FEEDBACK_TIMING.wrongMs - 1)
+  expect(wrong).toBeInTheDocument()
+  await advance(1)
+  expect(wrong).not.toBeInTheDocument()
+  expect(letterChoices()).toHaveLength(2)
+  for (const button of letterChoices()) {
+    expect(button).toBeEnabled()
+    expect(button).not.toHaveAttribute('data-choice-feedback')
+  }
+  answer(true)
+  const correct = letterChoices().find(
+    (button) => button.dataset.choiceFeedback === 'correct'
+  )
+  expect(correct).toBeDefined()
+  await advance(CHOICE_FEEDBACK_TIMING.correctMs)
+  expect(letterChoices()).toHaveLength(3)
+  for (const button of letterChoices())
+    expect(button).not.toHaveAttribute('data-choice-feedback')
+})
+
 it('ignores clicks during feedback and fails after three mistakes', async () => {
   const p = props()
   render(<AlphabetTester {...p} />)
   answer(false)
   answer(false)
-  await advance(600)
+  await advance(CHOICE_FEEDBACK_TIMING.wrongMs)
+  // Only the first click counted, so one wrong letter is still on offer.
   answer(false)
-  await advance(600)
+  await advance(CHOICE_FEEDBACK_TIMING.wrongMs)
+  expect(letterChoices()).toHaveLength(1)
+  answer(true)
+  await advance(CHOICE_FEEDBACK_TIMING.correctMs)
   expect(p.onFail).not.toHaveBeenCalled()
   answer(false)
-  await advance(2999)
+  await advance(CHOICE_FEEDBACK_TIMING.failureMs - 1)
   expect(p.onFail).not.toHaveBeenCalled()
+  for (const button of letterChoices()) expect(button).toBeDisabled()
   await advance(1)
   expect(p.onFail).toHaveBeenCalledTimes(1)
   expect(p.onComplete).not.toHaveBeenCalled()

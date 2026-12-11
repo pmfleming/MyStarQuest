@@ -11,6 +11,7 @@ import FractionsTester, {
   type FractionsTesterProps,
 } from '../../src/components/FractionsTester'
 import { celebrateSuccess } from '../../src/lib/celebrate'
+import { CHOICE_FEEDBACK_TIMING } from '../../src/components/ui/choiceFeedback'
 import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/celebrate', () => ({ celebrateSuccess: vi.fn() }))
@@ -154,13 +155,13 @@ it('dismisses wrong answers, reveals a simplified hint and completes only once',
   })
   expect(correct).toBeDisabled()
   fireEvent.click(correct)
-  await tick(600)
+  await tick(CHOICE_FEEDBACK_TIMING.wrongMs)
   expect(activity.props.onComplete).not.toHaveBeenCalled()
   const remainingWrong = choices
     .getAllByRole('button')
     .find((button) => button !== correct)!
   fireEvent.click(remainingWrong)
-  await tick(600)
+  await tick(CHOICE_FEEDBACK_TIMING.wrongMs)
   expect(choices.getAllByRole('button')).toHaveLength(1)
   expect(activity.props.onFail).not.toHaveBeenCalled()
   expect(

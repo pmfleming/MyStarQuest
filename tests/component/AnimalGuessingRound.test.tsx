@@ -3,6 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import AnimalTester from '../../src/components/AnimalTester'
 import { themes } from '../../src/contexts/ThemeContext'
 import animals from '../../src/data/creatureCollections/animals'
+import { CHOICE_FEEDBACK_TIMING } from '../../src/components/ui/choiceFeedback'
 import { activityProps } from '../helpers/activityProps'
 
 vi.mock('../../src/lib/shuffle', () => ({
@@ -68,14 +69,14 @@ it.each(['teenie', 'princess'] as const)(
       .getAllByRole('button')
       .find((button) => button.getAttribute('aria-label') !== 'Alpaca')!
     fireEvent.click(wrong)
-    act(() => vi.advanceTimersByTime(650))
+    act(() => vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.wrongMs))
     expect(wrong).not.toBeInTheDocument()
     expect(
       screen.getByRole('button', { name: /^ABILITY:/ })
     ).toBeInTheDocument()
     expect(props.onComplete).not.toHaveBeenCalled()
     fireEvent.click(choices.getByRole('button', { name: 'Alpaca' }))
-    act(() => vi.advanceTimersByTime(650))
+    act(() => vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.correctMs))
     expect(
       screen.getByRole('button', { name: /^LOCATION:/ })
     ).toBeInTheDocument()
@@ -128,6 +129,56 @@ it.each(['teenie', 'princess'] as const)(
     expect(props.onComplete).not.toHaveBeenCalled()
   }
 )
+
+it('marks solo answers without glyphs and fails after the third mistake with answers locked', () => {
+  vi.useFakeTimers()
+  const props = activityProps({
+    theme: themes.teenie,
+    totalProblems: 2,
+    onExit: vi.fn(),
+    onFail: vi.fn(),
+  })
+  const view = render(<AnimalTester {...props} />)
+  fireEvent.click(screen.getByRole('radio', { name: '1 Player' }))
+  view.rerender(<AnimalTester {...props} isRunning />)
+  const choiceButtons = () =>
+    within(screen.getByLabelText('Animal choices')).getAllByRole('button')
+  const expectNoGlyphs = () => {
+    for (const button of choiceButtons())
+      expect(button.textContent).not.toMatch(/[✓✕]/)
+  }
+  const chooseWrong = (answer: string) => {
+    const wrong = choiceButtons().find(
+      (button) => button.getAttribute('aria-label') !== answer
+    )!
+    fireEvent.click(wrong)
+    return wrong
+  }
+
+  const firstWrong = chooseWrong('Alpaca')
+  expect(firstWrong).toHaveAttribute('data-choice-feedback', 'wrong')
+  expectNoGlyphs()
+  act(() => vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.wrongMs))
+  expect(firstWrong).not.toBeInTheDocument()
+  chooseWrong('Alpaca')
+  act(() => vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.wrongMs))
+  const correct = screen.getByRole('button', { name: 'Alpaca' })
+  fireEvent.click(correct)
+  expect(correct).toHaveAttribute('data-choice-feedback', 'correct')
+  expectNoGlyphs()
+  act(() => vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.correctMs))
+  expect(props.onFail).not.toHaveBeenCalled()
+
+  const lastWrong = chooseWrong('Anteater')
+  expect(lastWrong).toHaveAttribute('data-choice-feedback', 'wrong')
+  act(() => vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.failureMs - 1))
+  expect(props.onFail).not.toHaveBeenCalled()
+  expect(choiceButtons()).toHaveLength(3)
+  for (const button of choiceButtons()) expect(button).toBeDisabled()
+  act(() => vi.advanceTimersByTime(1))
+  expect(props.onFail).toHaveBeenCalledOnce()
+  expect(props.onComplete).not.toHaveBeenCalled()
+})
 
 it('resets the clue step when a round is stopped and restarted', () => {
   const { props, rerender } = start('1 Player', 'teenie')

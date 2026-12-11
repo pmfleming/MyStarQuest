@@ -43,7 +43,7 @@ import ResourceLoadingIcon from './ui/ResourceLoadingIcon'
 import SegmentedChoiceControl, {
   type SegmentedChoiceOption,
 } from './ui/SegmentedChoiceControl'
-import { getChoiceFeedbackAnimationStyles } from './ui/activityAnimationStyles'
+import { choiceFeedbackAttribute } from './ui/choiceFeedback'
 import { responsiveImage } from '../ui/responsiveImage'
 
 const MODE_OPTIONS: SegmentedChoiceOption<AnimalMode>[] = [
@@ -380,16 +380,6 @@ function SoloAnswerChoices({
           const content = getChoiceContent(choice, difficulty, countryAnswer)
           const isWrong = leavingChoice === choice.name
           const isCorrect = answeredCorrectly && choice.name === animal.name
-          const borderColor = isCorrect
-            ? theme.colors.primary
-            : isWrong
-              ? theme.colors.secondary
-              : theme.colors.accent
-          const animation = isWrong
-            ? 'animal-choice-fly-away 0.65s ease-in forwards'
-            : isCorrect
-              ? 'animal-choice-pop 0.32s ease both'
-              : undefined
 
           return (
             <button
@@ -398,18 +388,20 @@ function SoloAnswerChoices({
               onClick={() => onSoloChoice(choice)}
               disabled={Boolean(leavingChoice) || answeredCorrectly}
               aria-label={content.label}
+              {...choiceFeedbackAttribute(
+                isWrong ? 'wrong' : isCorrect ? 'correct' : 'idle'
+              )}
               style={{
                 minHeight: choice.kind === 'country' ? 64 : 126,
                 padding: 5,
                 borderRadius: 20,
-                border: `4px solid ${borderColor}`,
+                border: `4px solid ${theme.colors.accent}`,
                 background: theme.colors.surface,
                 color: theme.colors.text,
                 fontFamily: theme.fonts.heading,
                 fontSize: choice.kind === 'country' ? '1rem' : '0.76rem',
                 fontWeight: 800,
                 overflowWrap: 'anywhere',
-                animation,
               }}
             >
               {content.image && (
@@ -422,7 +414,6 @@ function SoloAnswerChoices({
                 />
               )}
               {content.text}
-              {isCorrect ? ' \u2713' : isWrong ? ' \u2715' : ''}
             </button>
           )
         })}
@@ -714,7 +705,6 @@ const AnimalTester = (props: ActivityChoreProps) => {
           <AnimalPlayContent {...playProps} animal={animal} theme={theme} />
         </ActivityPlayArea>
       )}
-      <style>{getChoiceFeedbackAnimationStyles('animal-choice')}</style>
     </ActivityOutcomeShell>
   )
 }

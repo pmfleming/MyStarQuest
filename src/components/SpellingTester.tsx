@@ -30,12 +30,14 @@ import LetterCaseControl, { type LetterCase } from './ui/LetterCaseControl'
 import SegmentedChoiceControl, {
   type SegmentedChoiceOption,
 } from './ui/SegmentedChoiceControl'
-import { getChoiceFeedbackAnimationStyles } from './ui/activityAnimationStyles'
+import {
+  CHOICE_FEEDBACK_TIMING,
+  choiceFeedbackAttribute,
+  type ChoiceFeedbackState,
+} from './ui/choiceFeedback'
 
+// Each right letter moves on faster than a whole word, so long words keep pace.
 const NEXT_LETTER_DELAY_MS = 450
-const NEXT_WORD_DELAY_MS = 1100
-const FLY_AWAY_DURATION_MS = 650
-const FAILURE_TRANSITION_DELAY_MS = 1400
 
 const UPPERCASE_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
@@ -47,7 +49,7 @@ type SpellingAnimal = {
 type LetterChoice = {
   id: string
   letter: string
-  state: 'idle' | 'correct' | 'leaving'
+  state: ChoiceFeedbackState
 }
 
 const SPELLING_SET_OPTIONS: SegmentedChoiceOption<SpellingWordSetId>[] = [
@@ -104,19 +106,6 @@ const getAnimalLetters = (animal: SpellingAnimal, letterCase: LetterCase) =>
 
 type SpellingTheme = ActivityChoreProps['theme']
 
-const choiceFeedback = {
-  correct: {
-    background: '#4ADE80',
-    shadow: '#16A34A',
-    animation: 'spelling-pop 0.32s ease both',
-  },
-  leaving: {
-    background: '#F87171',
-    shadow: '#DC2626',
-    animation: 'spelling-fly-away 0.65s ease-in forwards',
-  },
-}
-
 const updateChoiceState = (
   choices: LetterChoice[],
   choiceId: string,
@@ -127,21 +116,18 @@ const getChoiceButtonStyle = (
   choice: LetterChoice,
   theme: SpellingTheme
 ): CSSProperties => {
-  const isIdle = choice.state === 'idle'
-  const feedback = choice.state === 'idle' ? null : choiceFeedback[choice.state]
-
+  // The idle look; right/wrong feedback comes from the shared data attribute.
   return {
     maxWidth: 92,
-    background: feedback?.background ?? theme.colors.surface,
+    background: theme.colors.surface,
     borderRadius: 24,
-    border: `4px solid ${isIdle ? theme.colors.accent : 'transparent'}`,
-    color: isIdle ? theme.colors.primary : 'white',
+    border: `4px solid ${theme.colors.accent}`,
+    color: theme.colors.primary,
     fontFamily: theme.fonts.heading,
     fontSize: '2.1rem',
     fontWeight: 900,
-    boxShadow: `0 6px 0 ${feedback?.shadow ?? theme.colors.accent + '88'}`,
-    animation: feedback?.animation,
-    cursor: isIdle ? 'pointer' : 'default',
+    boxShadow: `0 6px 0 ${theme.colors.accent}88`,
+    cursor: choice.state === 'idle' ? 'pointer' : 'default',
   }
 }
 
@@ -244,25 +230,32 @@ const SpellingChoiceButtons = ({
   isFailurePending,
   theme,
   onChoice,
-}: SpellingChoiceButtonsProps) => (
-  <div
-    className="flex w-full justify-center"
-    style={{ gap: 12, marginTop: 8, minHeight: 88 }}
-  >
-    {choices.map((choice) => (
-      <button
-        key={choice.id}
-        type="button"
-        onClick={() => onChoice(choice)}
-        disabled={choice.state !== 'idle' || isFailurePending}
-        className="flex aspect-square flex-1 items-center justify-center"
-        style={getChoiceButtonStyle(choice, theme)}
-      >
-        {choice.letter}
-      </button>
-    ))}
-  </div>
-)
+}: SpellingChoiceButtonsProps) => {
+  // Every tile is locked while one of them is showing right/wrong feedback.
+  const locked =
+    isFailurePending || choices.some((choice) => choice.state !== 'idle')
+
+  return (
+    <div
+      className="flex w-full justify-center"
+      style={{ gap: 12, marginTop: 8, minHeight: 88 }}
+    >
+      {choices.map((choice) => (
+        <button
+          key={choice.id}
+          type="button"
+          onClick={() => onChoice(choice)}
+          disabled={locked}
+          className="flex aspect-square flex-1 items-center justify-center"
+          style={getChoiceButtonStyle(choice, theme)}
+          {...choiceFeedbackAttribute(choice.state)}
+        >
+          {choice.letter}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 const SpellingTester = ({
   theme,
@@ -422,7 +415,7 @@ const SpellingTester = ({
               setProblemIndex((index) => index + 1)
               nextAnimal()
             }
-          }, NEXT_WORD_DELAY_MS)
+          }, CHOICE_FEEDBACK_TIMING.correctMs)
           return
         }
 
@@ -438,19 +431,19 @@ const SpellingTester = ({
 
     const mistake = getActivityMistakeUpdate(resultHistory, failureModeEnabled)
     setResultHistory(mistake.nextResults)
-    setChoices((previous) => updateChoiceState(previous, choice.id, 'leaving'))
+    setChoices((previous) => updateChoiceState(previous, choice.id, 'wrong'))
 
     if (mistake.shouldFail) {
       setIsFailurePending(true)
       scheduleFeedback(() => {
         fail()
-      }, FAILURE_TRANSITION_DELAY_MS)
+      }, CHOICE_FEEDBACK_TIMING.failureMs)
       return
     }
 
     scheduleFeedback(() => {
       setChoices((previous) => previous.filter((item) => item.id !== choice.id))
-    }, FLY_AWAY_DURATION_MS)
+    }, CHOICE_FEEDBACK_TIMING.wrongMs)
   }
 
   return (
@@ -517,8 +510,6 @@ const SpellingTester = ({
           />
         </ActivityPlayArea>
       )}
-
-      <style>{getChoiceFeedbackAnimationStyles('spelling')}</style>
     </ActivityOutcomeShell>
   )
 }

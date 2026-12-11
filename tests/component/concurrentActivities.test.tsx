@@ -16,6 +16,7 @@ import TestsPage from '../../src/pages/TestsPage'
 import { buildDefaultTests } from '../../src/data/taskDocuments'
 import type { ChoreWithEphemeral } from '../../src/data/types'
 import { categoryLabels, testCategory } from '../../src/data/testCategories'
+import { CHOICE_FEEDBACK_TIMING } from '../../src/components/ui/choiceFeedback'
 
 const state = vi.hoisted(() => ({
   child: 'child',
@@ -274,7 +275,7 @@ it.each([true])(
     fireEvent.scroll(scroll)
     await click('Chores tab')
     await act(async () => {
-      vi.advanceTimersByTime(650)
+      vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.wrongMs)
     })
     expect(fraction).toBeInTheDocument()
     expect(fraction).not.toBeVisible()
