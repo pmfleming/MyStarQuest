@@ -25,6 +25,7 @@ functions/.env.*
 android/app/google-services.json
 
 # Editor directories and files
+/.claude/
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -46,8 +47,4 @@ android/app/google-services.json
 # Local generation, review outputs, and scratch checkouts
 /tmp/
 /output/
-/target/*-deployed-*.js
-
-# Quality Lens caches are local; keep the review artifacts themselves.
-/target/**/.cache/
-/target/**/lens.db*
+/target/
