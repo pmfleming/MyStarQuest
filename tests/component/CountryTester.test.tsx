@@ -102,6 +102,10 @@ it.each(['Learn', '2 Players'])(
       )
     }
     if (mode === 'Learn') {
+      expect(
+        screen.getByRole('button', { name: /^FLAG:/ }).querySelector('canvas')
+      ).not.toBeNull()
+      expect(sizeTile().querySelector('canvas')).toBeNull()
       cycleSize()
       fireEvent.click(sizeTile())
       fireEvent.doubleClick(sizeTile())
@@ -131,6 +135,7 @@ it.each(['Learn', '2 Players'])(
       screen.queryByAltText(/highlighted on the map of/)
     ).not.toBeInTheDocument()
     expect(screen.getByAltText('Albania')).toBeInTheDocument()
+    expect(document.querySelector('.animal-portrait canvas')).not.toBeNull()
     next()
     expect(
       screen.getByRole('button', { name: /^OUTLINE:/ })
@@ -195,6 +200,9 @@ it.each([
     if (answer === 'flag') {
       correct = choices.getByRole('button', { name: country.flagDescription })
       expect(correct.querySelector('img')).toHaveAttribute('src', country.image)
+      expect(buttons.every((button) => button.querySelector('canvas'))).toBe(
+        true
+      )
       expect(buttons.every((button) => button.textContent === '')).toBe(true)
     } else {
       correct = choices.getByRole('button', {

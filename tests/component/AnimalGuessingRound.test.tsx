@@ -64,7 +64,9 @@ it.each(['teenie', 'princess'] as const)(
     expect(
       screen.queryByText(/Round \d|Clue \d|Pick the right|Who am I/)
     ).not.toBeInTheDocument()
-    const choices = within(screen.getByLabelText('Animal choices'))
+    const choiceGroup = screen.getByLabelText('Animal choices')
+    expect(choiceGroup.querySelector('source')).toBeNull()
+    const choices = within(choiceGroup)
     const wrong = choices
       .getAllByRole('button')
       .find((button) => button.getAttribute('aria-label') !== 'Alpaca')!
@@ -76,6 +78,9 @@ it.each(['teenie', 'princess'] as const)(
     ).toBeInTheDocument()
     expect(props.onComplete).not.toHaveBeenCalled()
     fireEvent.click(choices.getByRole('button', { name: 'Alpaca' }))
+    expect(choiceGroup.querySelector('source')?.srcset).toContain(
+      'alpaca-motion.webp'
+    )
     act(() => vi.advanceTimersByTime(CHOICE_FEEDBACK_TIMING.correctMs))
     expect(
       screen.getByRole('button', { name: /^LOCATION:/ })
@@ -90,6 +95,10 @@ it.each(['teenie', 'princess'] as const)(
   (theme) => {
     const { props } = start('2 Players', theme)
     expect(screen.getByAltText('Alpaca')).toBeInTheDocument()
+    expect(
+      screen.getByAltText('Alpaca').closest('picture')?.querySelector('source')
+        ?.srcset
+    ).toContain('alpaca-motion.webp')
     expect(clueButtons()).toHaveLength(0)
     expect(screen.queryByLabelText('Animal choices')).not.toBeInTheDocument()
     nextClue()
@@ -104,6 +113,10 @@ it.each(['teenie', 'princess'] as const)(
     expect(
       screen.getByRole('button', { name: /^ABILITY:/ }).querySelector('img')
     ).toHaveAttribute('src', expectedAbility.illustration)
+    expect(
+      screen.getByRole('button', { name: /^ABILITY:/ }).querySelector('source')
+        ?.srcset
+    ).toContain(`/${theme}/motion/wool-motion.webp`)
     expect(
       screen.queryByRole('button', { name: 'Next round' })
     ).not.toBeInTheDocument()

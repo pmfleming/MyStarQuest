@@ -14,7 +14,7 @@
   color: inherit;
 }
 
-.training-photo-trigger[aria-expanded='true'] img {
+.training-photo-trigger[aria-expanded='true'] :is(img, canvas) {
   height: clamp(220px, 45vh, 420px) !important;
 }
 

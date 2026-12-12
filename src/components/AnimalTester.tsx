@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import PicturePortrait from './animalTester/PicturePortrait'
+import GamePicture from './ui/GamePicture'
 import { usePictureGestures } from './animalTester/usePictureGestures'
 import {
   useAnimalSession,
@@ -124,7 +125,8 @@ const FactCard = ({
       aria-label={`${fact.label}: ${fact.text}`}
     >
       {fact.illustration ? (
-        <img
+        <GamePicture
+          flag={Boolean(fact.countryClue && fact.label === 'FLAG')}
           data-animal-fact-image
           src={fact.illustration}
           decoding="async"
@@ -218,7 +220,9 @@ const AnimalPortrait = ({
       className="animal-portrait"
       data-continent-map={map ? true : undefined}
     >
-      <img
+      <GamePicture
+        flag={animal.kind === 'country' && !map}
+        enabled={!map && !photo}
         src={map?.locationImage ?? photo?.src ?? animal.image}
         style={
           map ? { backgroundImage: `url("${map.continentImage}")` } : undefined
@@ -405,7 +409,9 @@ function SoloAnswerChoices({
               }}
             >
               {content.image && (
-                <img
+                <GamePicture
+                  flag={choice.kind === 'country' && countryAnswer === 'flag'}
+                  enabled={isCorrect}
                   {...responsiveImage(content.image, '120px')}
                   src={content.image}
                   decoding="async"

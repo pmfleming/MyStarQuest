@@ -7,6 +7,7 @@ import animalsSetIcon from '../assets/global/cat-camel-cow.webp'
 import teenieSetIcon from '../assets/global/teenieping.webp'
 import pokemonSetIcon from '../assets/pokemon/pikachu.webp'
 import { COUNTRY_AND_INSECT_OPTIONS } from '../data/pictureWordSets'
+import GamePicture from './ui/GamePicture'
 import {
   SPELLING_WORD_SETS,
   type SpellingWordSetId,
@@ -134,9 +135,10 @@ const getChoiceButtonStyle = (
 type SpellingPictureProps = {
   animal: SpellingAnimal
   theme: SpellingTheme
+  flag: boolean
 }
 
-const SpellingPicture = ({ animal, theme }: SpellingPictureProps) => (
+const SpellingPicture = ({ animal, theme, flag }: SpellingPictureProps) => (
   <div
     className="relative flex w-full items-center justify-center overflow-hidden"
     style={{
@@ -148,7 +150,8 @@ const SpellingPicture = ({ animal, theme }: SpellingPictureProps) => (
       boxSizing: 'border-box',
     }}
   >
-    <img
+    <GamePicture
+      flag={flag}
       src={animal.image}
       alt={animal.name}
       decoding="async"
@@ -494,7 +497,11 @@ const SpellingTester = ({
           incorrectIcon={getThemeAsset(theme.id, 'quizIncorrectImage')}
           hideAlt
         >
-          <SpellingPicture animal={currentAnimal} theme={theme} />
+          <SpellingPicture
+            animal={currentAnimal}
+            theme={theme}
+            flag={spellingSet === 'countries'}
+          />
           <SpellingWordTiles
             animalName={currentAnimal.name}
             letters={animalLetters}

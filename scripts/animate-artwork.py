@@ -59,7 +59,8 @@ Usage:
     python scripts/animate-artwork.py            # bake everything
     python scripts/animate-artwork.py writing    # bake matching names
     python scripts/animate-artwork.py --review   # also write review sheets
-Writes <name>-motion.webp beside each source.
+Writes <name>-motion.webp beside each source. Use "motionFolder": true
+to put it in a motion/ subfolder when the game enumerates the stills.
 """
 
 import argparse
@@ -263,7 +264,9 @@ def bake(entry):
         frame[..., :3] = np.where(frame[..., 3:] > 0, frame[..., :3] / alpha, 0)
         frames.append(Image.fromarray((np.clip(frame, 0, 1) * 255).round().astype(np.uint8), "RGBA"))
 
-    destination = source.with_name(f"{source.stem}-motion.webp")
+    folder = source.parent / "motion" if entry.get("motionFolder") else source.parent
+    folder.mkdir(exist_ok=True)
+    destination = folder / f"{source.stem}-motion.webp"
     frames[0].save(
         destination,
         save_all=True,

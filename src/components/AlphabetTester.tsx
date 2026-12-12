@@ -7,6 +7,7 @@ import {
   type LetterPosition,
 } from '../data/alphabetProblems'
 import { COUNTRY_AND_INSECT_OPTIONS } from '../data/pictureWordSets'
+import GamePicture from './ui/GamePicture'
 import animalsIcon from '../assets/animals/lion.webp'
 import mixedIcon from '../assets/global/cat-camel-cow.webp'
 import SegmentedChoiceControl from './ui/SegmentedChoiceControl'
@@ -267,7 +268,8 @@ const AlphabetTester = (props: ActivityChoreProps) => {
               animation: isCorrect ? 'pop-in 0.4s ease' : undefined,
             }}
           >
-            <img
+            <GamePicture
+              flag={pictureSet === 'countries'}
               src={currentImage}
               alt={
                 maskedWord

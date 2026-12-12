@@ -15675,6 +15675,2204 @@
           "rotate": [10, 2]
         }
       ]
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/swim.webp",
+      "does": "Paddles through the water with alternating strokes.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [79, 61, 17, 13, -24],
+          "feather": 0.45,
+          "pivot": [70, 62],
+          "rotate": [12, 2]
+        },
+        {
+          "ellipse": [50, 77, 14, 12, 0],
+          "feather": 0.45,
+          "moveY": [2.4, 2]
+        },
+        {
+          "ellipse": [14, 50, 13, 17, 0],
+          "feather": 0.45,
+          "moveY": [-2.1, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/swim.webp",
+      "does": "Kicks up a splash while paddling.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [23, 46, 19, 17, 25],
+          "feather": 0.45,
+          "pivot": [34, 55],
+          "rotate": [10, 2]
+        },
+        {
+          "ellipse": [52, 70, 12, 15, 0],
+          "feather": 0.45,
+          "moveY": [2, 2]
+        },
+        {
+          "ellipse": [78, 66, 14, 15, 0],
+          "feather": 0.45,
+          "moveY": [-2, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/smell.webp",
+      "does": "Takes two little sniffs as the blossom brushes the nose.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [69, 66, 17, 18, 0],
+          "feather": 0.45,
+          "pivot": [64, 84],
+          "rotate": [4, 2]
+        },
+        {
+          "ellipse": [86, 45, 11, 18, 0],
+          "feather": 0.45,
+          "moveY": [-2, 2],
+          "scale": [0.08, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/smell.webp",
+      "does": "Sniffs the rose as the scent rises.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [82, 64, 14, 15, 0],
+          "feather": 0.45,
+          "pivot": [88, 82],
+          "rotate": [5, 2]
+        },
+        {
+          "ellipse": [83, 35, 13, 25, 0],
+          "feather": 0.45,
+          "moveY": [-2.3, 2],
+          "scale": [0.07, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/run.webp",
+      "does": "Runs with the honey pot, swinging the feet in turn.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [34, 81, 18, 13, -20],
+          "feather": 0.45,
+          "pivot": [44, 74],
+          "rotate": [11, 2]
+        },
+        {
+          "ellipse": [69, 86, 17, 13, 30],
+          "feather": 0.45,
+          "pivot": [59, 76],
+          "rotate": [-10, 2]
+        },
+        {
+          "ellipse": [76, 62, 18, 18, 0],
+          "feather": 0.45,
+          "moveY": [1.4, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/run.webp",
+      "does": "Dashes forward with a pumping fist and alternating strides.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [42, 72, 17, 16, 0],
+          "feather": 0.45,
+          "pivot": [52, 66],
+          "rotate": [12, 2]
+        },
+        {
+          "ellipse": [64, 84, 14, 15, 0],
+          "feather": 0.45,
+          "pivot": [59, 75],
+          "rotate": [-10, 2]
+        },
+        {
+          "ellipse": [85, 57, 12, 12, 0],
+          "feather": 0.45,
+          "moveY": [-2, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/climb.webp",
+      "does": "Reaches higher up the tree, then steps up with the lower foot.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [70, 46, 9, 10, 0],
+          "feather": 0.45,
+          "moveY": [
+            [0, 0],
+            [0.32, -2.2],
+            [0.48, -2.2],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [65, 75, 11, 11, 0],
+          "feather": 0.45,
+          "moveY": [
+            [0, 0],
+            [0.26, 0],
+            [0.54, -2.4],
+            [0.86, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/climb.webp",
+      "does": "Climbs the trunk one paw at a time.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [72, 28, 12, 12, 0],
+          "feather": 0.45,
+          "moveY": [
+            [0, 0],
+            [0.32, -2.6],
+            [0.48, -2.6],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [65, 45, 15, 10, 0],
+          "feather": 0.45,
+          "moveY": [
+            [0, 0],
+            [0.26, 0],
+            [0.54, -2.4],
+            [0.86, 0]
+          ]
+        },
+        {
+          "ellipse": [27, 79, 14, 16, 0],
+          "feather": 0.45,
+          "pivot": [34, 68],
+          "rotate": [
+            [0, 0],
+            [0.32, 8],
+            [0.48, 8],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/strong.webp",
+      "does": "Curls the star barbell up and lowers it again.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [0, 36],
+            [19, 36],
+            [28, 49],
+            [69, 55],
+            [79, 39],
+            [100, 39],
+            [100, 69],
+            [80, 68],
+            [68, 61],
+            [30, 58],
+            [19, 65],
+            [0, 65]
+          ],
+          "blendOut": 4,
+          "moveY": [
+            [0, 0],
+            [0.32, -1.5],
+            [0.48, -1.5],
+            [0.85, 0]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.32, -0.8],
+            [0.48, -0.8],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/strong.webp",
+      "does": "Presses the barbell overhead, then brings it back down.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [0, 0],
+            [31, 0],
+            [34, 11],
+            [65, 11],
+            [69, 0],
+            [100, 0],
+            [100, 36],
+            [72, 36],
+            [67, 21],
+            [33, 21],
+            [28, 36],
+            [0, 36]
+          ],
+          "blendOut": 7,
+          "moveY": [
+            [0, 0],
+            [0.32, -2],
+            [0.48, -2],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/pollinate.webp",
+      "does": "Dabs the yellow flower centre as pollen sparkles across to the other bloom.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [36, 67, 13, 10, -30],
+          "feather": 0.45,
+          "pivot": [46, 61],
+          "rotate": [
+            [0, 0],
+            [0.14, 9],
+            [0.29, -9],
+            [0.44, 6.3],
+            [0.59, -3.6],
+            [0.78, 0]
+          ]
+        },
+        {
+          "ellipse": [54, 73, 6, 6, 0],
+          "feather": 0.45,
+          "scale": [
+            [0, 0],
+            [0.35, 0.42],
+            [0.7, 0]
+          ]
+        },
+        {
+          "ellipse": [67, 74, 5, 5, 0],
+          "feather": 0.45,
+          "scale": [
+            [0, 0],
+            [0.53, 0.42],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/pollinate.webp",
+      "does": "Brushes from the daisy to the pink flower.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [42, 61, 16, 13, 0],
+          "feather": 0.45,
+          "pivot": [37, 71],
+          "rotate": [
+            [0, 0],
+            [0.14, 9],
+            [0.29, -9],
+            [0.44, 6.3],
+            [0.59, -3.6],
+            [0.78, 0]
+          ]
+        },
+        {
+          "ellipse": [66, 62, 11, 11, 0],
+          "feather": 0.45,
+          "moveY": [
+            [0, 0],
+            [0.48, -2.2],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/fly.webp",
+      "does": "Flaps both pink wings in time.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [18, 44, 19, 31, -26],
+          "feather": 0.45,
+          "pivot": [34, 61],
+          "rotate": [8, 2]
+        },
+        {
+          "ellipse": [83, 41, 17, 32, 23],
+          "feather": 0.45,
+          "pivot": [71, 57],
+          "rotate": [-8, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/fly.webp",
+      "does": "Leads with a fist while the cape ripples behind.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [21, 39, 22, 18, 0],
+          "feather": 0.45,
+          "pivot": [39, 45],
+          "rotate": [7, 2],
+          "moveY": [1, 1]
+        },
+        {
+          "ellipse": [89, 45, 10, 10, 0],
+          "feather": 0.45,
+          "moveY": [1.5, 1]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/grip.webp",
+      "does": "Swings the feet while holding on to the branch.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [70, 78, 25, 22, -15],
+          "feather": 0.45,
+          "pivot": [57, 61],
+          "rotate": [7, 1]
+        },
+        {
+          "ellipse": [16, 12, 15, 12, 0],
+          "feather": 0.45,
+          "pivot": [26, 6],
+          "rotate": [6, 1]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/grip.webp",
+      "does": "Tilts the long pole in a firm grip.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [8, 2],
+            [16, 2],
+            [35, 49],
+            [47, 93],
+            [40, 94],
+            [24, 59],
+            [20, 46]
+          ],
+          "blendOut": 5,
+          "pivot": [28, 53],
+          "rotate": [
+            [0, 0],
+            [0.32, -3],
+            [0.48, -3],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/echoes.webp",
+      "does": "Sends pink sound waves out to the rock and follows their blue echo back.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [69, 52, 16, 17, 0],
+          "feather": 0.45,
+          "moveX": [
+            [0, 0],
+            [0.28, 2.4],
+            [0.7, 0]
+          ],
+          "scale": [
+            [0, 0],
+            [0.28, 0.08],
+            [0.7, 0]
+          ]
+        },
+        {
+          "ellipse": [64, 73, 18, 12, 0],
+          "feather": 0.45,
+          "moveX": [
+            [0, 0],
+            [0.61, -2.4],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/echoes.webp",
+      "does": "Calls towards the rock and listens for the returning echo.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [71, 43, 17, 20, 0],
+          "feather": 0.45,
+          "moveX": [
+            [0, 0],
+            [0.26, 2.1],
+            [0.7, 0]
+          ]
+        },
+        {
+          "ellipse": [75, 57, 17, 10, 0],
+          "feather": 0.45,
+          "moveX": [
+            [0, 0],
+            [0.59, -2],
+            [0.7, 0]
+          ]
+        },
+        {
+          "ellipse": [12, 40, 9, 16, 0],
+          "feather": 0.45,
+          "moveY": [
+            [0, 0],
+            [0.6, -1.6],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/vision.webp",
+      "does": "Raises the binoculars to look at the star.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [45, 43],
+            [75, 33],
+            [85, 42],
+            [80, 54],
+            [55, 60],
+            [44, 56]
+          ],
+          "blendOut": 7,
+          "moveY": [
+            [0, 0],
+            [0.32, -2.6],
+            [0.48, -2.6],
+            [0.85, 0]
+          ],
+          "pivot": [52, 54],
+          "rotate": [
+            [0, 0],
+            [0.32, -4],
+            [0.48, -4],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [91, 9, 7, 7, 0],
+          "feather": 0.45,
+          "scale": [
+            [0, 0],
+            [0.54, 0.42],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/vision.webp",
+      "does": "Tilts the telescope to scan the sky.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [56, 28],
+            [78, 15],
+            [87, 18],
+            [86, 31],
+            [60, 36]
+          ],
+          "blendOut": 5,
+          "pivot": [58, 30],
+          "rotate": [
+            [0, 0],
+            [0.32, -6],
+            [0.48, -6],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/hear.webp",
+      "does": "Rings the bell twice.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [69, 33],
+            [80, 10],
+            [98, 10],
+            [100, 42],
+            [73, 45]
+          ],
+          "pivot": [87, 19],
+          "rotate": [
+            [0, 0],
+            [0.14, 16],
+            [0.29, -16],
+            [0.44, 11.2],
+            [0.59, -6.4],
+            [0.78, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/hear.webp",
+      "does": "Cups an ear as the sound waves draw closer.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [20, 35, 10, 15, 0],
+          "feather": 0.45,
+          "moveX": [1.6, 2],
+          "scale": [0.08, 2]
+        },
+        {
+          "ellipse": [30, 38, 8, 13, 0],
+          "feather": 0.45,
+          "moveY": [
+            [0, 0],
+            [0.32, -1.5],
+            [0.48, -1.5],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/jump.webp",
+      "does": "Tucks the feet up to clear the striped hurdle.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [9, 0],
+            [89, 0],
+            [89, 65],
+            [70, 69],
+            [44, 68],
+            [18, 57]
+          ],
+          "blendOut": 9,
+          "moveY": [
+            [0, 0],
+            [0.32, -2.2],
+            [0.48, -2.2],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [24, 52, 7, 7, 0],
+          "feather": 0.45,
+          "scale": [
+            [0, 0],
+            [0.35, 0.42],
+            [0.7, 0]
+          ]
+        },
+        {
+          "ellipse": [80, 60, 6, 6, 0],
+          "feather": 0.45,
+          "scale": [
+            [0, 0],
+            [0.55, 0.42],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/jump.webp",
+      "does": "Springs up with both paws raised, then settles.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [14, 0],
+            [89, 0],
+            [91, 53],
+            [51, 83],
+            [35, 80],
+            [37, 58]
+          ],
+          "blendOut": 9,
+          "moveY": [
+            [0, 0],
+            [0.16, 1.3],
+            [0.43, -2.1, "out"],
+            [0.76, 0, "in"],
+            [0.85, 0.7],
+            [1, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/reach.webp",
+      "does": "Extends the grabber up into the leaves.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [52, 60],
+            [76, 11],
+            [90, 13],
+            [84, 29],
+            [62, 64]
+          ],
+          "blendOut": 6,
+          "moveX": [
+            [0, 0],
+            [0.32, 1],
+            [0.48, 1],
+            [0.85, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.32, -2.2],
+            [0.48, -2.2],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [84, 13, 15, 11, 0],
+          "feather": 0.45,
+          "pivot": [79, 7],
+          "rotate": [
+            [0, 0],
+            [0.32, 6],
+            [0.48, 6],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/reach.webp",
+      "does": "Stretches a paw up and gives the leaves a tug.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [74, 17, 17, 16, 0],
+          "feather": 0.45,
+          "moveY": [
+            [0, 0],
+            [0.32, 2.8],
+            [0.48, 2.8],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [34, 73, 15, 16, 0],
+          "feather": 0.45,
+          "pivot": [45, 67],
+          "rotate": [
+            [0, 0],
+            [0.32, 9],
+            [0.48, 9],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/dig.webp",
+      "does": "Pushes the shovel into the soil and lifts a scoop.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [28, 58],
+            [38, 54],
+            [71, 79],
+            [64, 87],
+            [44, 74],
+            [31, 66]
+          ],
+          "blendOut": 6,
+          "pivot": [35, 61],
+          "rotate": [
+            [0, 0],
+            [0.16, 1.5],
+            [0.37, -6],
+            [0.54, -4.5],
+            [0.85, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.16, 0.25],
+            [0.37, -1],
+            [0.54, -0.75],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/dig.webp",
+      "does": "Scrapes the dirt with alternating paws.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [46, 69, 13, 14, 0],
+          "feather": 0.45,
+          "moveY": [2.2, 2],
+          "moveX": [-1, 2]
+        },
+        {
+          "ellipse": [69, 74, 12, 14, 0],
+          "feather": 0.45,
+          "moveY": [-2.2, 2],
+          "moveX": [1, 2]
+        },
+        {
+          "ellipse": [85, 64, 11, 17, 0],
+          "feather": 0.45,
+          "moveY": [-2.3, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/spray.webp",
+      "does": "Pumps the spray bottle, sending a puff of mist forward.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [60, 63, 10, 10, 0],
+          "feather": 0.45,
+          "moveY": [1.6, 2],
+          "press": true
+        },
+        {
+          "ellipse": [80, 61, 17, 12, 0],
+          "feather": 0.45,
+          "moveX": [2.2, 2],
+          "scale": [0.1, 2],
+          "press": true
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/spray.webp",
+      "does": "Presses the atomizer twice as the pink mist expands.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [71, 36, 9, 10, 0],
+          "feather": 0.45,
+          "moveY": [1.5, 2],
+          "press": true
+        },
+        {
+          "ellipse": [87, 29, 14, 16, 0],
+          "feather": 0.45,
+          "scale": [0.13, 2],
+          "moveX": [1, 2],
+          "press": true
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-mode-icons/learn.webp",
+      "does": "The owl dips its head to read while the stars twinkle.",
+      "motionFolder": true,
+      "size": 192,
+      "parts": [
+        {
+          "polygon": [
+            [21, 5],
+            [68, 4],
+            [76, 37],
+            [61, 49],
+            [35, 49],
+            [24, 42]
+          ],
+          "blendOut": 7,
+          "pivot": [50, 49],
+          "scaleY": [
+            [0, 0],
+            [0.32, -0.045],
+            [0.48, -0.045],
+            [0.85, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.32, 1],
+            [0.48, 1],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [82, 29, 6, 6, 0],
+          "feather": 0.45,
+          "scale": [
+            [0, 0],
+            [0.35, 0.42],
+            [0.7, 0]
+          ]
+        },
+        {
+          "ellipse": [20, 58, 5, 5, 0],
+          "feather": 0.45,
+          "scale": [
+            [0, 0],
+            [0.55, 0.42],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-mode-icons/one-player.webp",
+      "does": "The fox peers through the magnifier and flicks its tail.",
+      "motionFolder": true,
+      "size": 192,
+      "parts": [
+        {
+          "polygon": [
+            [19, 38],
+            [32, 36],
+            [37, 44],
+            [34, 58],
+            [32, 68],
+            [23, 67]
+          ],
+          "blendOut": 5,
+          "pivot": [28, 63],
+          "rotate": [
+            [0, 0],
+            [0.32, -5],
+            [0.48, -5],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [75, 72, 16, 19, 0],
+          "feather": 0.45,
+          "pivot": [66, 79],
+          "rotate": [
+            [0, 0],
+            [0.14, 7],
+            [0.29, -7],
+            [0.44, 4.8999999999999995],
+            [0.59, -2.8000000000000003],
+            [0.78, 0]
+          ]
+        },
+        {
+          "ellipse": [81, 39, 6, 6, 0],
+          "feather": 0.45,
+          "scale": [
+            [0, 0],
+            [0.35, 0.42],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-mode-icons/two-players.webp",
+      "does": "The rabbit gestures as the question mark tips towards the raccoon.",
+      "motionFolder": true,
+      "size": 192,
+      "parts": [
+        {
+          "ellipse": [45, 59, 7, 9, 0],
+          "feather": 0.45,
+          "pivot": [42, 64],
+          "rotate": [
+            [0, 0],
+            [0.14, 10],
+            [0.29, -10],
+            [0.44, 7],
+            [0.59, -4],
+            [0.78, 0]
+          ]
+        },
+        {
+          "polygon": [
+            [41, 10],
+            [55, 10],
+            [55, 31],
+            [45, 31],
+            [41, 22]
+          ],
+          "pivot": [48, 30],
+          "rotate": [
+            [0, 0],
+            [0.32, 9],
+            [0.48, 9],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/creature-mode-icons/dinosaurs/learn.webp",
+      "does": "The little triceratops leans down to read the open book.",
+      "motionFolder": true,
+      "size": 192,
+      "parts": [
+        {
+          "polygon": [
+            [8, 0],
+            [90, 0],
+            [79, 40],
+            [57, 54],
+            [41, 54],
+            [16, 39]
+          ],
+          "blendOut": 6,
+          "pivot": [50, 54],
+          "scaleY": [
+            [0, 0],
+            [0.32, -0.05],
+            [0.48, -0.05],
+            [0.85, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.32, 0.7],
+            [0.48, 0.7],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/creature-mode-icons/dinosaurs/one-player.webp",
+      "does": "The dinosaur tilts its magnifying glass to inspect the clue.",
+      "motionFolder": true,
+      "size": 192,
+      "parts": [
+        {
+          "polygon": [
+            [31, 9],
+            [56, 7],
+            [64, 27],
+            [56, 44],
+            [63, 59],
+            [54, 63],
+            [49, 45],
+            [31, 39]
+          ],
+          "blendOut": 6,
+          "pivot": [56, 48],
+          "rotate": [
+            [0, 0],
+            [0.32, -4],
+            [0.48, -4],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/creature-mode-icons/dinosaurs/two-players.webp",
+      "does": "The two dinosaurs wag their tails in turn.",
+      "motionFolder": true,
+      "size": 192,
+      "parts": [
+        {
+          "ellipse": [6, 76, 8, 19, 0],
+          "feather": 0.45,
+          "pivot": [11, 80],
+          "rotate": [
+            [0, 0],
+            [0.24, 9],
+            [0.7, 0]
+          ]
+        },
+        {
+          "ellipse": [90, 72, 11, 17, 0],
+          "feather": 0.45,
+          "pivot": [82, 76],
+          "rotate": [
+            [0, 0],
+            [0.54, -11],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/creature-mode-icons/insects/learn.webp",
+      "does": "The reading bee flutters its wings above the book.",
+      "motionFolder": true,
+      "size": 192,
+      "parts": [
+        {
+          "ellipse": [79, 35, 20, 19, 0],
+          "feather": 0.36,
+          "pivot": [63, 46],
+          "scaleX": [0.08, 2],
+          "rotate": [2, 2]
+        },
+        {
+          "ellipse": [22, 21, 15, 12, 0],
+          "feather": 0.45,
+          "pivot": [32, 28],
+          "rotate": [6, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/creature-mode-icons/insects/one-player.webp",
+      "does": "The ladybird lifts its magnifier and wiggles an antenna.",
+      "motionFolder": true,
+      "size": 192,
+      "parts": [
+        {
+          "ellipse": [24, 49, 15, 16, 0],
+          "feather": 0.45,
+          "moveY": [
+            [0, 0],
+            [0.32, -1.9],
+            [0.48, -1.9],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [38, 25, 11, 12, 0],
+          "feather": 0.45,
+          "pivot": [44, 34],
+          "rotate": [
+            [0, 0],
+            [0.14, 9],
+            [0.29, -9],
+            [0.44, 6.3],
+            [0.59, -3.6],
+            [0.78, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/creature-mode-icons/insects/two-players.webp",
+      "does": "The bee and ladybird lean in as the question mark bobs.",
+      "motionFolder": true,
+      "size": 192,
+      "parts": [
+        {
+          "polygon": [
+            [45, 10],
+            [64, 10],
+            [64, 27],
+            [60, 31],
+            [59, 39],
+            [50, 39],
+            [49, 30],
+            [45, 29]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.32, -3],
+            [0.48, -3],
+            [0.85, 0]
+          ],
+          "pivot": [54, 24],
+          "rotate": [
+            [0, 0],
+            [0.32, 6],
+            [0.48, 6],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [28, 29, 12, 10, 0],
+          "feather": 0.45,
+          "pivot": [35, 38],
+          "rotate": [
+            [0, 0],
+            [0.14, 7],
+            [0.29, -7],
+            [0.44, 4.8999999999999995],
+            [0.59, -2.8000000000000003],
+            [0.78, 0]
+          ]
+        },
+        {
+          "ellipse": [69, 40, 9, 13, -8],
+          "feather": 0.45,
+          "pivot": [70, 44],
+          "rotate": [
+            [0, 0],
+            [0.14, -6],
+            [0.29, 6],
+            [0.44, -4.199999999999999],
+            [0.59, 2.4000000000000004],
+            [0.78, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/creature-mode-icons/teeniepings/one-player.webp",
+      "does": "The pink character tilts the magnifier over one eye.",
+      "motionFolder": true,
+      "size": 192,
+      "parts": [
+        {
+          "polygon": [
+            [55, 32],
+            [72, 31],
+            [80, 40],
+            [77, 53],
+            [70, 55],
+            [75, 64],
+            [70, 66],
+            [64, 56],
+            [55, 52]
+          ],
+          "blendOut": 6,
+          "pivot": [72, 60],
+          "rotate": [
+            [0, 0],
+            [0.32, -4],
+            [0.48, -4],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/creature-mode-icons/teeniepings/two-players.webp",
+      "does": "The floating question mark tilts between the two friends.",
+      "motionFolder": true,
+      "size": 192,
+      "parts": [
+        {
+          "polygon": [
+            [42, 9],
+            [59, 9],
+            [59, 28],
+            [49, 33],
+            [43, 26]
+          ],
+          "pivot": [49, 29],
+          "rotate": [
+            [0, 0],
+            [0.14, 10],
+            [0.29, -10],
+            [0.44, 7],
+            [0.59, -4],
+            [0.78, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.32, -2],
+            [0.48, -2],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [91, 70, 9, 20, 0],
+          "feather": 0.45,
+          "pivot": [91, 54],
+          "rotate": [
+            [0, 0],
+            [0.32, -6],
+            [0.48, -6],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/punirunes/Airun.webp",
+      "does": "Airun perks up one ear and then the other.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [71, 13, 16, 15, 0],
+          "feather": 0.45,
+          "pivot": [72, 22],
+          "rotate": [
+            [0, 0],
+            [0.25, 9],
+            [0.7, 0]
+          ]
+        },
+        {
+          "ellipse": [19, 26, 17, 14, 0],
+          "feather": 0.45,
+          "pivot": [26, 26],
+          "rotate": [
+            [0, 0],
+            [0.55, -8],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/punirunes/Pikarun.webp",
+      "does": "Pikarun tilts the little blue book to read it.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [20, 75],
+            [35, 66],
+            [48, 75],
+            [43, 90],
+            [34, 91],
+            [20, 83]
+          ],
+          "blendOut": 6,
+          "pivot": [39, 77],
+          "rotate": [
+            [0, 0],
+            [0.32, 9],
+            [0.48, 9],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/punirunes/Ranrun.webp",
+      "does": "The two friends take turns giving a little bow.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [28, 51, 25, 24, 0],
+          "feather": 0.3,
+          "pivot": [31, 66],
+          "scaleY": [
+            [0, 0],
+            [0.23, -0.075],
+            [0.7, 0]
+          ]
+        },
+        {
+          "ellipse": [70, 51, 24, 24, 0],
+          "feather": 0.3,
+          "pivot": [69, 66],
+          "scaleY": [
+            [0, 0],
+            [0.54, -0.075],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-locations/europe.webp",
+      "does": "The globe turns a little on its stand and the stars flash.",
+      "motionFolder": true,
+      "size": 192,
+      "parts": [
+        {
+          "ellipse": [52, 43, 32, 31, 0],
+          "feather": 0.25,
+          "rotate": [
+            [0, 0],
+            [0.32, 7],
+            [0.48, 7],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [21, 19, 6, 6, 0],
+          "feather": 0.45,
+          "scale": [
+            [0, 0],
+            [0.35, 0.42],
+            [0.7, 0]
+          ]
+        },
+        {
+          "ellipse": [84, 62, 7, 7, 0],
+          "feather": 0.45,
+          "scale": [
+            [0, 0],
+            [0.54, 0.42],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animals/lion.webp",
+      "does": "The lion swishes the tuft at the end of its tail.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [29, 77, 10, 12, 0],
+          "feather": 0.45,
+          "pivot": [30, 85],
+          "rotate": [
+            [0, 0],
+            [0.14, 14],
+            [0.29, -14],
+            [0.44, 9.799999999999999],
+            [0.59, -5.6000000000000005],
+            [0.78, 0]
+          ]
+        },
+        {
+          "ellipse": [85, 26, 6, 6, 0],
+          "feather": 0.45,
+          "scale": [
+            [0, 0],
+            [0.45, 0.42],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animals/butterfly.webp",
+      "does": "The butterfly draws both pairs of wings in and opens them again.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [22, 51, 24, 51, 0],
+          "feather": 0.25,
+          "pivot": [43, 53],
+          "scaleX": [-0.1, 2],
+          "press": true
+        },
+        {
+          "ellipse": [77, 53, 24, 51, 0],
+          "feather": 0.25,
+          "pivot": [58, 53],
+          "scaleX": [-0.1, 2],
+          "press": true
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/dinosaurs/cartoon/tyrannosaurus.webp",
+      "does": "The tyrannosaurus opens its lower jaw and swings its tail.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [22, 53, 20, 12, 0],
+          "feather": 0.45,
+          "pivot": [39, 45],
+          "rotate": [
+            [0, 0],
+            [0.32, -7],
+            [0.48, -7],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [83, 65, 17, 14, 0],
+          "feather": 0.45,
+          "pivot": [71, 65],
+          "rotate": [
+            [0, 0],
+            [0.32, -9],
+            [0.48, -9],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/teenie/heart.webp",
+      "does": "Lifts the golden heart mirror and gives it a little wave.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [66, 53],
+            [78, 31],
+            [91, 31],
+            [97, 41],
+            [91, 53],
+            [74, 61]
+          ],
+          "blendOut": 5,
+          "pivot": [71, 54],
+          "rotate": [
+            [0, 0],
+            [0.14, 6],
+            [0.29, -6],
+            [0.44, 4.199999999999999],
+            [0.59, -2.4000000000000004],
+            [0.78, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animals/elephant.webp",
+      "does": "The elephant curls the tip of its trunk and flaps an ear.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [19, 36, 13, 14, 0],
+          "feather": 0.45,
+          "pivot": [20, 44],
+          "rotate": [
+            [0, 0],
+            [0.14, 11],
+            [0.29, -11],
+            [0.44, 7.699999999999999],
+            [0.59, -4.4],
+            [0.78, 0]
+          ]
+        },
+        {
+          "ellipse": [80, 39, 17, 21, 0],
+          "feather": 0.45,
+          "pivot": [70, 45],
+          "rotate": [
+            [0, 0],
+            [0.32, -6],
+            [0.48, -6],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animals/dog.webp",
+      "does": "The puppy wags its white-tipped tail.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [76, 68, 10, 15, 0],
+          "feather": 0.45,
+          "pivot": [71, 79],
+          "rotate": [13, 3]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animals/cat.webp",
+      "does": "The kitten flicks its tail, then twitches an ear.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [27, 72, 10, 15, 0],
+          "feather": 0.45,
+          "pivot": [31, 81],
+          "rotate": [
+            [0, 0],
+            [0.14, -13],
+            [0.29, 13],
+            [0.44, -9.1],
+            [0.59, 5.2],
+            [0.78, 0]
+          ]
+        },
+        {
+          "ellipse": [64, 15, 11, 11, 0],
+          "feather": 0.45,
+          "pivot": [63, 21],
+          "rotate": [
+            [0, 0],
+            [0.58, 8],
+            [0.7, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animals/rabbit.webp",
+      "does": "The rabbit swivels its ears towards a sound.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [34, 21, 13, 18, -27],
+          "feather": 0.45,
+          "pivot": [40, 33],
+          "rotate": [
+            [0, 0],
+            [0.14, -9],
+            [0.29, 9],
+            [0.44, -6.3],
+            [0.59, 3.6],
+            [0.78, 0]
+          ]
+        },
+        {
+          "ellipse": [64, 17, 12, 17, 19],
+          "feather": 0.45,
+          "pivot": [60, 30],
+          "rotate": [
+            [0, 0],
+            [0.32, 8],
+            [0.48, 8],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animals/anteater.webp",
+      "does": "The anteater dips its snout towards the anthill.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [85, 56, 13, 18, -27],
+          "feather": 0.45,
+          "pivot": [76, 45],
+          "rotate": [
+            [0, 0],
+            [0.32, 6],
+            [0.48, 6],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [92, 71, 5, 7, 0],
+          "feather": 0.45,
+          "scaleY": [0.22, 2],
+          "pivot": [92, 67]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animals/axolotl.webp",
+      "does": "The axolotl sweeps its tail from side to side and fans its gills.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [22, 44, 24, 16, 18],
+          "feather": 0.45,
+          "pivot": [39, 50],
+          "rotate": [9, 1]
+        },
+        {
+          "ellipse": [45, 31, 13, 16, -24],
+          "feather": 0.45,
+          "pivot": [51, 48],
+          "rotate": [5, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animals/chameleon.webp",
+      "does": "The chameleon draws its tongue and the fly towards its mouth.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [65, 39],
+            [89, 30],
+            [99, 21],
+            [100, 39],
+            [75, 43],
+            [64, 43]
+          ],
+          "blendOut": 5,
+          "pivot": [65, 40],
+          "scaleX": [
+            [0, 0],
+            [0.32, -0.14],
+            [0.48, -0.14],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animals/jellyfish.webp",
+      "does": "The jellyfish contracts its bell and lets the trailing arms drift.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [50, 29, 49, 26, 0],
+          "feather": 0.32,
+          "pivot": [50, 43],
+          "scaleX": [
+            [0, 0],
+            [0.32, -0.06],
+            [0.48, -0.06],
+            [0.85, 0]
+          ],
+          "scaleY": [
+            [0, 0],
+            [0.32, 0.085],
+            [0.48, 0.085],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [51, 72, 34, 25, 0],
+          "feather": 0.45,
+          "pivot": [52, 50],
+          "rotate": [4, 1]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/insects/portraits/bumblebee.webp",
+      "does": "The bumblebee beats its two visible wings.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [73, 30, 24, 19, -20],
+          "feather": 0.35,
+          "pivot": [55, 43],
+          "scaleY": [0.12, 3],
+          "rotate": [4, 3]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/insects/portraits/firefly.webp",
+      "does": "The firefly pulses its yellow lantern and waves an antenna.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [81, 66, 14, 8, 0],
+          "feather": 0.45,
+          "scale": [0.12, 2]
+        },
+        {
+          "ellipse": [22, 24, 16, 15, 0],
+          "feather": 0.45,
+          "pivot": [31, 34],
+          "rotate": [6, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/dinosaurs/cartoon/triceratops.webp",
+      "does": "The triceratops dips its three horns and flicks its tail.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [12, 0],
+            [55, 0],
+            [59, 39],
+            [41, 61],
+            [19, 58],
+            [10, 36]
+          ],
+          "blendOut": 8,
+          "pivot": [46, 45],
+          "rotate": [
+            [0, 0],
+            [0.32, -5],
+            [0.48, -5],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [84, 65, 9, 11, 0],
+          "feather": 0.45,
+          "pivot": [79, 67],
+          "rotate": [
+            [0, 0],
+            [0.14, -10],
+            [0.29, 10],
+            [0.44, -7],
+            [0.59, 4],
+            [0.78, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/dinosaurs/cartoon/stegosaurus.webp",
+      "does": "The stegosaurus sweeps its spiked tail.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [81, 71, 19, 17, 0],
+          "feather": 0.45,
+          "pivot": [69, 76],
+          "rotate": [
+            [0, 0],
+            [0.32, -10],
+            [0.48, -10],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/teenie/allmine.webp",
+      "does": "Allmineping swings the picnic basket.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [72, 72],
+            [92, 68],
+            [100, 73],
+            [100, 94],
+            [75, 95]
+          ],
+          "blendOut": 6,
+          "pivot": [76, 81],
+          "rotate": [
+            [0, 0],
+            [0.32, -7],
+            [0.48, -7],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/teenie/allure.webp",
+      "does": "Allureping rocks the pink hourglass.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "polygon": [
+            [67, 76],
+            [78, 62],
+            [92, 70],
+            [80, 88]
+          ],
+          "blendOut": 6,
+          "pivot": [74, 74],
+          "rotate": [
+            [0, 0],
+            [0.14, 9],
+            [0.29, -9],
+            [0.44, 6.3],
+            [0.59, -3.6],
+            [0.78, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/teenie/magic/heart.webp",
+      "does": "The magic heart mirror sparkles as the little fairy rises.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [37, 36, 9, 9, 0],
+          "feather": 0.45,
+          "scale": [
+            [0, 0],
+            [0.35, 0.42],
+            [0.7, 0]
+          ]
+        },
+        {
+          "ellipse": [22, 65, 18, 27, 0],
+          "feather": 0.45,
+          "moveY": [
+            [0, 0],
+            [0.32, -2.2],
+            [0.48, -2.2],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/teenie/prop/heart.webp",
+      "does": "Tilts the heart mirror by its golden handle.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [57, 44, 54, 47, 0],
+          "feather": 0.23,
+          "pivot": [39, 60],
+          "rotate": [
+            [0, 0],
+            [0.32, 3],
+            [0.48, 3],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animals/alpaca.webp",
+      "does": "The alpaca swivels its ears and swishes its fluffy tail.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [31, 9, 9, 11, 0],
+          "feather": 0.45,
+          "pivot": [34, 14],
+          "rotate": [
+            [0, 0],
+            [0.14, -9],
+            [0.29, 9],
+            [0.44, -6.3],
+            [0.59, 3.6],
+            [0.78, 0]
+          ]
+        },
+        {
+          "ellipse": [70, 56, 10, 12, 0],
+          "feather": 0.45,
+          "pivot": [66, 59],
+          "rotate": [10, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animals/ant.webp",
+      "does": "The ant feels around with its two antennae.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [23, 18, 14, 13, 30],
+          "feather": 0.45,
+          "pivot": [32, 25],
+          "rotate": [8, 2]
+        },
+        {
+          "ellipse": [55, 15, 12, 16, 27],
+          "feather": 0.45,
+          "pivot": [46, 24],
+          "rotate": [-8, 2]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/wool.webp",
+      "does": "Tugs the woolly scarf and rocks the fluffy bundle.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [74, 68, 23, 22, 0],
+          "feather": 0.45,
+          "pivot": [63, 68],
+          "rotate": [
+            [0, 0],
+            [0.32, 5],
+            [0.48, 5],
+            [0.85, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.32, -2],
+            [0.48, -2],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [22, 76, 15, 11, 0],
+          "feather": 0.45,
+          "moveX": [
+            [0, 0],
+            [0.32, -2],
+            [0.48, -2],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/wool.webp",
+      "does": "Gives the wool a squeeze as the loose end swings.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [41, 58, 12, 13, 0],
+          "feather": 0.45,
+          "moveX": [
+            [0, 0],
+            [0.32, 2],
+            [0.48, 2],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [77, 71, 9, 20, 0],
+          "feather": 0.45,
+          "pivot": [73, 55],
+          "rotate": [
+            [0, 0],
+            [0.14, 7],
+            [0.29, -7],
+            [0.44, 4.8999999999999995],
+            [0.59, -2.8000000000000003],
+            [0.78, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/bite.webp",
+      "does": "Lifts the bitten apple back towards the mouth.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [67, 66, 21, 19, 0],
+          "feather": 0.45,
+          "moveX": [
+            [0, 0],
+            [0.32, -2.2],
+            [0.48, -2.2],
+            [0.85, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.32, -2],
+            [0.48, -2],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/bite.webp",
+      "does": "Bites down on the split log and tugs the two halves apart.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [31, 53, 19, 14, 0],
+          "feather": 0.45,
+          "moveX": [
+            [0, 0],
+            [0.32, -1.9],
+            [0.48, -1.9],
+            [0.85, 0]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.32, -3],
+            [0.48, -3],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [70, 49, 17, 14, 0],
+          "feather": 0.45,
+          "moveX": [
+            [0, 0],
+            [0.32, 1.9],
+            [0.48, 1.9],
+            [0.85, 0]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.32, 3],
+            [0.48, 3],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/teenie/roar.webp",
+      "does": "Roars as the three golden sound rays fan out.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [53, 55, 9, 10, 0],
+          "feather": 0.45,
+          "scaleY": [
+            [0, 0],
+            [0.32, 0.12],
+            [0.48, 0.12],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [85, 51, 13, 22, 0],
+          "feather": 0.45,
+          "moveX": [
+            [0, 0],
+            [0.32, 1.7],
+            [0.48, 1.7],
+            [0.85, 0]
+          ],
+          "scaleY": [
+            [0, 0],
+            [0.32, 0.09],
+            [0.48, 0.09],
+            [0.85, 0]
+          ]
+        }
+      ],
+      "quality": 80
+    },
+    {
+      "source": "src/assets/animal-abilities-generic/princess/roar.webp",
+      "does": "Opens wide and sends rings of sound out to either side.",
+      "motionFolder": true,
+      "size": 288,
+      "parts": [
+        {
+          "ellipse": [51, 36, 11, 10, 0],
+          "feather": 0.45,
+          "scaleY": [
+            [0, 0],
+            [0.32, 0.13],
+            [0.48, 0.13],
+            [0.85, 0]
+          ]
+        },
+        {
+          "ellipse": [15, 41, 14, 31, 0],
+          "feather": 0.45,
+          "moveX": [-1.6, 2]
+        },
+        {
+          "ellipse": [87, 38, 12, 32, 0],
+          "feather": 0.45,
+          "moveX": [1.6, 2]
+        }
+      ],
+      "quality": 80
     }
   ]
 }
