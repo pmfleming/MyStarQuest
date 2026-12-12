@@ -1,3 +1,4 @@
+import MotionImage from './ui/MotionImage'
 import CalendarActivityHistory from './CalendarActivityHistory'
 import { historyIcon } from '../ui/calendarHistoryAssets'
 import { useCalendarHistory } from '../hooks/useCalendarHistory'
@@ -170,7 +171,8 @@ function CalendarDateCell({
           aria-hidden="true"
         />
       )}
-      <img
+      <MotionImage
+        enabled={isSelected && !isSchool && !illustrated}
         {...responsiveImage(icon, dateArtworkSizes(period, isSelected))}
         src={icon}
         alt={alt}

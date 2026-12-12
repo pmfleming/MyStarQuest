@@ -1,3 +1,4 @@
+import MotionImage from './MotionImage'
 import { ActionFeedback, type ActionFeedbackState } from './ActionFeedback'
 import type { CSSProperties, ReactNode } from 'react'
 import type { Theme } from '../../contexts/ThemeContext'
@@ -148,7 +149,8 @@ const ActivityResultBar = ({
         const overlap = getStatusIconOverlap(results.length)
 
         return (
-          <img
+          <MotionImage
+            enabled={isLatest}
             decoding="async"
             key={`result-${index}`}
             {...responsiveImage(

@@ -142,7 +142,11 @@ const createEatingPrimaryAction = (
   const action = createPresetDinnerPrimaryAction<UnifiedChoreItem>({
     stage,
     isTimerRunning: isActive,
-    icon: <ActionImage src={eatingActionIcon(deps, isActive, isFinished)} />,
+    icon: (
+      <ActionImage
+        src={eatingActionIcon(deps, isActive, isFinished, isCoolingDown)}
+      />
+    ),
     disabled: isActive && isCoolingDown,
     onReset: (selected) => deps.onReset?.(selected),
     onBite: (selected) => deps.onApplyBite?.(selected),
@@ -157,10 +161,18 @@ const createEatingPrimaryAction = (
 const eatingActionIcon = (
   deps: UnifiedChoreDeps,
   isActive: boolean,
-  isFinished: boolean
+  isFinished: boolean,
+  isCoolingDown: boolean
 ) => {
   if (isFinished) return getThemeAsset(deps.theme.id, 'plateImage')
   if (hasIllustratedTheme(deps.theme.id) && isActive) {
+    if (
+      isCoolingDown &&
+      deps.theme.id === 'teenie' &&
+      deps.mealPeriod === 'dinner'
+    ) {
+      return getThemeAsset(deps.theme.id, 'biteIcon')
+    }
     return deps.activeMealIcon ?? getThemeAsset(deps.theme.id, 'biteIcon')
   }
   return getPresetChoreOverviewImage('eating', deps.theme.id, deps.mealPeriod)

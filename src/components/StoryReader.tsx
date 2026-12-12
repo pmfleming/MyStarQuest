@@ -1,3 +1,4 @@
+import MotionImage from './ui/MotionImage'
 import {
   useEffect,
   useRef,
@@ -165,7 +166,8 @@ export default function StoryReader({
             disabled={page === limit}
             onClick={() => turn(step)}
           >
-            <img
+            <MotionImage
+              enabled={page !== limit}
               decoding="async"
               src={getThemeAsset(theme.id, 'storyPageIcon')}
               alt=""
@@ -222,7 +224,7 @@ export default function StoryReader({
             aria-label="Return to tests"
             title="Return to tests"
           >
-            <img
+            <MotionImage
               decoding="async"
               src={getThemeAsset(theme.id, 'storyReturnIcon')}
               alt=""

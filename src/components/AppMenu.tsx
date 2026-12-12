@@ -1,3 +1,4 @@
+import MotionImage from './ui/MotionImage'
 import { useDataScope } from '../sharing/ChildAccessContext'
 import {
   useContext,
@@ -269,7 +270,7 @@ const MenuSheet = ({
           }}
         >
           {getThemeAsset(theme.id, 'exitIcon') ? (
-            <img
+            <MotionImage
               decoding="async"
               {...responsiveImage(getThemeAsset(theme.id, 'exitIcon'), '36px')}
               src={getThemeAsset(theme.id, 'exitIcon')}

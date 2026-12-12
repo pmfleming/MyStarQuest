@@ -7,7 +7,7 @@
 const artwork = import.meta.glob<string>(
   [
     '../assets/themes/**/*.webp',
-    '../assets/teenie/{ballet,gift}*.webp',
+    '../assets/teenie/{ballet,gift,NoNo,OkeyDokey,lucky}*.webp',
     '../assets/country-mode-icons/*/*.webp',
   ],
   { eager: true, query: '?url', import: 'default' }

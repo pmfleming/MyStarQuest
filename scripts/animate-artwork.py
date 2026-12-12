@@ -27,6 +27,10 @@ surroundings, and the unchanged cut-out is moved over the top:
 
 (An ellipse with "layer": true is cut out the same way.)
 
+For a hand or prop that stays attached, set "blendOut" on a polygon to
+fade its motion into the surrounding picture over that percentage of the
+image size. This keeps the outlined area rigid without cutting a hole.
+
 A movement can also be keyframed, so an action has a beginning, a middle
 and an end (wind up, act, overshoot, settle) instead of a plain sway:
 
@@ -185,7 +189,13 @@ def bake(entry):
             ImageDraw.Draw(mask).polygon(outline, fill=255)
             # A hard edge: at rest the cut-out and the picture behind it fit back together exactly.
             mask = (np.asarray(mask.resize((width, height), Image.BOX), dtype=np.float32)[..., None] >= 128).astype(np.float32)
-            layers.append((part, mask))
+            if part.get("blendOut"):
+                reach = part["blendOut"] / 100 * max(width, height)
+                distance = distance_transform_edt(mask[..., 0] == 0)
+                weight = smoothstep(1 - distance / reach).astype(np.float32)
+                parts.append((part, weight))
+            else:
+                layers.append((part, mask))
             continue
         cx, cy, rx, ry, turn = part["ellipse"]
         cos, sin = math.cos(math.radians(turn)), math.sin(math.radians(turn))

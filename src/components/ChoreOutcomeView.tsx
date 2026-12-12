@@ -1,3 +1,4 @@
+import MotionImage from './ui/MotionImage'
 import { useTheme } from '../contexts/ThemeContext'
 import { getThemeAsset } from '../ui/themeAssets'
 import { uiTokens } from '../tokens'
@@ -37,7 +38,7 @@ const ChoreOutcomeView = ({
       aria-live="polite"
       aria-label={announcement}
     >
-      <img
+      <MotionImage
         decoding="async"
         src={
           imageSrc ??

@@ -1,3 +1,4 @@
+import MotionImage from './MotionImage'
 import { getActionButtonState } from './actionButtonState'
 import {
   useEffect,
@@ -208,7 +209,7 @@ export const StandardActionButtons = <T,>({
           key: 'confirm',
           ariaLabel: utility.confirmLabel,
           icon: (
-            <img
+            <MotionImage
               decoding="async"
               {...responsiveImage(
                 getThemeAsset(theme.id, 'confirmExitImage'),
@@ -227,7 +228,7 @@ export const StandardActionButtons = <T,>({
           key: 'cancel',
           ariaLabel: utility.cancelLabel,
           icon: (
-            <img
+            <MotionImage
               decoding="async"
               {...responsiveImage(
                 getThemeAsset(theme.id, 'continueActivityImage'),

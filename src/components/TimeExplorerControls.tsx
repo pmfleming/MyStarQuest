@@ -1,3 +1,4 @@
+import MotionImage from './ui/MotionImage'
 import type { Theme } from '../contexts/ThemeContext'
 import { AsyncButton } from './ui/AsyncButton'
 import { getFloatingSurfaceStyle, uiTokens } from '../tokens'
@@ -65,7 +66,7 @@ export default function TimeExplorerControls({
     if (kind === 'globe') {
       return (
         <span className="relative block h-16 w-16 max-w-full shrink-0">
-          <img
+          <MotionImage
             decoding="async"
             {...responsiveImage(
               theme.id === 'teenie' ? teenieGlobeIcon : globeIcon,
@@ -189,7 +190,7 @@ export default function TimeExplorerControls({
             color: theme.colors.primary,
           }}
         >
-          <img
+          <MotionImage
             decoding="async"
             {...responsiveImage(getThemeAsset(theme.id, 'nowIcon'), '56px')}
             src={getThemeAsset(theme.id, 'nowIcon')}

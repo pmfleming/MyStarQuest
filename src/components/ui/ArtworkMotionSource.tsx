@@ -7,6 +7,11 @@ import { motionArtworkSrc } from '../../ui/motionArtwork'
 export default function ArtworkMotionSource({ src }: { src?: string }) {
   const motion = motionArtworkSrc(src)
   return motion ? (
-    <source media="(prefers-reduced-motion: no-preference)" srcSet={motion} />
+    // A picture with display: contents must only contribute the img to flex/grid.
+    <source
+      hidden
+      media="(prefers-reduced-motion: no-preference)"
+      srcSet={motion}
+    />
   ) : null
 }

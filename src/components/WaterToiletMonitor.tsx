@@ -1,3 +1,4 @@
+import MotionImage from './ui/MotionImage'
 import { AsyncButton } from './ui/AsyncButton'
 import StarDisplay from './ui/StarDisplay'
 import { getMonitorTile } from '../ui/waterToiletAssets'
@@ -87,7 +88,7 @@ const WaterToiletMonitor = ({
             style={tileStyle}
           >
             {image ? (
-              <img
+              <MotionImage
                 decoding="async"
                 src={image}
                 alt={label}

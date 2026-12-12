@@ -24,9 +24,11 @@ const chore: ChoreWithEphemeral = {
 export default function MealChoreFixture({
   themeId = 'teenie',
   timeZone = 'Europe/London',
+  cooldownEndsAt,
 }: {
   themeId?: 'teenie' | 'princess'
   timeZone?: string
+  cooldownEndsAt?: number
 }) {
   const theme = themes[themeId]
   const mealPeriod = useMealPeriod(timeZone)
@@ -37,7 +39,8 @@ export default function MealChoreFixture({
     activeMealIcon: getMealImage(themeId, mealPeriod),
     activeIds: new Set(active ? [chore.id] : []),
     checkTriggers: {},
-    biteCooldownSeconds: 0,
+    biteCooldownSeconds: cooldownEndsAt ? 10 : 0,
+    biteCooldowns: cooldownEndsAt ? { [chore.id]: cooldownEndsAt } : {},
     onStartDinner: () => setActive(true),
   })
   return (

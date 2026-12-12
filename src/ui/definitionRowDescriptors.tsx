@@ -1,3 +1,4 @@
+import MotionImage from '../components/ui/MotionImage'
 import { ActionImage } from '../components/ui/ActionArtwork'
 import { getThemeAsset, hasIllustratedTheme } from './themeAssets'
 import Carousel from '../components/ui/Carousel'
@@ -225,7 +226,7 @@ export const createRewardDefinitionListRowDescriptor = (
         <ActionImage src={getThemeAsset(deps.theme.id, 'buyRewardIcon')} />
       ) : (
         // ActionArtwork scales this picture with its button: keep the full size.
-        <img
+        <MotionImage
           src={getThemeAsset(deps.theme.id, 'lockedRewardIcon')}
           alt=""
           aria-hidden="true"

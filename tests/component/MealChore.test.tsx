@@ -64,6 +64,38 @@ it.each(['teenie', 'princess'] as const)(
   }
 )
 
+it('shows the broccoli gesture only while chewing dinner in the Teenie theme', async () => {
+  vi.useFakeTimers()
+  vi.setSystemTime(new Date('2026-11-16T18:00:00Z'))
+  const { rerender } = render(<MealChoreFixture />)
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Run Dinner' }))
+    await vi.dynamicImportSettled()
+  })
+  const bite = () => screen.getByRole('button', { name: 'Bite Dinner' })
+  const cooldownEndsAt = Date.now() + 10000
+  rerender(<MealChoreFixture cooldownEndsAt={cooldownEndsAt} />)
+  const source = bite().querySelector('source')
+  expect(source).toHaveAttribute(
+    'media',
+    '(prefers-reduced-motion: no-preference)'
+  )
+  expect(source).toHaveAttribute(
+    'srcset',
+    expect.stringContaining('dinner-overview-motion.webp')
+  )
+  expect(bite().querySelector('img')).toHaveAttribute(
+    'src',
+    expect.stringContaining('dinner-overview.webp')
+  )
+  vi.setSystemTime(cooldownEndsAt)
+  rerender(<MealChoreFixture cooldownEndsAt={cooldownEndsAt} />)
+  expect(bite().querySelector('img')).toHaveAttribute(
+    'src',
+    getMealImage('teenie', 'dinner')
+  )
+})
+
 it('refreshes after returning to the app and when the child time zone changes', () => {
   vi.useFakeTimers()
   vi.setSystemTime(new Date('2026-11-16T08:00:00Z'))

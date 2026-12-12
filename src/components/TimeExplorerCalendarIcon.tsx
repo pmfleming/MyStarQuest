@@ -1,6 +1,7 @@
 import teenieCalendarIcon from '../assets/themes/teenie/calendar.webp'
 import princessCalendarIcon from '../assets/themes/princess/calendar-character.webp'
 import type { ThemeId } from '../ui/themeOptions'
+import MotionImage from './ui/MotionImage'
 
 export default function TimeExplorerCalendarIcon({
   dateLabel,
@@ -10,7 +11,6 @@ export default function TimeExplorerCalendarIcon({
   themeId: ThemeId
 }) {
   const isPrincess = themeId === 'princess'
-  const calendarImage = isPrincess ? princessCalendarIcon : teenieCalendarIcon
   return (
     <svg
       // Match the held clock's center at 75% of the icon height.
@@ -18,9 +18,18 @@ export default function TimeExplorerCalendarIcon({
       aria-hidden="true"
       className="h-16 w-16 max-w-full shrink-0 overflow-visible"
     >
-      <image href={calendarImage} width="256" height="256" />
-      {!isPrincess && (
+      {isPrincess ? (
+        <foreignObject width="256" height="256">
+          <MotionImage
+            src={princessCalendarIcon}
+            width={256}
+            height={256}
+            alt=""
+          />
+        </foreignObject>
+      ) : (
         <>
+          <image href={teenieCalendarIcon} width="256" height="256" />
           <rect
             x="36"
             y="144"

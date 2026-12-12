@@ -1,3 +1,4 @@
+import MotionImage from './MotionImage'
 import type { CSSProperties } from 'react'
 import './RepeatControl.css'
 import { AsyncButton } from './AsyncButton'
@@ -55,7 +56,7 @@ const RepeatControl = ({
       >
         {character ? (
           <ActionArtwork scale={2}>
-            <img
+            <MotionImage
               decoding="async"
               src={repeatCharacter}
               alt=""

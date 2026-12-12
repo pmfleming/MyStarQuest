@@ -14540,6 +14540,1141 @@
           ]
         }
       ]
+    },
+    {
+      "source": "src/assets/themes/teenie/exit-character.webp",
+      "does": "Waves goodbye with the open hand beside the door.",
+      "parts": [
+        {
+          "polygon": [
+            [21.8, 64.05],
+            [22.22, 63.22],
+            [23.05, 62.9],
+            [23.89, 62.9],
+            [22.22, 61.34],
+            [21.69, 60.19],
+            [21.9, 59.04],
+            [22.84, 58.2],
+            [24.31, 58.31],
+            [24.36, 57.05],
+            [25.14, 56.06],
+            [26.4, 55.69],
+            [27.34, 56.01],
+            [28.59, 57.37],
+            [29.11, 56.22],
+            [30.16, 55.48],
+            [31.52, 55.8],
+            [32.46, 56.84],
+            [33.71, 61.13],
+            [34.86, 62.07],
+            [35.91, 63.43],
+            [35.49, 66.25],
+            [33.92, 68.55],
+            [31.62, 69.8],
+            [29.11, 69.49],
+            [26.29, 68.02],
+            [22.84, 66.46],
+            [21.9, 65.31]
+          ],
+          "fillReach": 2.8,
+          "pivot": [32.9, 66],
+          "rotate": [
+            [0, 0],
+            [0.15, -10],
+            [0.3, 8],
+            [0.45, -8],
+            [0.6, 5],
+            [0.75, 0]
+          ]
+        }
+      ],
+      "fillSoften": 0.55
+    },
+    {
+      "source": "src/assets/themes/princess/story-return-character.webp",
+      "does": "Waves from the doorway before resting her hand.",
+      "parts": [
+        {
+          "polygon": [
+            [23, 51],
+            [23, 49],
+            [24.4, 48.5],
+            [24, 46.6],
+            [26, 46],
+            [27, 44.5],
+            [29, 45],
+            [30, 48],
+            [31, 46.9],
+            [32, 47.5],
+            [31, 52],
+            [33.5, 54.2],
+            [32, 56.5],
+            [28.4, 53.8],
+            [26, 53]
+          ],
+          "pivot": [32, 55],
+          "rotate": [
+            [0, 0],
+            [0.15, -8],
+            [0.3, 6.4],
+            [0.45, -6.4],
+            [0.6, 4],
+            [0.75, 0]
+          ],
+          "blendOut": 4
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/save-character.webp",
+      "does": "Makes two short pencil strokes in the open book.",
+      "parts": [
+        {
+          "polygon": [
+            [35.6, 57.5],
+            [37, 54],
+            [41, 54],
+            [42.4, 58.4],
+            [49, 69],
+            [49.5, 72.4],
+            [46, 70.6],
+            [40, 69.9],
+            [36.8, 69.9],
+            [36.6, 67.1],
+            [41, 64.5],
+            [39, 61],
+            [36, 59]
+          ],
+          "pivot": [46, 70],
+          "rotate": [
+            [0, 0],
+            [0.18, -3],
+            [0.32, 2],
+            [0.5, -4],
+            [0.65, 2],
+            [0.85, 0]
+          ],
+          "moveX": [
+            [0, 0],
+            [0.2, 1.1],
+            [0.32, 0.7],
+            [0.54, 1.7],
+            [0.76, 0],
+            [1, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.2, 0.1],
+            [0.32, -0.4],
+            [0.54, 0.15],
+            [0.67, -1.2],
+            [0.85, 0]
+          ],
+          "blendOut": 4
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/maths-modern.webp",
+      "does": "Points the chalk towards the number five.",
+      "parts": [
+        {
+          "polygon": [
+            [34.5, 44],
+            [36, 42],
+            [39.5, 45],
+            [43.5, 47],
+            [44.2, 49],
+            [44.6, 52.4],
+            [47.6, 57],
+            [49, 60],
+            [47.6, 63.5],
+            [44, 60],
+            [41, 55.8],
+            [37, 53.4],
+            [36.5, 48.5]
+          ],
+          "pivot": [48, 61.5],
+          "rotate": [
+            [0, 0],
+            [0.35, -7],
+            [0.5, -7],
+            [0.85, 0]
+          ],
+          "blendOut": 5
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/brave-princess.webp",
+      "does": "Raises her heart shield and holds it up briefly.",
+      "parts": [
+        {
+          "polygon": [
+            [8, 58],
+            [14, 53.5],
+            [21, 50.7],
+            [26, 50.2],
+            [30, 50.4],
+            [36.5, 51.8],
+            [37.4, 52.8],
+            [39, 59],
+            [39.7, 66],
+            [39.5, 72],
+            [38.3, 77],
+            [36.4, 81.7],
+            [33.5, 86],
+            [30, 90],
+            [28, 91.8],
+            [25, 92],
+            [13.2, 82],
+            [7, 74]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.35, -2.2],
+            [0.5, -2.2],
+            [0.85, 0]
+          ],
+          "moveX": [
+            [0, 0],
+            [0.35, -0.8],
+            [0.5, -0.8],
+            [0.85, 0]
+          ],
+          "pivot": [24, 71],
+          "rotate": [
+            [0, 0],
+            [0.35, -2],
+            [0.5, -2],
+            [0.85, 0]
+          ],
+          "blendOut": 6
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/getting-dressed-quickly.webp",
+      "does": "Tugs the pink cuff towards her elbow.",
+      "parts": [
+        {
+          "ellipse": [51, 70, 15, 10, 10],
+          "feather": 0.46,
+          "moveX": [
+            [0, 0],
+            [0.22, 2.4],
+            [0.42, 0.4],
+            [0.62, 2],
+            [0.9, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.22, -0.65],
+            [0.42, 0],
+            [0.62, -0.55],
+            [0.9, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/dinner-overview.webp",
+      "does": "Brings the broccoli towards her mouth and lowers the fork.",
+      "parts": [
+        {
+          "polygon": [
+            [14.8, 60],
+            [16.4, 57],
+            [19.4, 54.4],
+            [22, 53.9],
+            [25, 54.4],
+            [26, 55.6],
+            [27.2, 55.9],
+            [29.5, 53.2],
+            [29.3, 50.5],
+            [30.4, 48.5],
+            [33, 47],
+            [35.4, 47.5],
+            [38, 49.5],
+            [39.4, 52],
+            [39, 55.5],
+            [37.5, 57.6],
+            [34, 57],
+            [31, 57.8],
+            [29, 57.3],
+            [27.8, 58.6],
+            [27.6, 59.3],
+            [18, 66.6],
+            [15, 66.4]
+          ],
+          "pivot": [21, 59],
+          "moveX": [
+            [0, 0],
+            [0.35, 2],
+            [0.5, 2],
+            [0.85, 0]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.35, -3],
+            [0.5, -3],
+            [0.85, 0]
+          ],
+          "blendOut": 6
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/water-toilet-check-overview.webp",
+      "does": "Lifts the blue water bottle for a toast.",
+      "parts": [
+        {
+          "polygon": [
+            [4, 48],
+            [13, 41.6],
+            [17.7, 41.6],
+            [20.7, 47],
+            [22.5, 51],
+            [26, 56.2],
+            [30.6, 67.2],
+            [31, 71],
+            [21, 76],
+            [15, 72],
+            [9, 65],
+            [10.4, 56.6],
+            [7, 53],
+            [3, 52]
+          ],
+          "pivot": [22, 64],
+          "moveY": [
+            [0, 0],
+            [0.35, -2.2],
+            [0.5, -2.2],
+            [0.85, 0]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.35, -2],
+            [0.5, -2],
+            [0.85, 0]
+          ],
+          "blendOut": 4.5
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/water-toilet-check-overview.webp",
+      "does": "Gives the water bottle a little hug.",
+      "parts": [
+        {
+          "ellipse": [31, 62, 18, 26, -22],
+          "feather": 0.46,
+          "pivot": [38, 76],
+          "rotate": [
+            [0, 0],
+            [0.35, 3.5],
+            [0.5, 3.5],
+            [0.85, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.35, -0.6],
+            [0.5, -0.6],
+            [0.85, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/quiz-correct.webp",
+      "does": "Lift the star and let its two sparkles flash in turn.",
+      "size": 384,
+      "parts": [
+        {
+          "polygon": [
+            [10, 33],
+            [16, 23],
+            [27, 23],
+            [31, 27],
+            [27, 32],
+            [29, 40],
+            [25, 44],
+            [19, 41],
+            [15, 44]
+          ],
+          "blendOut": 6,
+          "pivot": [21, 42],
+          "moveY": [
+            [0, 0],
+            [0.334, -2.2],
+            [0.51, -2.2],
+            [0.88, 0]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.334, -6],
+            [0.51, -6],
+            [0.88, 0]
+          ]
+        },
+        {
+          "ellipse": [14, 21, 5, 6, 0],
+          "feather": 0.42,
+          "scale": [
+            [0.15, 0],
+            [0.3, 0.38],
+            [0.45, 0]
+          ]
+        },
+        {
+          "ellipse": [18.5, 46, 5, 6, 0],
+          "feather": 0.42,
+          "scale": [
+            [0.4, 0],
+            [0.55, 0.4],
+            [0.7, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/quiz-incorrect.webp",
+      "does": "Tilt the leaf gently over the character’s head.",
+      "size": 384,
+      "parts": [
+        {
+          "polygon": [
+            [31, 0],
+            [69, 0],
+            [91, 14],
+            [97, 25],
+            [91, 28],
+            [62, 17],
+            [40, 11]
+          ],
+          "blendOut": 4,
+          "pivot": [92, 24],
+          "rotate": [
+            [0.04, 0],
+            [0.382, -2.6],
+            [0.562, -2.6],
+            [0.94, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/drink-success.webp",
+      "does": "Raise the empty bottle and flash the gold sparkle.",
+      "size": 384,
+      "parts": [
+        {
+          "polygon": [
+            [5, 39],
+            [10, 32],
+            [21, 31],
+            [29, 49],
+            [37, 62],
+            [35, 66],
+            [24, 70],
+            [16, 64],
+            [11, 50],
+            [6, 48]
+          ],
+          "blendOut": 6,
+          "pivot": [30, 62],
+          "moveY": [
+            [0, 0],
+            [0.334, -3.3],
+            [0.51, -3.3],
+            [0.88, 0]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.334, -4],
+            [0.51, -4],
+            [0.88, 0]
+          ]
+        },
+        {
+          "ellipse": [84.2, 30, 7, 8, 0],
+          "feather": 0.42,
+          "scale": [
+            [0.25, 0],
+            [0.4, 0.45],
+            [0.55, 0]
+          ]
+        },
+        {
+          "ellipse": [88.5, 35, 5, 5, 0],
+          "feather": 0.42,
+          "scale": [
+            [0.45, 0],
+            [0.6, 0.4],
+            [0.75, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/drink-success.webp",
+      "does": "Give the raised bottle a quick celebratory shake.",
+      "size": 384,
+      "parts": [
+        {
+          "polygon": [
+            [13, 10],
+            [34, 8],
+            [42, 32],
+            [42, 53],
+            [42, 65],
+            [19, 65],
+            [14, 45]
+          ],
+          "blendOut": 7,
+          "pivot": [39, 45],
+          "rotate": [
+            [0, 0],
+            [0.15, 4],
+            [0.3, -4],
+            [0.45, 3.2],
+            [0.6, -2],
+            [0.76, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.334, -2],
+            [0.51, -2],
+            [0.88, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/eating-full-v2.webp",
+      "does": "Rub the tummy twice, then rest both hands.",
+      "size": 384,
+      "parts": [
+        {
+          "ellipse": [47, 66, 8, 8, 0],
+          "feather": 0.42,
+          "pivot": [51, 66],
+          "moveX": [1.65, 2],
+          "moveY": [0.9, 2, 0.25]
+        },
+        {
+          "ellipse": [37, 64, 7, 7, 0],
+          "feather": 0.42,
+          "moveX": [-1, 2],
+          "moveY": [-0.65, 2, 0.25]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/repeat-character.webp",
+      "does": "Turn the purple repeat arrows between both hands.",
+      "size": 320,
+      "parts": [
+        {
+          "polygon": [
+            [39, 63],
+            [49, 61],
+            [55, 57],
+            [63, 55],
+            [76, 56],
+            [84, 68],
+            [80, 80],
+            [70, 85],
+            [54, 84],
+            [47, 77],
+            [41, 70]
+          ],
+          "blendOut": 4.8,
+          "pivot": [57, 60],
+          "rotate": [
+            [0, 0],
+            [0.18, -4],
+            [0.48, 5],
+            [0.64, 4],
+            [0.9, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/teenie/NoNo.webp",
+      "does": "Tilt the red X sign twice.",
+      "size": 320,
+      "parts": [
+        {
+          "polygon": [
+            [65, 62],
+            [68, 47],
+            [81, 43],
+            [96, 47],
+            [100, 62],
+            [93, 71],
+            [76, 73]
+          ],
+          "pivot": [69, 61],
+          "rotate": [
+            [0, 0],
+            [0.15, 12],
+            [0.3, -12],
+            [0.45, 9.600000000000001],
+            [0.6, -6],
+            [0.76, 0]
+          ],
+          "fillReach": 1.6
+        }
+      ]
+    },
+    {
+      "source": "src/assets/teenie/OkeyDokey.webp",
+      "does": "Give a small nod as the braids follow.",
+      "size": 320,
+      "parts": [
+        {
+          "polygon": [
+            [13, 0],
+            [80, 0],
+            [78, 40],
+            [63, 58],
+            [27, 58],
+            [14, 43]
+          ],
+          "blendOut": 9,
+          "pivot": [48, 57],
+          "moveY": [
+            [0, 0],
+            [0.334, 1.35],
+            [0.51, 1.35],
+            [0.88, 0]
+          ],
+          "scaleY": [
+            [0, 0],
+            [0.334, -0.04],
+            [0.51, -0.04],
+            [0.88, 0]
+          ]
+        },
+        {
+          "ellipse": [85, 72, 11, 26, 10],
+          "feather": 0.42,
+          "pivot": [86, 51],
+          "rotate": [
+            [0.1, 0],
+            [0.442, 5],
+            [0.622, 5],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/teenie/lucky.webp",
+      "does": "Lift the wand and twinkle its tip.",
+      "size": 320,
+      "parts": [
+        {
+          "polygon": [
+            [0, 35],
+            [11, 28],
+            [29, 29],
+            [34, 32],
+            [30, 46],
+            [25, 51],
+            [27, 69],
+            [35, 93],
+            [31, 93],
+            [17, 52],
+            [0, 48]
+          ],
+          "blendOut": 5,
+          "pivot": [26, 70],
+          "rotate": [
+            [0, 0],
+            [0.334, 4],
+            [0.51, 4],
+            [0.88, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.334, -1.6],
+            [0.51, -1.6],
+            [0.88, 0]
+          ]
+        },
+        {
+          "ellipse": [17, 37, 8, 7, 0],
+          "feather": 0.42,
+          "scale": [
+            [0.27, 0],
+            [0.42, 0.28],
+            [0.57, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/locked-reward.webp",
+      "does": "Sweep a glint across the heart lock while it stays closed.",
+      "size": 320,
+      "parts": [
+        {
+          "polygon": [
+            [19, 40],
+            [26, 32],
+            [29, 39],
+            [29, 42],
+            [25, 48]
+          ],
+          "pivot": [25.2, 40.5],
+          "moveX": [
+            [0, 0],
+            [0.15, 0],
+            [0.65, 47, "linear"],
+            [0.76, 47],
+            [0.85, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.15, 0],
+            [0.4, 15],
+            [0.65, 11],
+            [0.76, 11],
+            [0.85, 0]
+          ],
+          "opacity": [
+            [0, 1],
+            [0.65, 1],
+            [0.75, 0],
+            [0.86, 0],
+            [1, 1]
+          ],
+          "scale": [
+            [0.25, 0],
+            [0.4, 0.4],
+            [0.55, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/story-page-next.webp",
+      "does": "Lift the hand to point along the arrow.",
+      "size": 256,
+      "parts": [
+        {
+          "ellipse": [54, 54, 10, 4.6, -25],
+          "feather": 0.42,
+          "pivot": [47, 57],
+          "rotate": [
+            [0, 0],
+            [0.334, -7],
+            [0.51, -7],
+            [0.88, 0]
+          ],
+          "moveX": [
+            [0, 0],
+            [0.334, 0.65],
+            [0.51, 0.65],
+            [0.88, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/story-page-next.webp",
+      "does": "Raise the open palm and nudge the arrow forward.",
+      "size": 256,
+      "parts": [
+        {
+          "polygon": [
+            [53, 38],
+            [58, 33],
+            [76, 33],
+            [76, 23],
+            [82, 21],
+            [100, 39],
+            [100, 46],
+            [83, 60],
+            [76, 60],
+            [76, 50],
+            [55, 50]
+          ],
+          "blendOut": 4,
+          "pivot": [97, 42],
+          "moveX": [
+            [0.1, 0],
+            [0.419, 0.45],
+            [0.587, 0.45],
+            [0.94, 0]
+          ],
+          "scaleX": [
+            [0.1, 0],
+            [0.419, -0.04],
+            [0.587, -0.04],
+            [0.94, 0]
+          ]
+        },
+        {
+          "ellipse": [67, 56, 10, 5, -18],
+          "feather": 0.42,
+          "pivot": [59, 60],
+          "rotate": [
+            [0, 0],
+            [0.334, -5.5],
+            [0.51, -5.5],
+            [0.88, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/globe-character.webp",
+      "does": "Roll the globe slightly between the hands.",
+      "size": 320,
+      "parts": [
+        {
+          "ellipse": [40.8, 77.4, 22, 22, 0],
+          "feather": 0.27,
+          "rotate": [
+            [0, 0],
+            [0.35, 10],
+            [0.52, 8],
+            [0.93, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/calendar-character.webp",
+      "does": "Nod above the calendar while keeping the date steady.",
+      "size": 320,
+      "parts": [
+        {
+          "polygon": [
+            [23, 0],
+            [77, 0],
+            [78, 36],
+            [62, 47],
+            [39, 47],
+            [21, 35]
+          ],
+          "blendOut": 6,
+          "pivot": [50, 48],
+          "scaleY": [
+            [0, 0],
+            [0.334, -0.045],
+            [0.51, -0.045],
+            [0.88, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.334, 0.9],
+            [0.51, 0.9],
+            [0.88, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/now-character.webp",
+      "does": "Trace the curved arrow with a travelling sparkle.",
+      "size": 320,
+      "parts": [
+        {
+          "polygon": [
+            [77.4, 77.4],
+            [83, 76.4],
+            [86.6, 70.6],
+            [89, 70.4],
+            [90.3, 77.4],
+            [95.7, 80],
+            [95.5, 83],
+            [90, 84],
+            [85.8, 89.8],
+            [83.3, 89.4],
+            [82.4, 82.2],
+            [77.4, 79.8]
+          ],
+          "pivot": [86, 80],
+          "moveX": [
+            [0, 0],
+            [0.12, 0],
+            [0.28, -17, "linear"],
+            [0.48, -38, "linear"],
+            [0.69, -60, "linear"],
+            [0.82, -60],
+            [0.86, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.12, 0],
+            [0.28, 5],
+            [0.48, 3],
+            [0.69, -6],
+            [0.82, -6],
+            [0.86, 0]
+          ],
+          "opacity": [
+            [0, 1],
+            [0.68, 1],
+            [0.78, 0],
+            [0.86, 0],
+            [1, 1]
+          ],
+          "scale": [
+            [0, 0],
+            [0.2, -0.25],
+            [0.52, -0.25],
+            [0.68, 0.1],
+            [0.78, -0.5],
+            [1, 0]
+          ],
+          "fillReach": 2.2
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/princess/now-character.webp",
+      "does": "Tap the arrow with a fingertip to light the star.",
+      "size": 320,
+      "parts": [
+        {
+          "ellipse": [52, 76, 15, 9, 15],
+          "feather": 0.42,
+          "pivot": [42, 71],
+          "rotate": [
+            [0, 0],
+            [0.22, -9],
+            [0.36, 6],
+            [0.52, -2],
+            [0.76, 0]
+          ]
+        },
+        {
+          "ellipse": [81.8, 84, 11, 11, 0],
+          "feather": 0.42,
+          "scale": [
+            [0.32, 0],
+            [0.47, 0.38],
+            [0.62, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/non-school-spring.webp",
+      "does": "Dip the wand and let a blossom petal drift down.",
+      "size": 320,
+      "parts": [
+        {
+          "polygon": [
+            [64, 45],
+            [70, 32],
+            [81, 29],
+            [91, 35],
+            [88, 45],
+            [72, 54]
+          ],
+          "blendOut": 5,
+          "pivot": [68, 49],
+          "rotate": [
+            [0, 0],
+            [0.334, 5],
+            [0.51, 5],
+            [0.88, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.334, 0.7],
+            [0.51, 0.7],
+            [0.88, 0]
+          ]
+        },
+        {
+          "polygon": [
+            [64, 6],
+            [71, 6],
+            [70, 11],
+            [66, 11.3],
+            [64, 9.5]
+          ],
+          "pivot": [66, 9],
+          "rotate": [
+            [0, 0],
+            [0.25, 0],
+            [0.8, 95],
+            [0.92, 0]
+          ],
+          "moveX": [
+            [0, 0],
+            [0.25, 0],
+            [0.47, -2],
+            [0.82, -18],
+            [0.92, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.25, 0],
+            [0.82, 13, "in"],
+            [0.86, 13],
+            [0.92, 0]
+          ],
+          "opacity": [
+            [0, 1],
+            [0.67, 1],
+            [0.8, 0],
+            [0.92, 0],
+            [1, 1]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/non-school-summer.webp",
+      "does": "Tap the beach ball into a short bounce.",
+      "size": 320,
+      "parts": [
+        {
+          "polygon": [
+            [24.9, 62],
+            [26, 57],
+            [29, 52.7],
+            [33, 50.3],
+            [36, 49.5],
+            [39, 49],
+            [44, 49.4],
+            [49, 51.3],
+            [52, 55],
+            [55, 56],
+            [55, 60.9],
+            [54, 66],
+            [53.3, 70.2],
+            [50.5, 74],
+            [45.5, 78.1],
+            [38, 80],
+            [30.8, 77],
+            [26, 70]
+          ],
+          "fillReach": 2,
+          "pivot": [39, 65],
+          "moveY": [
+            [0, 0],
+            [0.12, 0.4],
+            [0.42, -3.6, "out"],
+            [0.7, 0, "in"],
+            [0.8, -0.8],
+            [0.94, 0]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.334, 4],
+            [0.51, 4],
+            [0.88, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/non-school-autumn.webp",
+      "does": "Toss the loose leaves up and let them flutter down.",
+      "size": 320,
+      "parts": [
+        {
+          "polygon": [
+            [8, 24],
+            [15, 24],
+            [17.4, 30],
+            [17.2, 32],
+            [12, 31.5],
+            [9, 29]
+          ],
+          "pivot": [13, 29],
+          "moveY": [
+            [0, 0],
+            [0.26, -9, "out"],
+            [0.78, 0, "in"]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.334, -38],
+            [0.51, -38],
+            [0.88, 0]
+          ]
+        },
+        {
+          "polygon": [
+            [87, 50],
+            [89, 46],
+            [95, 45],
+            [95, 49],
+            [91, 51.6],
+            [87, 51.6]
+          ],
+          "pivot": [91, 49],
+          "moveY": [
+            [0, 0],
+            [0.14, 0],
+            [0.42, -4, "out"],
+            [0.86, 0, "in"]
+          ],
+          "rotate": [
+            [0, 0],
+            [0.334, 40],
+            [0.51, 40],
+            [0.88, 0]
+          ]
+        },
+        {
+          "ellipse": [22.7, 45, 9, 10, -10],
+          "feather": 0.42,
+          "pivot": [28, 50],
+          "rotate": [
+            [0, 0],
+            [0.334, 8],
+            [0.51, 8],
+            [0.88, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.334, -1.3],
+            [0.51, -1.3],
+            [0.88, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "source": "src/assets/themes/teenie/non-school-winter.webp",
+      "does": "Hug the snowman as the scarf end flutters.",
+      "size": 320,
+      "parts": [
+        {
+          "ellipse": [50, 62, 12, 10, 0],
+          "feather": 0.42,
+          "moveX": [
+            [0, 0],
+            [0.334, -2.3],
+            [0.51, -2.3],
+            [0.88, 0]
+          ],
+          "moveY": [
+            [0, 0],
+            [0.334, -1],
+            [0.51, -1],
+            [0.88, 0]
+          ]
+        },
+        {
+          "ellipse": [76, 60, 11, 7, 25],
+          "feather": 0.42,
+          "pivot": [67, 55],
+          "rotate": [10, 2]
+        }
+      ]
     }
   ]
 }
