@@ -16437,52 +16437,69 @@
     },
     {
       "source": "src/assets/animal-mode-icons/one-player.webp",
-      "does": "The fox peers through the magnifier and flicks its tail.",
+      "does": "A reflection sweeps across the magnifying glass as the fox flicks its tail.",
       "motionFolder": true,
-      "size": 192,
+      "size": 256,
+      "frames": 28,
+      "frameMs": 70,
+      "lossless": true,
       "parts": [
         {
-          "polygon": [
-            [19, 38],
-            [32, 36],
-            [37, 44],
-            [34, 58],
-            [32, 68],
-            [23, 67]
+          "ellipse": [28.3, 46.9, 1.65, 5.8, 28],
+          "feather": 0.72,
+          "moveX": [
+            [0, -3.5],
+            [0.41, 3.5, "linear"]
           ],
-          "blendOut": 5,
-          "pivot": [28, 63],
+          "shine": [
+            [0, 0],
+            [0.14, 1],
+            [0.28, 1],
+            [0.41, 0]
+          ]
+        },
+        {
+          "ellipse": [26, 40.55, 1.5, 0.9, -25],
+          "feather": 0.95,
+          "shine": [
+            [0, 0],
+            [0.14, 1],
+            [0.28, 0]
+          ]
+        },
+        {
+          "polygon": [
+            [67, 57.2],
+            [76, 57.2],
+            [78, 60],
+            [84, 64],
+            [89, 73],
+            [86, 87],
+            [73, 91],
+            [68, 87],
+            [68, 76],
+            [65, 68]
+          ],
+          "blendOut": 1.5,
+          "pivot": [65, 79],
           "rotate": [
             [0, 0],
-            [0.32, -5],
-            [0.48, -5],
+            [0.23, 10],
+            [0.45, 0],
+            [0.62, 6],
             [0.85, 0]
           ]
         },
         {
-          "ellipse": [75, 72, 16, 19, 0],
-          "feather": 0.45,
-          "pivot": [66, 79],
-          "rotate": [
-            [0, 0],
-            [0.14, 7],
-            [0.29, -7],
-            [0.44, 4.8999999999999995],
-            [0.59, -2.8000000000000003],
-            [0.78, 0]
-          ]
-        },
-        {
-          "ellipse": [81, 39, 6, 6, 0],
-          "feather": 0.45,
+          "ellipse": [80.5, 39, 6.8, 8.5, 0],
+          "feather": 0.3,
           "scale": [
             [0, 0],
             [0.35, 0.42],
             [0.7, 0]
           ]
         }
-      ],
-      "quality": 80
+      ]
     },
     {
       "source": "src/assets/animal-mode-icons/two-players.webp",
