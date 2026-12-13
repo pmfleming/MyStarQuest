@@ -16017,24 +16017,13 @@
     },
     {
       "source": "src/assets/animal-abilities-generic/teenie/fly.webp",
-      "does": "Flaps both pink wings in time.",
+      "does": "Sweeps both wings down to lift off, then draws them back up.",
       "motionFolder": true,
       "size": 288,
-      "parts": [
-        {
-          "ellipse": [18, 44, 19, 31, -26],
-          "feather": 0.45,
-          "pivot": [34, 61],
-          "rotate": [8, 2]
-        },
-        {
-          "ellipse": [83, 41, 17, 32, 23],
-          "feather": 0.45,
-          "pivot": [71, 57],
-          "rotate": [-8, 2]
-        }
-      ],
-      "quality": 80
+      "frames": 20,
+      "frameMs": 45,
+      "flight": true,
+      "lossless": true
     },
     {
       "source": "src/assets/animal-abilities-generic/princess/fly.webp",

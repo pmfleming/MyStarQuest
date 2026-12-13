@@ -2,8 +2,8 @@
 
 Each picture gets hand-authored motion that fits what it shows: the pencil
 hand writes, the toothbrush scrubs, the spoon stirs. Only the named parts
-move. Swimming uses a separate layered scene to put the moving swimmer
-between the surface and the breaking wave.
+move. Swimming and flight use separate layered scenes to place the body
+between waves or in front of the flapping wings.
 
 Motions live in scripts/artwork-motion.json. Coordinates are percentages of
 the picture (0 = left/top, 100 = right/bottom). Each part is an ellipse that
@@ -169,9 +169,14 @@ def bake(entry):
     size = entry.get("size", defaults["size"])
     frames_count = entry.get("frames", defaults["frames"])
     frame_ms = entry.get("frameMs", defaults["frameMs"])
-    if "swimmer" in entry:
-        from swimming import swim_frames
-        frames = swim_frames(Image.open(source).convert("RGBA"), entry["swimmer"], size, frames_count)
+    if "swimmer" in entry or entry.get("flight"):
+        image = Image.open(source).convert("RGBA")
+        if "swimmer" in entry:
+            from swimming import swim_frames
+            frames = swim_frames(image, entry["swimmer"], size, frames_count)
+        else:
+            from flight import flight_frames
+            frames = flight_frames(image, size, frames_count)
         save_animation(entry, source, frames, frame_ms, (0, 0, size, size))
         return
     once = entry.get("play") == "once"
