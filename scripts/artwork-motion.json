@@ -16285,47 +16285,13 @@
     },
     {
       "source": "src/assets/animal-abilities-generic/teenie/jump.webp",
-      "does": "Tucks the feet up to clear the striped hurdle.",
+      "does": "Leaps over the striped hurdle, lands, then hops back.",
       "motionFolder": true,
       "size": 288,
-      "parts": [
-        {
-          "polygon": [
-            [9, 0],
-            [89, 0],
-            [89, 65],
-            [70, 69],
-            [44, 68],
-            [18, 57]
-          ],
-          "blendOut": 9,
-          "moveY": [
-            [0, 0],
-            [0.32, -2.2],
-            [0.48, -2.2],
-            [0.85, 0]
-          ]
-        },
-        {
-          "ellipse": [24, 52, 7, 7, 0],
-          "feather": 0.45,
-          "scale": [
-            [0, 0],
-            [0.35, 0.42],
-            [0.7, 0]
-          ]
-        },
-        {
-          "ellipse": [80, 60, 6, 6, 0],
-          "feather": 0.45,
-          "scale": [
-            [0, 0],
-            [0.55, 0.42],
-            [0.7, 0]
-          ]
-        }
-      ],
-      "quality": 80
+      "frames": 40,
+      "frameMs": 50,
+      "jump": true,
+      "lossless": true
     },
     {
       "source": "src/assets/animal-abilities-generic/princess/jump.webp",
