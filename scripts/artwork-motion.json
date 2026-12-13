@@ -16948,40 +16948,13 @@
     },
     {
       "source": "src/assets/animal-locations/europe.webp",
-      "does": "The globe turns a little on its stand and the stars flash.",
+      "does": "The world turns on its tilted axis inside the gold stand.",
       "motionFolder": true,
-      "size": 192,
-      "parts": [
-        {
-          "ellipse": [52, 43, 32, 31, 0],
-          "feather": 0.25,
-          "rotate": [
-            [0, 0],
-            [0.32, 7],
-            [0.48, 7],
-            [0.85, 0]
-          ]
-        },
-        {
-          "ellipse": [21, 19, 6, 6, 0],
-          "feather": 0.45,
-          "scale": [
-            [0, 0],
-            [0.35, 0.42],
-            [0.7, 0]
-          ]
-        },
-        {
-          "ellipse": [84, 62, 7, 7, 0],
-          "feather": 0.45,
-          "scale": [
-            [0, 0],
-            [0.54, 0.42],
-            [0.7, 0]
-          ]
-        }
-      ],
-      "quality": 80
+      "size": 224,
+      "frames": 120,
+      "frameMs": 55,
+      "globe": true,
+      "quality": 84
     },
     {
       "source": "src/assets/animals/lion.webp",
