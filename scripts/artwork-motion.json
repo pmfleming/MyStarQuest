@@ -16395,38 +16395,13 @@
     },
     {
       "source": "src/assets/animal-abilities-generic/teenie/dig.webp",
-      "does": "Pushes the shovel into the soil and lifts a scoop.",
+      "does": "Digs the shovel into the hole, lifts a scoop and tosses the soil onto the pile.",
       "motionFolder": true,
       "size": 288,
-      "parts": [
-        {
-          "polygon": [
-            [28, 58],
-            [38, 54],
-            [71, 79],
-            [64, 87],
-            [44, 74],
-            [31, 66]
-          ],
-          "blendOut": 6,
-          "pivot": [35, 61],
-          "rotate": [
-            [0, 0],
-            [0.16, 1.5],
-            [0.37, -6],
-            [0.54, -4.5],
-            [0.85, 0]
-          ],
-          "moveY": [
-            [0, 0],
-            [0.16, 0.25],
-            [0.37, -1],
-            [0.54, -0.75],
-            [0.85, 0]
-          ]
-        }
-      ],
-      "quality": 80
+      "frames": 40,
+      "frameMs": 55,
+      "dig": true,
+      "quality": 88
     },
     {
       "source": "src/assets/animal-abilities-generic/princess/dig.webp",
