@@ -17307,23 +17307,45 @@
     },
     {
       "source": "src/assets/insects/portraits/firefly.webp",
-      "does": "The firefly pulses its yellow lantern and waves an antenna.",
+      "does": "The firefly’s lantern glows bright gold, then fades to a dim amber.",
       "motionFolder": true,
       "size": 288,
+      "frames": 32,
+      "frameMs": 55,
+      "lossless": true,
       "parts": [
         {
-          "ellipse": [81, 66, 14, 8, 0],
-          "feather": 0.45,
-          "scale": [0.12, 2]
+          "ellipse": [78, 66, 15, 8, 0],
+          "feather": 0.33,
+          "glowColor": [255, 204, 5],
+          "glow": [
+            [0, -0.64],
+            [0.06, -0.64],
+            [0.37, 1],
+            [0.42, 1],
+            [0.94, -0.64]
+          ]
         },
         {
-          "ellipse": [22, 24, 16, 15, 0],
-          "feather": 0.45,
-          "pivot": [31, 34],
-          "rotate": [6, 2]
+          "polygon": [
+            [3, 10],
+            [17, 12],
+            [23, 18],
+            [27, 30],
+            [24, 31],
+            [17, 23],
+            [3, 20]
+          ],
+          "blendOut": 1.8,
+          "pivot": [25.9, 34],
+          "rotate": [
+            [0, 0],
+            [0.22, 0],
+            [0.34, 6],
+            [0.51, 0]
+          ]
         }
-      ],
-      "quality": 80
+      ]
     },
     {
       "source": "src/assets/dinosaurs/cartoon/triceratops.webp",

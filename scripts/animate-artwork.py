@@ -43,6 +43,10 @@ Each key is [time 0-1, amount, ease into this key]; eases are "inOut"
 An ellipse with "shine" moves a soft white reflection instead of moving
 the underlying pixels. Animate its intensity between 0 and 1.
 
+"glow" pulses an existing light inside an ellipse. Negative values dim
+the source, zero preserves it, and positive values brighten it and cast
+a soft halo in "glowColor" (RGB, 0-255). Use values from -1 to 1.
+
 "scaleX" / "scaleY" stretch one way only, along the picture's axes before
 any rotation (a jaw closing; a skipping rope swinging from overhead to
 under the feet as scaleY goes from 0 to -2, which flips it about the
@@ -206,7 +210,7 @@ def bake(entry):
     pixels[..., :3] *= pixels[..., 3:]  # premultiplied, so edges stay clean
     ys, xs = np.mgrid[0:height, 0:width].astype(np.float32)
 
-    parts, layers, reflections = [], [], []
+    parts, layers, reflections, lights = [], [], [], []
     for part in entry["parts"]:
         part = {**part, "once": entry.get("play") == "once"}
         if part.get("layer"):
@@ -235,7 +239,19 @@ def bake(entry):
         distance = np.hypot((cos * dx + sin * dy) / (rx / 100 * width), (-sin * dx + cos * dy) / (ry / 100 * height))
         feather = part.get("feather", 0.4)
         weight = smoothstep((1 - distance) / feather).astype(np.float32)
-        if "shine" in part:
+        if "glow" in part:
+            # Only the bright parts emit light. Dark foreground details
+            # such as the firefly's leg stay separate from the lantern.
+            luminance = pixels[..., :3] @ np.array([0.21, 0.72, 0.07], np.float32)
+            core = weight * smoothstep((luminance - 0.16) / 0.36)
+            blur = 0.06 * max(width, height)
+            halo = gaussian_filter(core, sigma=blur)
+            halo /= max(halo.max(), 1e-6)
+            margin = np.minimum.reduce((xs, ys, width - 1 - xs, height - 1 - ys))
+            halo *= smoothstep(margin / blur)
+            colour = np.array(part["glowColor"], np.float32) / 255
+            lights.append((part, core[..., None], halo[..., None], colour))
+        elif "shine" in part:
             reflections.append((part, weight))
         else:
             parts.append((part, weight))
@@ -265,6 +281,8 @@ def bake(entry):
     moving = np.zeros((height, width), bool)
     for _, weight in parts:
         moving |= weight > 0
+    for _, core, halo, _ in lights:
+        moving |= (core[..., 0] + halo[..., 0]) > 0
     for part, mask in [(part, sprite[..., 3]) for part, sprite in layers] + reflections:
         # Everywhere the cut-out or reflection reaches during the loop.
         rows, cols = np.where(mask > 0)
@@ -300,6 +318,18 @@ def bake(entry):
             strength = shine * wave(part["shine"], t, part)
             region = frame[box]
             region[..., :3] += (region[..., 3:] - region[..., :3]) * strength[..., None]
+        for part, core, halo, colour in lights:
+            power = wave(part["glow"], t, part)
+            rgb, alpha = frame[..., :3], frame[..., 3:]
+            if power < 0:
+                rgb *= 1 + core * power
+            else:
+                rgb += (alpha - rgb) * core * power * (0.25 + 0.75 * colour)
+                # Cast coloured light behind the silhouette, with a much
+                # weaker reflection on the opaque surfaces around it.
+                spill = halo * power * (1 - 0.81 * alpha)
+                rgb += (1 - rgb) * colour * spill
+                alpha += (1 - alpha) * spill
         alpha = np.clip(frame[..., 3:], 1e-6, 1)
         frame[..., :3] = np.where(frame[..., 3:] > 0, frame[..., :3] / alpha, 0)
         frames.append(Image.fromarray((np.clip(frame, 0, 1) * 255).round().astype(np.uint8), "RGBA"))
