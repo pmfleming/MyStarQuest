@@ -15678,53 +15678,23 @@
     },
     {
       "source": "src/assets/animal-abilities-generic/teenie/swim.webp",
-      "does": "Paddles through the water with alternating strokes.",
+      "does": "Alternates sweeping arm strokes and dips into the water as each hand enters.",
       "motionFolder": true,
-      "size": 288,
-      "parts": [
-        {
-          "ellipse": [79, 61, 17, 13, -24],
-          "feather": 0.45,
-          "pivot": [70, 62],
-          "rotate": [12, 2]
-        },
-        {
-          "ellipse": [50, 77, 14, 12, 0],
-          "feather": 0.45,
-          "moveY": [2.4, 2]
-        },
-        {
-          "ellipse": [14, 50, 13, 17, 0],
-          "feather": 0.45,
-          "moveY": [-2.1, 2]
-        }
-      ],
-      "quality": 80
+      "size": 320,
+      "frames": 24,
+      "frameMs": 65,
+      "swimmer": "mighty",
+      "quality": 82
     },
     {
       "source": "src/assets/animal-abilities-generic/princess/swim.webp",
-      "does": "Kicks up a splash while paddling.",
+      "does": "Pulls through the water with alternating paws and flutter kicks.",
       "motionFolder": true,
-      "size": 288,
-      "parts": [
-        {
-          "ellipse": [23, 46, 19, 17, 25],
-          "feather": 0.45,
-          "pivot": [34, 55],
-          "rotate": [10, 2]
-        },
-        {
-          "ellipse": [52, 70, 12, 15, 0],
-          "feather": 0.45,
-          "moveY": [2, 2]
-        },
-        {
-          "ellipse": [78, 66, 14, 15, 0],
-          "feather": 0.45,
-          "moveY": [-2, 2]
-        }
-      ],
-      "quality": 80
+      "size": 320,
+      "frames": 24,
+      "frameMs": 65,
+      "swimmer": "bear",
+      "quality": 82
     },
     {
       "source": "src/assets/animal-abilities-generic/teenie/smell.webp",
@@ -16698,65 +16668,108 @@
     },
     {
       "source": "src/assets/creature-mode-icons/dinosaurs/learn.webp",
-      "does": "The little triceratops leans down to read the open book.",
+      "does": "Tips the open book from one side to the other, then flicks the tail.",
       "motionFolder": true,
-      "size": 192,
+      "frames": 24,
+      "frameMs": 75,
+      "lossless": true,
       "parts": [
         {
           "polygon": [
-            [8, 0],
-            [90, 0],
-            [79, 40],
-            [57, 54],
-            [41, 54],
-            [16, 39]
+            [2, 61],
+            [7, 55],
+            [14, 52],
+            [22, 53],
+            [32, 60.8],
+            [40, 65],
+            [52, 60.2],
+            [71, 53],
+            [79, 57],
+            [82, 72],
+            [71, 79],
+            [58, 82],
+            [40, 90],
+            [32, 86],
+            [23, 81],
+            [11, 77],
+            [3, 72]
           ],
-          "blendOut": 6,
-          "pivot": [50, 54],
-          "scaleY": [
+          "blendOut": 2.55,
+          "pivot": [40, 67],
+          "rotate": [
             [0, 0],
-            [0.32, -0.05],
-            [0.48, -0.05],
-            [0.85, 0]
+            [0.24, -3],
+            [0.58, 2.7],
+            [0.78, 2.7],
+            [1, 0]
           ],
           "moveY": [
             [0, 0],
-            [0.32, 0.7],
-            [0.48, 0.7],
-            [0.85, 0]
+            [0.3, -1.2],
+            [0.6, -0.6],
+            [0.9, 0]
+          ]
+        },
+        {
+          "ellipse": [102, 81, 18, 14, -10],
+          "pivot": [87, 83],
+          "rotate": [
+            [0, 0],
+            [0.38, 0],
+            [0.59, -15],
+            [0.9, 0]
           ]
         }
-      ],
-      "quality": 80
+      ]
     },
     {
       "source": "src/assets/creature-mode-icons/dinosaurs/one-player.webp",
-      "does": "The dinosaur tilts its magnifying glass to inspect the clue.",
+      "does": "Adjusts the handle as a glint travels around the magnifying glass. The tail sweeps up and settles.",
       "motionFolder": true,
-      "size": 192,
+      "frames": 24,
+      "frameMs": 75,
+      "lossless": true,
       "parts": [
         {
-          "polygon": [
-            [31, 9],
-            [56, 7],
-            [64, 27],
-            [56, 44],
-            [63, 59],
-            [54, 63],
-            [49, 45],
-            [31, 39]
-          ],
-          "blendOut": 6,
-          "pivot": [56, 48],
+          "ellipse": [57.8, 51.3, 6.6, 14, -20],
+          "pivot": [52, 41.5],
           "rotate": [
             [0, 0],
-            [0.32, -4],
-            [0.48, -4],
+            [0.25, -7],
+            [0.54, 4],
+            [0.77, 0]
+          ]
+        },
+        {
+          "ellipse": [101, 64, 23, 27, -10],
+          "feather": 0.4,
+          "pivot": [80, 69],
+          "rotate": [
+            [0, 0],
+            [0.32, -14],
+            [0.56, -10],
             [0.85, 0]
           ]
+        },
+        {
+          "ellipse": [34.2, 26.2, 1.9, 4, 0],
+          "feather": 0.92,
+          "pivot": [46.7, 26.2],
+          "rotate": [
+            [0, 0],
+            [0.1, 0],
+            [0.68, 183],
+            [1, 183]
+          ],
+          "shine": [
+            [0, 0],
+            [0.1, 0],
+            [0.22, 0.95],
+            [0.5, 0.9],
+            [0.68, 0]
+          ]
         }
-      ],
-      "quality": 80
+      ]
     },
     {
       "source": "src/assets/creature-mode-icons/dinosaurs/two-players.webp",

@@ -2,8 +2,8 @@
 
 Each picture gets hand-authored motion that fits what it shows: the pencil
 hand writes, the toothbrush scrubs, the spoon stirs. Only the named parts
-move; every other pixel is the untouched original, so the character's
-identity, colours and accessories are preserved. Nothing is generated.
+move. Swimming uses a separate layered scene to put the moving swimmer
+between the surface and the breaking wave.
 
 Motions live in scripts/artwork-motion.json. Coordinates are percentages of
 the picture (0 = left/top, 100 = right/bottom). Each part is an ellipse that
@@ -39,6 +39,9 @@ and an end (wind up, act, overshoot, settle) instead of a plain sway:
 Each key is [time 0-1, amount, ease into this key]; eases are "inOut"
 (default), "in" (speeds up), "out" (slows down), "back" (overshoots) and
 "linear".
+
+An ellipse with "shine" moves a soft white reflection instead of moving
+the underlying pixels. Animate its intensity between 0 and 1.
 
 "scaleX" / "scaleY" stretch one way only, along the picture's axes before
 any rotation (a jaw closing; a skipping rope swinging from overhead to
@@ -166,6 +169,11 @@ def bake(entry):
     size = entry.get("size", defaults["size"])
     frames_count = entry.get("frames", defaults["frames"])
     frame_ms = entry.get("frameMs", defaults["frameMs"])
+    if "swimmer" in entry:
+        from swimming import swim_frames
+        frames = swim_frames(Image.open(source).convert("RGBA"), entry["swimmer"], size, frames_count)
+        save_animation(entry, source, frames, frame_ms, (0, 0, size, size))
+        return
     once = entry.get("play") == "once"
     image = Image.open(source).convert("RGBA")
     if max(image.size) > size:
@@ -175,7 +183,7 @@ def bake(entry):
     pixels[..., :3] *= pixels[..., 3:]  # premultiplied, so edges stay clean
     ys, xs = np.mgrid[0:height, 0:width].astype(np.float32)
 
-    parts, layers = [], []
+    parts, layers, reflections = [], [], []
     for part in entry["parts"]:
         part = {**part, "once": entry.get("play") == "once"}
         if part.get("layer"):
@@ -204,7 +212,10 @@ def bake(entry):
         distance = np.hypot((cos * dx + sin * dy) / (rx / 100 * width), (-sin * dx + cos * dy) / (ry / 100 * height))
         feather = part.get("feather", 0.4)
         weight = smoothstep((1 - distance) / feather).astype(np.float32)
-        parts.append((part, weight))
+        if "shine" in part:
+            reflections.append((part, weight))
+        else:
+            parts.append((part, weight))
     if layers:
         # Lift the cut-outs off the picture. Behind each one, carry what surrounds it a
         # short way into the gap and leave the rest empty, like the background.
@@ -231,9 +242,9 @@ def bake(entry):
     moving = np.zeros((height, width), bool)
     for _, weight in parts:
         moving |= weight > 0
-    for part, sprite in layers:
-        # Everywhere the cut-out reaches during the loop.
-        rows, cols = np.where(sprite[..., 3] > 0)
+    for part, mask in [(part, sprite[..., 3]) for part, sprite in layers] + reflections:
+        # Everywhere the cut-out or reflection reaches during the loop.
+        rows, cols = np.where(mask > 0)
         corner_x = np.array([cols.min(), cols.max(), cols.min(), cols.max()], np.float32)
         corner_y = np.array([rows.min(), rows.min(), rows.max(), rows.max()], np.float32)
         for index in range(frames_count):
@@ -260,10 +271,24 @@ def bake(entry):
             if "opacity" in part:
                 moved = moved * min(max(wave(part["opacity"], t, part), 0), 1)
             frame[box] = moved + frame[box] * (1 - moved[..., 3:])
+        for part, mask in reflections:
+            coords = sources(part, t, xs[box], ys[box], width, height)
+            shine = map_coordinates(mask, coords[::-1], order=1, mode="constant")
+            strength = shine * wave(part["shine"], t, part)
+            region = frame[box]
+            region[..., :3] += (region[..., 3:] - region[..., :3]) * strength[..., None]
         alpha = np.clip(frame[..., 3:], 1e-6, 1)
         frame[..., :3] = np.where(frame[..., 3:] > 0, frame[..., :3] / alpha, 0)
         frames.append(Image.fromarray((np.clip(frame, 0, 1) * 255).round().astype(np.uint8), "RGBA"))
 
+    save_animation(entry, source, frames, frame_ms, (left, top, right, bottom))
+
+
+def save_animation(entry, source, frames, frame_ms, bounds):
+    left, top, right, bottom = bounds
+    width, height = frames[0].size
+    frames_count = len(frames)
+    once = entry.get("play") == "once"
     folder = source.parent / "motion" if entry.get("motionFolder") else source.parent
     folder.mkdir(exist_ok=True)
     destination = folder / f"{source.stem}-motion.webp"
@@ -273,6 +298,7 @@ def bake(entry):
         append_images=frames[1:],
         duration=frame_ms,
         loop=1 if once else 0,
+        lossless=entry.get("lossless", False),
         quality=entry.get("quality", defaults["quality"]),
         method=4,
         minimize_size=True,
