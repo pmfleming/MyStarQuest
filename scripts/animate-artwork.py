@@ -180,6 +180,9 @@ def bake(entry):
         elif entry.get("jump"):
             from jumping import jump_frames
             frames = jump_frames(image, size, frames_count)
+        elif entry.get("dig") == "paws":
+            from bear_dig import bear_dig_frames
+            frames = bear_dig_frames(image, size, frames_count)
         elif entry.get("dig"):
             from digging import dig_frames
             frames = dig_frames(image, size, frames_count)

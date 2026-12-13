@@ -16373,29 +16373,13 @@
     },
     {
       "source": "src/assets/animal-abilities-generic/princess/dig.webp",
-      "does": "Scrapes the dirt with alternating paws.",
+      "does": "Digs deep with one paw at a time, flicking soil out on each side.",
       "motionFolder": true,
       "size": 288,
-      "parts": [
-        {
-          "ellipse": [46, 69, 13, 14, 0],
-          "feather": 0.45,
-          "moveY": [2.2, 2],
-          "moveX": [-1, 2]
-        },
-        {
-          "ellipse": [69, 74, 12, 14, 0],
-          "feather": 0.45,
-          "moveY": [-2.2, 2],
-          "moveX": [1, 2]
-        },
-        {
-          "ellipse": [85, 64, 11, 17, 0],
-          "feather": 0.45,
-          "moveY": [-2.3, 2]
-        }
-      ],
-      "quality": 80
+      "frames": 32,
+      "frameMs": 45,
+      "dig": "paws",
+      "quality": 88
     },
     {
       "source": "src/assets/animal-abilities-generic/teenie/spray.webp",
