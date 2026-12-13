@@ -16427,54 +16427,13 @@
     },
     {
       "source": "src/assets/animal-mode-icons/learn.webp",
-      "does": "The owl dips its head to read while the stars twinkle.",
+      "does": "The owl follows two lines with its eyes, then turns the page.",
       "motionFolder": true,
-      "size": 192,
-      "parts": [
-        {
-          "polygon": [
-            [21, 5],
-            [68, 4],
-            [76, 37],
-            [61, 49],
-            [35, 49],
-            [24, 42]
-          ],
-          "blendOut": 7,
-          "pivot": [50, 49],
-          "scaleY": [
-            [0, 0],
-            [0.32, -0.045],
-            [0.48, -0.045],
-            [0.85, 0]
-          ],
-          "moveY": [
-            [0, 0],
-            [0.32, 1],
-            [0.48, 1],
-            [0.85, 0]
-          ]
-        },
-        {
-          "ellipse": [82, 29, 6, 6, 0],
-          "feather": 0.45,
-          "scale": [
-            [0, 0],
-            [0.35, 0.42],
-            [0.7, 0]
-          ]
-        },
-        {
-          "ellipse": [20, 58, 5, 5, 0],
-          "feather": 0.45,
-          "scale": [
-            [0, 0],
-            [0.55, 0.42],
-            [0.7, 0]
-          ]
-        }
-      ],
-      "quality": 80
+      "size": 256,
+      "frames": 48,
+      "frameMs": 65,
+      "owlReading": true,
+      "quality": 90
     },
     {
       "source": "src/assets/animal-mode-icons/one-player.webp",

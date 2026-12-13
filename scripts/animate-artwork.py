@@ -169,7 +169,7 @@ def bake(entry):
     size = entry.get("size", defaults["size"])
     frames_count = entry.get("frames", defaults["frames"])
     frame_ms = entry.get("frameMs", defaults["frameMs"])
-    if "swimmer" in entry or any(entry.get(key) for key in ("flight", "jump", "dig", "reach")):
+    if "swimmer" in entry or any(entry.get(key) for key in ("flight", "jump", "dig", "reach", "owlReading")):
         image = Image.open(source).convert("RGBA")
         if "swimmer" in entry:
             from swimming import swim_frames
@@ -186,9 +186,12 @@ def bake(entry):
         elif entry.get("dig"):
             from digging import dig_frames
             frames = dig_frames(image, size, frames_count)
-        else:
+        elif entry.get("reach"):
             from reaching import reach_frames
             frames = reach_frames(image, size, frames_count)
+        else:
+            from owl_reading import reading_frames
+            frames = reading_frames(image, size, frames_count)
         save_animation(entry, source, frames, frame_ms, (0, 0, size, size))
         return
     once = entry.get("play") == "once"
