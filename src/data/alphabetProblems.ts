@@ -21,6 +21,7 @@ const mixedGroups = Array.from(mixedByLetter)
 const singleWords = (set: keyof typeof PICTURE_WORD_SETS) =>
   PICTURE_WORD_SETS[set].filter(({ name }) => /^\p{L}+$/u.test(name))
 const singleWordSets = {
+  firstWords: PICTURE_WORD_SETS.firstWords,
   animals: singleWords('animals'),
   countries: singleWords('countries'),
   insects: singleWords('insects'),
@@ -42,7 +43,9 @@ function getPrompt(set: AlphabetPictureSet, position: LetterPosition) {
   const { name, image } = pick(words)
   const word = name.toUpperCase()
   const index =
-    position === 'first' ? 0 : Math.floor(Math.random() * word.length)
+    position === 'first'
+      ? 0
+      : pick(Array.from(word.matchAll(/\p{L}/gu), (match) => match.index))
   const letter = word.charAt(index)
   const maskedWord =
     position === 'first'

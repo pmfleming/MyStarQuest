@@ -1,7 +1,10 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import AlphabetTester from '../../src/components/AlphabetTester'
-import { PICTURE_WORD_SETS } from '../../src/data/pictureWordSets'
+import {
+  getPictureWordImage,
+  PICTURE_WORD_SETS,
+} from '../../src/data/pictureWordSets'
 import { themes } from '../../src/contexts/ThemeContext'
 import heartping from '../../src/assets/teenie/heart.webp'
 import crown from '../../src/assets/themes/princess/story-progress-crown.svg'
@@ -59,6 +62,7 @@ it.each([
   ['Animals', 'animals', 0],
   ['Countries', 'countries', 0.5],
   ['Insects', 'insects', 0.999],
+  ['First words', 'firstWords', 0.25],
 ] as const)(
   'matches a missing letter in a single %s picture',
   async (label, set, fraction) => {
@@ -74,7 +78,7 @@ it.each([
       .getByAltText('Identify the missing letter')
       .getAttribute('src')
     const word = PICTURE_WORD_SETS[set]
-      .find((item) => item.image === image)!
+      .find((item) => getPictureWordImage(item.image, p.theme.id) === image)!
       .name.toUpperCase()
     expect(word).toMatch(/^\p{L}+$/u)
     const index = Math.floor(fraction * word.length)
@@ -88,6 +92,45 @@ it.each([
     expect(p.onComplete).toHaveBeenCalledOnce()
   }
 )
+
+const firstWordFraction = (name: string) => {
+  const words = PICTURE_WORD_SETS.firstWords
+  const index = words.findIndex((word) => word.name === name)
+  expect(index).toBeGreaterThanOrEqual(0)
+  return (index + 0.5) / words.length
+}
+
+it('changes the picture with the theme and keeps the same first letter', async () => {
+  const p = { ...props(), totalProblems: 1 }
+  const view = render(<AlphabetTester {...p} isRunning={false} />)
+  fireEvent.click(screen.getByRole('radio', { name: 'First words' }))
+  vi.spyOn(Math, 'random').mockReturnValueOnce(firstWordFraction('bus'))
+  for (const id of ['teenie', 'princess'] as const) {
+    view.rerender(<AlphabetTester {...p} theme={themes[id]} />)
+    expect(screen.getByAltText('Identify the first letter')).toHaveAttribute(
+      'src',
+      expect.stringContaining(`/${id}/bus.webp`)
+    )
+  }
+  fireEvent.click(screen.getByRole('button', { name: 'b', exact: true }))
+  await advance(1500)
+  expect(p.onComplete).toHaveBeenCalledOnce()
+})
+
+it('keeps the hyphen visible when matching a letter in X-ray', async () => {
+  const p = { ...props(), totalProblems: 1 }
+  const view = render(<AlphabetTester {...p} isRunning={false} />)
+  fireEvent.click(screen.getByRole('radio', { name: 'First words' }))
+  fireEvent.click(screen.getByRole('radio', { name: 'Anywhere' }))
+  vi.spyOn(Math, 'random')
+    .mockReturnValueOnce(firstWordFraction('x-ray'))
+    .mockReturnValueOnce(0.3)
+  view.rerender(<AlphabetTester {...p} />)
+  expect(screen.getByText('x-_ay')).toBeVisible()
+  fireEvent.click(screen.getByRole('button', { name: 'r', exact: true }))
+  await advance(1500)
+  expect(p.onComplete).toHaveBeenCalledOnce()
+})
 
 const letterChoices = () =>
   screen

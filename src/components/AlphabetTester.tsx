@@ -6,7 +6,10 @@ import {
   type AlphabetPictureSet,
   type LetterPosition,
 } from '../data/alphabetProblems'
-import { COUNTRY_AND_INSECT_OPTIONS } from '../data/pictureWordSets'
+import {
+  getPictureWordImage,
+  getSharedPictureOptions,
+} from '../data/pictureWordSets'
 import GamePicture from './ui/GamePicture'
 import animalsIcon from '../assets/animals/lion.webp'
 import mixedIcon from '../assets/global/cat-camel-cow.webp'
@@ -106,7 +109,7 @@ function AlphabetSetupOptions({
               ]
             : []),
           { value: 'animals', label: 'Animals', icon: animalsIcon },
-          ...COUNTRY_AND_INSECT_OPTIONS,
+          ...getSharedPictureOptions(theme.id),
         ]}
         onChange={onPictureSetChange}
         ariaLabel="Alphabet pictures"
@@ -171,8 +174,8 @@ const AlphabetTester = (props: ActivityChoreProps) => {
       (problem) => problem.key === p.key || isSeen(problem.key)
     )
     queuedProblem.current = next
-    preloadImage(next.image)
-  }, [isSeen, drawProblem, pictureSet, position])
+    preloadImage(getPictureWordImage(next.image, theme.id))
+  }, [isSeen, drawProblem, pictureSet, position, theme.id])
 
   const resetProblem = useCallback(() => {
     clearHistory()
@@ -270,7 +273,7 @@ const AlphabetTester = (props: ActivityChoreProps) => {
           >
             <GamePicture
               flag={pictureSet === 'countries'}
-              src={currentImage}
+              src={getPictureWordImage(currentImage, theme.id)}
               alt={
                 maskedWord
                   ? 'Identify the missing letter'

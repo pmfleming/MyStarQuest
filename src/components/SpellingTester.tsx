@@ -6,7 +6,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import animalsSetIcon from '../assets/global/cat-camel-cow.webp'
 import teenieSetIcon from '../assets/global/teenieping.webp'
 import pokemonSetIcon from '../assets/pokemon/pikachu.webp'
-import { COUNTRY_AND_INSECT_OPTIONS } from '../data/pictureWordSets'
+import {
+  getPictureWordImage,
+  getSharedPictureOptions,
+} from '../data/pictureWordSets'
 import GamePicture from './ui/GamePicture'
 import {
   SPELLING_WORD_SETS,
@@ -42,6 +45,9 @@ const NEXT_LETTER_DELAY_MS = 450
 
 const UPPERCASE_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
+const isSeparator = (letter: string | undefined) =>
+  letter === ' ' || letter === '-'
+
 type SpellingAnimal = {
   name: string
   image: string
@@ -53,11 +59,13 @@ type LetterChoice = {
   state: ChoiceFeedbackState
 }
 
-const SPELLING_SET_OPTIONS: SegmentedChoiceOption<SpellingWordSetId>[] = [
+const getSpellingSetOptions = (
+  theme: SpellingTheme
+): SegmentedChoiceOption<SpellingWordSetId>[] => [
   { value: 'teenie', label: 'Teenie', icon: teenieSetIcon },
   { value: 'animals', label: 'Animals', icon: animalsSetIcon },
   { value: 'pokemon', label: 'Pokémon', icon: pokemonSetIcon },
-  ...COUNTRY_AND_INSECT_OPTIONS,
+  ...getSharedPictureOptions(theme.id),
 ]
 
 const getRequiredItem = <T,>(
@@ -152,7 +160,7 @@ const SpellingPicture = ({ animal, theme, flag }: SpellingPictureProps) => (
   >
     <GamePicture
       flag={flag}
-      src={animal.image}
+      src={getPictureWordImage(animal.image, theme.id)}
       alt={animal.name}
       decoding="async"
       fetchPriority="high"
@@ -182,8 +190,16 @@ const SpellingWordTiles = ({
     aria-label={animalName}
   >
     {letters.map((letter, index) => {
-      if (letter === ' ') {
-        return <span key={index} aria-hidden="true" className="w-3" />
+      if (isSeparator(letter)) {
+        return (
+          <span
+            key={index}
+            aria-hidden="true"
+            className="w-3 text-2xl font-bold"
+          >
+            {letter}
+          </span>
+        )
       }
       const isRevealed = index < spelledCount
       const isCurrent =
@@ -373,8 +389,8 @@ const SpellingTester = ({
 
     const next = chooseAnimal(animal.name)
     queuedAnimal.current = next
-    preloadImage(next.image)
-  }, [chooseAnimal, letterCase, markSeen, spellingSet])
+    preloadImage(getPictureWordImage(next.image, theme.id))
+  }, [chooseAnimal, letterCase, markSeen, spellingSet, theme.id])
 
   useEffect(() => {
     if (isRunning && !currentAnimal) {
@@ -400,7 +416,7 @@ const SpellingTester = ({
 
     if (choice.letter === targetLetter) {
       let nextSpelledCount = spelledCount + 1
-      while (animalLetters[nextSpelledCount] === ' ') nextSpelledCount++
+      while (isSeparator(animalLetters[nextSpelledCount])) nextSpelledCount++
       setChoices((previous) =>
         updateChoiceState(previous, choice.id, 'correct')
       )
@@ -474,7 +490,7 @@ const SpellingTester = ({
             <SegmentedChoiceControl
               theme={theme}
               value={spellingSet}
-              options={SPELLING_SET_OPTIONS}
+              options={getSpellingSetOptions(theme)}
               onChange={handleSpellingSetChange}
               ariaLabel="Spelling pictures"
             />

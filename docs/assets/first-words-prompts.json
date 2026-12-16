@@ -1,0 +1,106 @@
+{
+  "tool": "Built-in image_gen",
+  "commonPrompt": "Use case: illustration-story. A single square 1:1 sprite atlas of children's first word picture clues for 5-year-olds, real transparent alpha background. Exactly NINE isolated full-color objects on an invisible grid with precisely THREE columns by THREE rows. One distinct item per square cell. Center each object in its cell with generous empty space all around (object spans 75% of the cell). Wide transparent gutters between ALL objects, no overlapping, no cropping. No lines between cells, no tiles, no borders, no scene, no cast shadows, no loose decoration. Absolutely NO words, letters, logos or numbers. The named OBJECT itself must dominate each cell and have a simple, instantly readable silhouette. Strong colors, soft highlights and careful details that will read clearly at a small size. Vary main colors across objects, retain their obvious natural colors and use themed touches as accents. Use the supplied image as the theme and character reference.",
+  "sheets": [
+    {
+      "reference": "src/assets/teenie/heart.webp",
+      "assets": [
+        "src/assets/spelling/first-words/teenie/arm.webp",
+        "src/assets/spelling/first-words/teenie/ball.webp",
+        "src/assets/spelling/first-words/teenie/car.webp",
+        "src/assets/spelling/first-words/teenie/drum.webp",
+        "src/assets/spelling/first-words/teenie/ear.webp",
+        "src/assets/spelling/first-words/teenie/fan.webp",
+        "src/assets/spelling/first-words/teenie/gate.webp",
+        "src/assets/spelling/first-words/teenie/hat.webp",
+        "src/assets/spelling/first-words/teenie/igloo.webp"
+      ],
+      "prompt": "Theme: Heartping's own magical toy world. Match the reference's polished smooth glossy rounded 3D rendering, vibrant pink heart details, soft gradients, candy pink, mint, pale yellow and lilac accents. Where appropriate place a little embossed Heartping face decal on the manmade objects, as if her personal possessions. Keep the exact supplied character design in cameos: pale pink face, curled hot pink forelock, sparkling violet-pink eyes, two round ears with pink hearts and long pink twin tails tipped dark pink. Use only a small pink heart detail on smaller items. No free-standing characters except for a requested human queen.\nExact order, left to right:\nROW ONE: (1) a flexed bent human arm with closed fist, short puff sleeve and tiny themed bracelet, side view, (2) brightly striped multicolor beach ball with small themed emblem, (3) small rounded red passenger car with two side windows, black tires and a little portrait of reference character on the door, side view.\nROW TWO: (1) marching drum with crossed drumsticks, (2) one human ear in side view with one tiny themed stud earring, ear itself dominates, (3) small electric desk fan with three visible aqua blades in a round protective cage on a short stand.\nROW THREE: (1) closed wooden garden gate with slats, ornate posts, latch and hinges, no fence or scenery, (2) wide-brimmed sun hat with a fancy bow, (3) pale icy blue igloo made of ice blocks, a dome with a short tunnel entrance and small themed decoration over doorway."
+    },
+    {
+      "reference": "src/assets/teenie/heart.webp",
+      "assets": [
+        "src/assets/spelling/first-words/teenie/jet.webp",
+        "src/assets/spelling/first-words/teenie/kite.webp",
+        "src/assets/spelling/first-words/teenie/lamp.webp",
+        "src/assets/spelling/first-words/teenie/moon.webp",
+        "src/assets/spelling/first-words/teenie/nest.webp",
+        "src/assets/spelling/first-words/teenie/oven.webp",
+        "src/assets/spelling/first-words/teenie/pen.webp",
+        null,
+        "src/assets/spelling/first-words/teenie/ring.webp"
+      ],
+      "prompt": "Theme: Heartping's own magical toy world. Match the reference's polished smooth glossy rounded 3D rendering, vibrant pink heart details, soft gradients, candy pink, mint, pale yellow and lilac accents. Where appropriate place a little embossed Heartping face decal on the manmade objects, as if her personal possessions. Keep the exact supplied character design in cameos: pale pink face, curled hot pink forelock, sparkling violet-pink eyes, two round ears with pink hearts and long pink twin tails tipped dark pink. Use only a small pink heart detail on smaller items. No free-standing characters except for a requested human queen.\nExact order, left to right:\nROW ONE: (1) white flying passenger jet with wings, engines, windows and colorful tail, (2) a multicolored diamond shaped flying kite with a short curved tail tied with bows, (3) a little table lamp with glowing yellow shade and shapely decorated base.\nROW TWO: (1) a plump golden crescent moon with a few craters, (2) woven twig bird nest filled with three pale blue eggs, (3) compact kitchen oven with control knobs, handle, orange glow behind glass door and two visible wire shelves, no stovetop.\nROW THREE: (1) a single blue ballpoint pen on a diagonal with shiny clip and visible writing point, (2) smiling adult human QUEEN with a big regal gold crown with jewels and red royal cape with spotted white ermine collar, deep purple gown, waist up portrait, no book, (3) a single gold finger ring with a big faceted gemstone in a jeweled setting."
+    },
+    {
+      "reference": "src/assets/teenie/heart.webp",
+      "assets": [
+        "src/assets/spelling/first-words/teenie/sun.webp",
+        "src/assets/spelling/first-words/teenie/tent.webp",
+        "src/assets/spelling/first-words/teenie/up.webp",
+        "src/assets/spelling/first-words/teenie/van.webp",
+        "src/assets/spelling/first-words/teenie/web.webp",
+        "src/assets/spelling/first-words/teenie/x-ray.webp",
+        "src/assets/spelling/first-words/teenie/yarn.webp",
+        "src/assets/spelling/first-words/teenie/zoo.webp",
+        "src/assets/spelling/first-words-teenie.webp"
+      ],
+      "prompt": "Theme: Heartping's own magical toy world. Match the reference's polished smooth glossy rounded 3D rendering, vibrant pink heart details, soft gradients, candy pink, mint, pale yellow and lilac accents. Where appropriate place a little embossed Heartping face decal on the manmade objects, as if her personal possessions. Keep the exact supplied character design in cameos: pale pink face, curled hot pink forelock, sparkling violet-pink eyes, two round ears with pink hearts and long pink twin tails tipped dark pink. Use only a small pink heart detail on smaller items. No free-standing characters except for a requested human queen.\nExact order, left to right:\nROW ONE: (1) bright yellow sun surrounded by short chunky orange rays, (2) a triangular camping tent with the door flap open and a themed accent, (3) one bold thick glossy green arrow pointing straight UP, simple with a tiny themed jewel on shaft.\nROW TWO: (1) a yellow delivery van with a short cab and a long windowless cargo area with a portrait decal of supplied character on the side, side view, (2) a single clean symmetrical spider web in strong deep violet threads with a small jewel at center, open spaces transparent, no spider, (3) one slightly tilted dark navy X-ray film with pale blue skeletal image of a human hand showing five fingers and wrist bones, small themed corner accent, no letters.\nROW THREE: (1) coral pink ball of yarn with a loose curling end, (2) a smiling giraffe and elephant peeking over a low fence under a colorful arched zoo entrance, no lettering whatsoever, (3) a compact grouped category icon of a colorful striped beach ball and marching drum, with a bright diamond kite rising just behind, all three together within this last cell."
+    },
+    {
+      "reference": "src/assets/themes/princess/category-reading.webp",
+      "assets": [
+        "src/assets/spelling/first-words/princess/arm.webp",
+        "src/assets/spelling/first-words/princess/ball.webp",
+        "src/assets/spelling/first-words/princess/car.webp",
+        "src/assets/spelling/first-words/princess/drum.webp",
+        "src/assets/spelling/first-words/princess/ear.webp",
+        "src/assets/spelling/first-words/princess/fan.webp",
+        "src/assets/spelling/first-words/princess/gate.webp",
+        "src/assets/spelling/first-words/princess/hat.webp",
+        "src/assets/spelling/first-words/princess/igloo.webp"
+      ],
+      "prompt": "Theme: fairytale princess's personal things. Match this reference's polished 2D storybook style, rich colored outlines, softly shaded painterly finish and golden trim. Rich amethyst, sky blue, rose pink and turquoise accents. Delicate gold crown insignias or a small jewel detail on manmade objects, royal scalloped edges and gold filigree where appropriate. In any cameo, the princess has long wavy chestnut hair, large brown eyes, a gold tiara with pink gems, pink dress, like the supplied reference. No free-standing characters except for a requested human queen.\nExact order, left to right:\nROW ONE: (1) a flexed bent human arm with closed fist, short puff sleeve and tiny themed bracelet, side view, (2) brightly striped multicolor beach ball with small themed emblem, (3) small rounded red passenger car with two side windows, black tires and a little portrait of reference character on the door, side view.\nROW TWO: (1) marching drum with crossed drumsticks, (2) one human ear in side view with one tiny themed stud earring, ear itself dominates, (3) small electric desk fan with three visible aqua blades in a round protective cage on a short stand.\nROW THREE: (1) closed wooden garden gate with slats, ornate posts, latch and hinges, no fence or scenery, (2) wide-brimmed sun hat with a fancy bow, (3) pale icy blue igloo made of ice blocks, a dome with a short tunnel entrance and small themed decoration over doorway."
+    },
+    {
+      "reference": "src/assets/themes/princess/category-reading.webp",
+      "assets": [
+        "src/assets/spelling/first-words/princess/jet.webp",
+        "src/assets/spelling/first-words/princess/kite.webp",
+        "src/assets/spelling/first-words/princess/lamp.webp",
+        "src/assets/spelling/first-words/princess/moon.webp",
+        "src/assets/spelling/first-words/princess/nest.webp",
+        "src/assets/spelling/first-words/princess/oven.webp",
+        "src/assets/spelling/first-words/princess/pen.webp",
+        "src/assets/spelling/first-words/princess/queen.webp",
+        "src/assets/spelling/first-words/princess/ring.webp"
+      ],
+      "prompt": "Theme: fairytale princess's personal things. Match this reference's polished 2D storybook style, rich colored outlines, softly shaded painterly finish and golden trim. Rich amethyst, sky blue, rose pink and turquoise accents. Delicate gold crown insignias or a small jewel detail on manmade objects, royal scalloped edges and gold filigree where appropriate. In any cameo, the princess has long wavy chestnut hair, large brown eyes, a gold tiara with pink gems, pink dress, like the supplied reference. No free-standing characters except for a requested human queen.\nExact order, left to right:\nROW ONE: (1) white flying passenger jet with wings, engines, windows and colorful tail, (2) a multicolored diamond shaped flying kite with a short curved tail tied with bows, (3) a little table lamp with glowing yellow shade and shapely decorated base.\nROW TWO: (1) a plump golden crescent moon with a few craters, (2) woven twig bird nest filled with three pale blue eggs, (3) compact kitchen oven with control knobs, handle, orange glow behind glass door and two visible wire shelves, no stovetop.\nROW THREE: (1) a single blue ballpoint pen on a diagonal with shiny clip and visible writing point, (2) smiling adult human QUEEN with a big regal gold crown with jewels and red royal cape with spotted white ermine collar, deep purple gown, waist up portrait, no book, (3) a single gold finger ring with a big faceted gemstone in a jeweled setting."
+    },
+    {
+      "reference": "src/assets/themes/princess/category-reading.webp",
+      "assets": [
+        "src/assets/spelling/first-words/princess/sun.webp",
+        "src/assets/spelling/first-words/princess/tent.webp",
+        "src/assets/spelling/first-words/princess/up.webp",
+        "src/assets/spelling/first-words/princess/van.webp",
+        "src/assets/spelling/first-words/princess/web.webp",
+        "src/assets/spelling/first-words/princess/x-ray.webp",
+        "src/assets/spelling/first-words/princess/yarn.webp",
+        "src/assets/spelling/first-words/princess/zoo.webp",
+        "src/assets/spelling/first-words-princess.webp"
+      ],
+      "prompt": "Theme: fairytale princess's personal things. Match this reference's polished 2D storybook style, rich colored outlines, softly shaded painterly finish and golden trim. Rich amethyst, sky blue, rose pink and turquoise accents. Delicate gold crown insignias or a small jewel detail on manmade objects, royal scalloped edges and gold filigree where appropriate. In any cameo, the princess has long wavy chestnut hair, large brown eyes, a gold tiara with pink gems, pink dress, like the supplied reference. No free-standing characters except for a requested human queen.\nExact order, left to right:\nROW ONE: (1) bright yellow sun surrounded by short chunky orange rays, (2) a triangular camping tent with the door flap open and a themed accent, (3) one bold thick glossy green arrow pointing straight UP, simple with a tiny themed jewel on shaft.\nROW TWO: (1) a yellow delivery van with a short cab and a long windowless cargo area with a portrait decal of supplied character on the side, side view, (2) a single clean symmetrical spider web in strong deep violet threads with a small jewel at center, open spaces transparent, no spider, (3) one slightly tilted dark navy X-ray film with pale blue skeletal image of a human hand showing five fingers and wrist bones, small themed corner accent, no letters.\nROW THREE: (1) coral pink ball of yarn with a loose curling end, (2) a smiling giraffe and elephant peeking over a low fence under a colorful arched zoo entrance, no lettering whatsoever, (3) a compact grouped category icon of a colorful striped beach ball and marching drum, with a bright diamond kite rising just behind, all three together within this last cell."
+    }
+  ],
+  "individualArtwork": [
+    {
+      "asset": "src/assets/spelling/first-words/teenie/queen.webp",
+      "references": [
+        "src/assets/teenie/diana.webp",
+        "src/assets/teenie/prop/diana.webp"
+      ],
+      "prompt": "Use case: identity-preserve. Create a new illustration of Diana Ping as a queen for a children's word picture game, a single isolated full-body character, square composition, true transparent alpha. Image 1 is the exact character identity reference, image 2 is her exact royal scepter reference. Redraw the same tiny, big-headed, non-human fairy character from image 1 in an upright regal pose, smiling and facing forward, holding her beautiful pink gem winged wand from image 2 upright like a royal scepter in one hand, with the other hand raised in a sweet little royal wave. Give her a flowing deep ruby red velvet royal cape lined with spotted white ermine, open at the front to reveal the original outfit and emblem. The queen's original tall pointed gold crown with alternating blue and pink panels, faceted pink jewels and pearl trim must be prominent and fully visible. Keep her exact face and proportions, huge midnight violet starry eyes and eyelashes, tiny mouth and nose, pale pearly lavender skin, long pastel lilac to blue hair, white daisies, tiny white ear wings, dangling star earrings, forehead chain with pink diamond, pale blue flared gown with golden emblem, flutter sleeves and tiny feet. Match the reference’s clean polished soft glossy 3D rendering, rich warm jewel colors, gentle studio light and clear readable silhouette for a very small screen. No background, no letters, no text, no other character, no ground or scenery, no extra crown, no detached sparkle effects. Leave a small even margin, show the full crown and scepter and all of the cape."
+    }
+  ]
+}

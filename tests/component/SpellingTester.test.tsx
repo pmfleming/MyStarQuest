@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import SpellingTester from '../../src/components/SpellingTester'
+import { themes } from '../../src/contexts/ThemeContext'
 import { PICTURE_WORD_SETS } from '../../src/data/pictureWordSets'
 import { activityProps } from '../helpers/activityProps'
 
@@ -13,13 +14,16 @@ afterEach(() => {
 })
 
 it.each([
-  ['Countries', 'countries', 'United Kingdom'],
-  ['Insects', 'insects', 'praying mantis'],
+  ['Countries', 'countries', 'United Kingdom', 'princess'],
+  ['Insects', 'insects', 'praying mantis', 'princess'],
+  ['First words', 'firstWords', 'x-ray', 'princess'],
+  ['First words', 'firstWords', 'cake', 'teenie'],
+  ['First words', 'firstWords', 'cake', 'princess'],
 ] as const)(
-  'spells a name from %s with spaces supplied',
-  async (label, set, name) => {
+  'spells a %s (%s) word "%s" in the %s theme',
+  async (label, set, name, id) => {
     vi.useFakeTimers()
-    const props = activityProps({})
+    const props = activityProps({ theme: themes[id] })
     const view = render(<SpellingTester {...props} />)
     fireEvent.click(screen.getByRole('radio', { name: label }))
     const words = PICTURE_WORD_SETS[set]
@@ -29,9 +33,12 @@ it.each([
     await act(() => vi.advanceTimersToNextFrame())
     expect(screen.getByAltText(name)).toHaveAttribute(
       'src',
-      words[index]!.image
+      set === 'firstWords'
+        ? expect.stringContaining(`/${id}/${name}.webp`)
+        : words[index]!.image
     )
-    for (const letter of name.toLowerCase().replaceAll(' ', '')) {
+    if (name.includes('-')) expect(screen.getByText('-')).toBeVisible()
+    for (const letter of name.toLowerCase().replaceAll(/[ -]/g, '')) {
       fireEvent.click(screen.getByRole('button', { name: letter, exact: true }))
       await act(() => vi.advanceTimersByTimeAsync(450))
     }

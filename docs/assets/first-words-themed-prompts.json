@@ -1,0 +1,82 @@
+{
+  "tool": "Built-in image_gen",
+  "commonPrompt": "Use case: illustration-story. A single landscape 4:3 sprite atlas of children's first word picture clues for 5-year-olds, real transparent alpha background. Exactly TWELVE isolated full-color objects on an invisible grid with precisely FOUR columns by THREE rows. One distinct item per square cell. Center each object in its cell with generous empty space all around (object spans 75% of the cell). Wide transparent gutters between ALL objects, no overlapping, no cropping. No lines between cells, no tiles, no borders, no scene, no cast shadows, no loose decoration. Absolutely NO words, letters, logos or numbers. The named OBJECT itself must dominate each cell and have a simple, instantly readable silhouette. Strong colors, soft highlights and careful details that will read clearly at a small size. Vary main colors across objects, retain their obvious natural colors and use themed touches as accents. Use the supplied image as the theme and character reference.",
+  "sheets": [
+    {
+      "reference": "src/assets/teenie/heart.webp",
+      "directory": "src/assets/spelling/first-words/teenie",
+      "files": [
+        "bed.webp",
+        "bell.webp",
+        "boat.webp",
+        "book.webp",
+        "bus.webp",
+        "cake.webp",
+        "coat.webp",
+        "doll.webp",
+        "door.webp",
+        "key.webp",
+        "fork.webp",
+        "clock.webp"
+      ],
+      "prompt": "Theme: Heartping's own magical toy world. Match the reference's polished smooth glossy rounded 3D rendering, vibrant pink heart details, soft gradients, candy pink, mint, pale yellow and lilac accents. Where appropriate place a little embossed Heartping face decal on the manmade objects, as if her personal possessions. Keep the exact supplied character design in cameos: pale pink face, curled hot pink forelock, sparkling violet-pink eyes, two round ears with pink hearts and long pink twin tails tipped dark pink. Use only a small pink heart detail on smaller items. No free-standing characters except the requested doll.\nExact order, left to right:\nROW ONE: (1) cozy single bed seen diagonally, with pillow and quilt and headboard, (2) golden ringing bell with clapper and small handle, (3) little sailboat with bright triangular sails and curved hull, (4) closed thick storybook with the reference character's face printed on front cover, blank spine and visible page edges.\nROW TWO: (1) yellow school bus with black tires and windows in side view, (2) round iced birthday cake with one lit candle, (3) winter coat with sleeves, collar, buttons and pockets, (4) toy doll of the supplied reference character seated with feet forward, little fabric stitches, clearly a soft toy, no props, retain character identity, facial features, colors and accessories.\nROW THREE: (1) arched wooden front door in frame with gold knob, (2) a single gold key diagonally positioned, (3) single shiny silver four-tined dinner fork diagonally with decorated handle, (4) round analog alarm clock with two bells and hands, simple dot hour markers, absolutely no numerals."
+    },
+    {
+      "reference": "src/assets/teenie/heart.webp",
+      "directory": "src/assets/spelling/first-words/teenie",
+      "files": [
+        "leaf.webp",
+        "map.webp",
+        "milk.webp",
+        "mug.webp",
+        "pan.webp",
+        "rose.webp",
+        "sock.webp",
+        "star.webp",
+        "train.webp",
+        "tree.webp",
+        "shoe.webp",
+        "house.webp"
+      ],
+      "prompt": "Theme: Heartping's own magical toy world. Match the reference's polished smooth glossy rounded 3D rendering, vibrant pink heart details, soft gradients, candy pink, mint, pale yellow and lilac accents. Where appropriate place a little embossed Heartping face decal on the manmade objects, as if her personal possessions. Keep the exact supplied character design in cameos: pale pink face, curled hot pink forelock, sparkling violet-pink eyes, two round ears with pink hearts and long pink twin tails tipped dark pink. Use only a small pink heart detail on smaller items. No free-standing characters except the requested doll.\nExact order, left to right:\nROW ONE: (1) single bright green leaf with veins and short stem, (2) unfolded zigzag folded colorful land map with winding blue river, route and red location pin, no words, (3) clear glass milk bottle filled with white milk, red cap and small cow face label, (4) one chunky ceramic mug with large round handle and a small picture of reference character on its side.\nROW TWO: (1) shallow round frying pan with long handle at an angle, (2) one blooming red rose on short green stem with two leaves, (3) one striped sock with contrasting heel and toe, (4) a single plump shiny yellow five-pointed star, simple star silhouette.\nROW THREE: (1) bright toy steam train locomotive with smokestack and wheels in side view, (2) a single lush green round leafy tree with brown trunk, (3) one cute shoe with a bow and a low heel in side view, (4) cozy little house with pitched roof, windows, front door and chimney."
+    },
+    {
+      "reference": "src/assets/themes/princess/category-reading.webp",
+      "directory": "src/assets/spelling/first-words/princess",
+      "files": [
+        "bed.webp",
+        "bell.webp",
+        "boat.webp",
+        "book.webp",
+        "bus.webp",
+        "cake.webp",
+        "coat.webp",
+        "doll.webp",
+        "door.webp",
+        "key.webp",
+        "fork.webp",
+        "clock.webp"
+      ],
+      "prompt": "Theme: fairytale princess's personal things. Match this reference's polished 2D storybook style, rich colored outlines, softly shaded painterly finish and golden trim. Rich amethyst, sky blue, rose pink and turquoise accents. Delicate gold crown insignias or a small jewel detail on manmade objects, royal scalloped edges and gold filigree where appropriate. In any cameo, the princess has long wavy chestnut hair, large brown eyes, a gold tiara with pink gems, pink dress, like the supplied reference. No free-standing characters except the requested doll.\nExact order, left to right:\nROW ONE: (1) cozy single bed seen diagonally, with pillow and quilt and headboard, (2) golden ringing bell with clapper and small handle, (3) little sailboat with bright triangular sails and curved hull, (4) closed thick storybook with the reference character's face printed on front cover, blank spine and visible page edges.\nROW TWO: (1) yellow school bus with black tires and windows in side view, (2) round iced birthday cake with one lit candle, (3) winter coat with sleeves, collar, buttons and pockets, (4) toy doll of the supplied reference character seated with feet forward, little fabric stitches, clearly a soft toy, no props, retain character identity, facial features, colors and accessories.\nROW THREE: (1) arched wooden front door in frame with gold knob, (2) a single gold key diagonally positioned, (3) single shiny silver four-tined dinner fork diagonally with decorated handle, (4) round analog alarm clock with two bells and hands, simple dot hour markers, absolutely no numerals."
+    },
+    {
+      "reference": "src/assets/themes/princess/category-reading.webp",
+      "directory": "src/assets/spelling/first-words/princess",
+      "files": [
+        "leaf.webp",
+        "map.webp",
+        "milk.webp",
+        "mug.webp",
+        "pan.webp",
+        "rose.webp",
+        "sock.webp",
+        "star.webp",
+        "train.webp",
+        "tree.webp",
+        "shoe.webp",
+        "house.webp"
+      ],
+      "prompt": "Theme: fairytale princess's personal things. Match this reference's polished 2D storybook style, rich colored outlines, softly shaded painterly finish and golden trim. Rich amethyst, sky blue, rose pink and turquoise accents. Delicate gold crown insignias or a small jewel detail on manmade objects, royal scalloped edges and gold filigree where appropriate. In any cameo, the princess has long wavy chestnut hair, large brown eyes, a gold tiara with pink gems, pink dress, like the supplied reference. No free-standing characters except the requested doll.\nExact order, left to right:\nROW ONE: (1) single bright green leaf with veins and short stem, (2) unfolded zigzag folded colorful land map with winding blue river, route and red location pin, no words, (3) clear glass milk bottle filled with white milk, red cap and small cow face label, (4) one chunky ceramic mug with large round handle and a small picture of reference character on its side.\nROW TWO: (1) shallow round frying pan with long handle at an angle, (2) one blooming red rose on short green stem with two leaves, (3) one striped sock with contrasting heel and toe, (4) a single plump shiny yellow five-pointed star, simple star silhouette.\nROW THREE: (1) bright toy steam train locomotive with smokestack and wheels in side view, (2) a single lush green round leafy tree with brown trunk, (3) one cute shoe with a bow and a low heel in side view, (4) cozy little house with pitched roof, windows, front door and chimney."
+    }
+  ]
+}
